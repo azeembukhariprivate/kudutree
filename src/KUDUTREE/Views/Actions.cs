@@ -1,3 +1,4 @@
+// What can be done with a file or folder from the lists: open it, show it in File Explorer, copy its path.
 using System;
 using System.IO;
 using System.Threading;
@@ -10,20 +11,24 @@ namespace Kudutree.Views
     /// <summary>Things you can do with a file or folder in the results.</summary>
     public static class Actions
     {
+        /// <summary>Opens the file or folder.</summary>
         public static void Open(Node node)
         {
             if (node.IsDir) AppInfo.OpenFolder(node.Path);
             else AppInfo.OpenFile(node.Path);
         }
 
+        /// <summary>Shows it in File Explorer, chosen.</summary>
         public static void ShowInExplorer(Node node)
         {
             if (node.Parent == null) AppInfo.OpenFolder(node.Path);
             else AppInfo.OpenFolder(node.Parent.Path, node.Path);
         }
 
+        /// <summary>Copies its path.</summary>
         public static void CopyPath(Node node) => Controls.Ui.Copy(node.Path);
 
+        /// <summary>True when it's still there.</summary>
         public static bool Exists(Node node)
         {
             var path = Paths.Long(node.Path);

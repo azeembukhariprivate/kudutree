@@ -1,3 +1,4 @@
+// The scan's tree: each file and folder (Node) with its sizes and times, the progress of a scan, and its result.
 using System;
 using System.Collections.Generic;
 using System.IO;
@@ -28,7 +29,9 @@ namespace Kudutree.Core
     /// </summary>
     public sealed class Node
     {
+        /// <summary>Its name.</summary>
         public string Name;
+        /// <summary>The folder it's in (null at the top).</summary>
         public Node Parent;
         /// <summary>The folder's contents; null for files.</summary>
         public List<Node> Children;
@@ -44,13 +47,18 @@ namespace Kudutree.Core
         public int Files;
         /// <summary>Folders: folders inside, at any depth.</summary>
         public int Folders;
+        /// <summary>Its attributes (hidden, system...).</summary>
         public FileAttributes Attributes;
         /// <summary>Files: index into the scan's file types.</summary>
         public int Type = -1;
+        /// <summary>KUDUTREE's own marks on it (a link, unreadable...).</summary>
         public NodeFlags Flags;
 
+        /// <summary>True for a folder.</summary>
         public bool IsDir => Children != null;
+        /// <summary>True when it has this mark.</summary>
         public bool Has(NodeFlags flag) => (Flags & flag) != 0;
+        /// <summary>Its size: room taken on the drive, or the files' size.</summary>
         public long Measure(bool onDisk) => onDisk ? Alloc : Size;
 
         public string Path
@@ -87,6 +95,7 @@ namespace Kudutree.Core
             }
         }
 
+        /// <summary>True when it's in this folder (at any depth).</summary>
         public bool IsInside(Node folder)
         {
             for (var n = this; n != null; n = n.Parent)
@@ -104,6 +113,7 @@ namespace Kudutree.Core
             }
         }
 
+        /// <summary>When it was last changed, in local time.</summary>
         public DateTime Modified => Mtime > 0 ? new DateTime(Mtime, DateTimeKind.Utc).ToLocalTime() : DateTime.MinValue;
 
         /// <summary>The later of last changed and last opened (files).</summary>
@@ -123,37 +133,53 @@ namespace Kudutree.Core
             }
         }
 
+        /// <summary>Its name (with "\" for a folder), for the tests.</summary>
         public override string ToString() => Name + (IsDir ? "\\" : string.Empty);
     }
 
     /// <summary>Shared progress of a running scan, read by the window on a timer.</summary>
     public sealed class ScanProgress
     {
+        /// <summary>How many files are found so far.</summary>
         public long Files;
+        /// <summary>How many folders.</summary>
         public long Folders;
+        /// <summary>How many bytes.</summary>
         public long Bytes;
         /// <summary>Fast scans: file index records read so far, out of <see cref="Total"/>.</summary>
         public long Done;
+        /// <summary>How many are expected in all (when known).</summary>
         public long Total;
+        /// <summary>What it's looking at now.</summary>
         public volatile string Current = string.Empty;
+        /// <summary>What part it's on.</summary>
         public volatile string Phase = "Scanning";
     }
 
     /// <summary>What a scan found.</summary>
     public sealed class ScanResult
     {
+        /// <summary>The top of the tree.</summary>
         public Node Root;
+        /// <summary>What was scanned.</summary>
         public string Path;
         /// <summary>"Fast scan (file index)" or "Folder listing".</summary>
         public string Method;
+        /// <summary>True when it was the fast scan.</summary>
         public bool Fast;
+        /// <summary>When it started.</summary>
         public DateTime Started;
+        /// <summary>How long it took.</summary>
         public TimeSpan Duration;
+        /// <summary>The drive's cluster size.</summary>
         public int ClusterSize;
+        /// <summary>Folders that couldn't be read.</summary>
         public List<string> Unreadable = new List<string>();
+        /// <summary>The kinds of file found.</summary>
         public FileTypes Types = new FileTypes();
         /// <summary>For a whole drive: its size and free space, to show what the scan accounts for.</summary>
         public long DriveTotal = -1;
+        /// <summary>How much room the drive has free (-1 when not known).</summary>
         public long DriveFree = -1;
         /// <summary>The file this scan was saved to or opened from.</summary>
         public string SavedAs;

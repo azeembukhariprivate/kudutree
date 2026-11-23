@@ -1,3 +1,5 @@
+// The "Safe to clean" page: each spot with what it holds, ticked to clean, and the Recycler that sends files to the
+// Recycle Bin and reads or empties it.
 using System;
 using System.Collections.Generic;
 using System.Diagnostics;
@@ -20,23 +22,37 @@ namespace Kudutree.Views
     /// </summary>
     public sealed class CleanView : Grid
     {
+        /// <summary>The main window.</summary>
         private readonly MainWindow _owner;
+        /// <summary>The PC's folders (made-up ones in the tests).</summary>
         private readonly Places _places;
+        /// <summary>Every spot.</summary>
         private readonly List<CleanSpot> _spots;
+        /// <summary>What each spot holds, once measured, by its id.</summary>
         private readonly Dictionary<string, Measured> _measured = new Dictionary<string, Measured>();
+        /// <summary>Each spot's tick box.</summary>
         private readonly Dictionary<string, CheckBox> _boxes = new Dictionary<string, CheckBox>();
+        /// <summary>Each spot's size.</summary>
         private readonly Dictionary<string, TextBlock> _sizes = new Dictionary<string, TextBlock>();
+        /// <summary>A note above the list (what was cleaned, what to do next).</summary>
         private readonly Border _note;
+        /// <summary>Its text.</summary>
         private readonly TextBlock _noteText = Ui.Text(string.Empty, 13, wrap: true);
+        /// <summary>Its buttons.</summary>
         private readonly StackPanel _noteButtons = Ui.Row();
+        /// <summary>Cleans the spots ticked.</summary>
         private readonly Button _clean;
+        /// <summary>Stops measuring or cleaning.</summary>
         private readonly Button _stop;
+        /// <summary>How much the spots ticked hold.</summary>
         private readonly TextBlock _total = Ui.Subtle(string.Empty, 12.5, false);
+        /// <summary>Stops the work going on (null when none is).</summary>
         private CancellationTokenSource _working;
 
         /// <summary>For the self-test: don't ask before cleaning.</summary>
         public bool SkipConfirm { get; set; }
 
+        /// <summary>Makes the page and starts measuring.</summary>
         public CleanView(MainWindow owner, Places places = null)
         {
             _owner = owner;
@@ -83,23 +99,31 @@ namespace Kudutree.Views
 
         // ================================================================ for the self-test
 
+        /// <summary>True while measuring.</summary>
         public bool IsMeasuring { get; private set; }
+        /// <summary>True while cleaning.</summary>
         public bool IsCleaning => _working != null;
+        /// <summary>The note shown (null when none), for the self-test.</summary>
         public string Note => _note.Visibility == Visibility.Visible ? _noteText.Text : null;
+        /// <summary>What a spot holds, once measured.</summary>
         public Measured MeasuredOf(string id) => _measured.TryGetValue(id, out var m) ? m : null;
 
+        /// <summary>Ticks or unticks a spot.</summary>
         public void Tick(string id, bool on)
         {
             if (_boxes.TryGetValue(id, out var b) && b.IsEnabled) b.IsChecked = on;
         }
 
+        /// <summary>The spots ticked.</summary>
         public IEnumerable<string> Ticked => _boxes.Where(b => b.Value.IsChecked == true && b.Value.IsEnabled).Select(b => b.Key);
 
         // ================================================================ building
 
+        /// <summary>A heading with a line under it.</summary>
         private static UIElement Section(string title, string text) =>
             Ui.Column(Ui.Heading(title, 15), Ui.Subtle(text, 12.5, true).Margin(0, 3, 0, 6)).Margin(0, 14, 0, 0);
 
+        /// <summary>A spot's row: its tick box, name, what it is and its size.</summary>
         private UIElement Row(CleanSpot spot, bool ticked, bool enabled = true)
         {
             var g = Ui.Columns(Ui.Auto, Ui.Star(), Ui.Auto);
@@ -127,6 +151,7 @@ namespace Kudutree.Views
 
         // ================================================================ measuring
 
+        /// <summary>Measures every spot in the background.</summary>
         public async Task Measure()
         {
             if (IsMeasuring || IsCleaning) return;
@@ -147,6 +172,7 @@ namespace Kudutree.Views
             UpdateTotal();
         }
 
+        /// <summary>Shows how much the spots ticked hold.</summary>
         private void UpdateTotal()
         {
             var bytes = Ticked.Select(id => MeasuredOf(id)?.Bytes ?? 0).Sum();
@@ -207,6 +233,7 @@ namespace Kudutree.Views
             }
         }
 
+        /// <summary>Says what was cleaned, and what couldn't be.</summary>
         private void Report(CleanResult r)
         {
             // Whole sentences, each in the language in use.
@@ -222,6 +249,7 @@ namespace Kudutree.Views
             })) : null);
         }
 
+        /// <summary>Shows a note above the list.</summary>
         private void ShowNote(string text, Button button = null)
         {
             _noteText.Text = text;
@@ -231,6 +259,7 @@ namespace Kudutree.Views
             _note.Visibility = Visibility.Visible;
         }
 
+        /// <summary>Opens Windows' own cleanup (for Windows.old and old system parts).</summary>
         private static void OpenWindowsCleanup()
         {
             try { Process.Start(new ProcessStartInfo("cleanmgr.exe") { UseShellExecute = true }); }
@@ -291,7 +320,9 @@ namespace Kudutree.Views
             catch (Exception) { /* Windows shows its own messages */ }
         }
 
+        /// <summary>SHFileOperation's "delete".</summary>
         private const uint FO_DELETE = 3;
+        /// <summary>Its flags: no progress window, no question, to the Recycle Bin, no error windows.</summary>
         private const ushort FOF_SILENT = 0x0004, FOF_NOCONFIRMATION = 0x0010, FOF_ALLOWUNDO = 0x0040, FOF_NOCONFIRMMKDIR = 0x0200, FOF_NOERRORUI = 0x0400;
         // If the Recycle Bin can't take something (too big, a network drive), Windows asks before deleting it for good,
         // instead of deleting it without a word.
@@ -300,41 +331,58 @@ namespace Kudutree.Views
         [StructLayout(LayoutKind.Sequential, CharSet = CharSet.Unicode)]
         private struct SHFILEOPSTRUCT
         {
+            /// <summary>The window Windows' questions belong to.</summary>
             public IntPtr hwnd;
+            /// <summary>What to do.</summary>
             public uint wFunc;
+            /// <summary>The paths, each ending in a zero, the list ending in two.</summary>
             public string pFrom;
+            /// <summary>Where to (not used for deleting).</summary>
             public string pTo;
+            /// <summary>The flags.</summary>
             public ushort fFlags;
+            /// <summary>Not used.</summary>
             [MarshalAs(UnmanagedType.Bool)] public bool fAnyOperationsAborted;
             public IntPtr hNameMappings;
+            /// <summary>Not used.</summary>
             public string lpszProgressTitle;
         }
 
         [StructLayout(LayoutKind.Sequential, Pack = 8)]
         private struct SHQUERYRBINFO64
         {
+            /// <summary>The size of this structure.</summary>
             public int cbSize;
+            /// <summary>How many bytes the Recycle Bin holds.</summary>
             public long i64Size;
+            /// <summary>How many items it holds.</summary>
             public long i64NumItems;
         }
 
         [StructLayout(LayoutKind.Sequential, Pack = 4)]
         private struct SHQUERYRBINFO32
         {
+            /// <summary>The size of this structure (for 32-bit Windows).</summary>
             public int cbSize;
+            /// <summary>How many bytes the Recycle Bin holds.</summary>
             public long i64Size;
+            /// <summary>How many items it holds.</summary>
             public long i64NumItems;
         }
 
+        /// <summary>Windows' call that moves files to the Recycle Bin.</summary>
         [DllImport("shell32.dll", CharSet = CharSet.Unicode)]
         private static extern int SHFileOperation(ref SHFILEOPSTRUCT lpFileOp);
 
+        /// <summary>Asks how much the Recycle Bin holds (64-bit).</summary>
         [DllImport("shell32.dll", CharSet = CharSet.Unicode)]
         private static extern int SHQueryRecycleBin(string pszRootPath, ref SHQUERYRBINFO64 pSHQueryRBInfo);
 
+        /// <summary>Asks how much the Recycle Bin holds (32-bit).</summary>
         [DllImport("shell32.dll", CharSet = CharSet.Unicode)]
         private static extern int SHQueryRecycleBin(string pszRootPath, ref SHQUERYRBINFO32 pSHQueryRBInfo);
 
+        /// <summary>Empties the Recycle Bin.</summary>
         [DllImport("shell32.dll", CharSet = CharSet.Unicode)]
         private static extern int SHEmptyRecycleBin(IntPtr hwnd, string pszRootPath, uint dwFlags);
     }

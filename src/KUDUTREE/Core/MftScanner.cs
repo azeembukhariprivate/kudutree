@@ -1,3 +1,5 @@
+// The fast scan for NTFS drives: reads the drive's file table (the MFT) directly, which is much quicker than listing
+// every folder (needs administrator rights).
 using System;
 using System.Collections.Generic;
 using System.IO;
@@ -16,29 +18,43 @@ namespace Kudutree.Core
     /// </summary>
     public sealed class MftScanner
     {
+        /// <summary>The file table's record of the top folder.</summary>
         private const int Root = 5;
+        /// <summary>The flags kept for each record: in use, a folder, has a name, has a short (DOS) name.</summary>
         private const byte InUse = 1, Dir = 2, HasName = 4, DosName = 8;
 
+        /// <summary>The drive (or image) read.</summary>
         private readonly IBlockDevice _device;
+        /// <summary>The drive's NTFS details.</summary>
         private readonly NtfsBoot _boot;
+        /// <summary>Where the file table is on the drive.</summary>
         private List<DataRun> _runs;
+        /// <summary>How big the file table is.</summary>
         private long _mftSize;
 
         // Per record (index = record number).
         private long[] _size, _alloc, _mtime, _atime;
+        /// <summary>Each record's parent folder.</summary>
         private int[] _parent;
+        /// <summary>The sequence numbers of each record and its parent (to tell old records from new).</summary>
         private ushort[] _parentSeq, _seq;
+        /// <summary>Each record's attributes (hidden, system...).</summary>
         private uint[] _attr;
+        /// <summary>Each record's flags.</summary>
         private byte[] _flags;
+        /// <summary>Each record's name.</summary>
         private string[] _name;
+        /// <summary>Extra names of files with more than one (hard links).</summary>
         private readonly List<(int Record, int Parent, ushort ParentSeq, string Name)> _links = new List<(int, int, ushort, string)>();
 
+        /// <summary>A scanner for one drive.</summary>
         private MftScanner(IBlockDevice device, NtfsBoot boot)
         {
             _device = device;
             _boot = boot;
         }
 
+        /// <summary>True when the drive is NTFS.</summary>
         public static bool IsNtfs(IBlockDevice device)
         {
             var sector = new byte[Math.Max(512, device.SectorSize)];
@@ -46,6 +62,7 @@ namespace Kudutree.Core
             return NtfsBoot.IsNtfs(sector);
         }
 
+        /// <summary>Scans the drive's file table into a tree of files and folders.</summary>
         public static ScanResult Scan(IBlockDevice device, string rootName, ScanProgress progress = null, CancellationToken token = default)
         {
             progress = progress ?? new ScanProgress();
@@ -79,9 +96,12 @@ namespace Kudutree.Core
 
         // ------------------------------------------------------------------ finding the MFT
 
+        /// <summary>How big each record is.</summary>
         private int RecordSize => _boot.RecordSize;
+        /// <summary>How big each cluster is.</summary>
         private int Cluster => _boot.ClusterSize;
 
+        /// <summary>Finds where the file table is from its own first record.</summary>
         private void LoadMft()
         {
             FileRecord mft = null;
@@ -128,6 +148,7 @@ namespace Kudutree.Core
             _runs = pieces.OrderBy(p => p.StartVcn).SelectMany(p => p.Runs).ToList();
         }
 
+        /// <summary>Reads bytes from a place in a run of clusters.</summary>
         private void ReadRuns(List<DataRun> runs, long position, byte[] buffer, int index, int count)
         {
             while (count > 0)
@@ -154,6 +175,7 @@ namespace Kudutree.Core
 
         // ------------------------------------------------------------------ reading every record
 
+        /// <summary>Reads every record of the file table, a big piece at a time.</summary>
         private void ReadAll(ScanProgress progress, CancellationToken token)
         {
             var total = (int)Math.Min(int.MaxValue - 1, _mftSize / RecordSize);
@@ -190,6 +212,7 @@ namespace Kudutree.Core
             }
         }
 
+        /// <summary>Reads one record: its sizes, times, names and parent.</summary>
         private void ParseRecord(byte[] d, int o, int number)
         {
             if (BitConverter.ToUInt32(d, o) != 0x454C4946) return; // "FILE"
@@ -286,6 +309,7 @@ namespace Kudutree.Core
             return used;
         }
 
+        /// <summary>Reads a file name attribute (the long name is kept over the short one).</summary>
         private void FileName(byte[] d, int v, int end, int target)
         {
             if (v + 66 > end) return;
@@ -314,6 +338,7 @@ namespace Kudutree.Core
             _links.Add((target, parent, parentSeq, name)); // another name for the same file: a hard link
         }
 
+        /// <summary>A Windows file time as .NET ticks.</summary>
         private static long Ticks(long fileTime)
         {
             try { return fileTime > 0 && fileTime < 2650467743999999999 ? DateTime.FromFileTimeUtc(fileTime).Ticks : 0; }
@@ -322,6 +347,7 @@ namespace Kudutree.Core
 
         // ------------------------------------------------------------------ the tree
 
+        /// <summary>Builds the tree from the records, from the top folder down.</summary>
         private Node Build(string rootName, CancellationToken token)
         {
             var count = _flags.Length;

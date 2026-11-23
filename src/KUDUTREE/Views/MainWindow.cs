@@ -1,3 +1,5 @@
+// The main window: the start page (drives and folders to scan, saved scans, Safe to clean), scanning with its progress,
+// the results, saving and opening scans, and deleting.
 using System;
 using System.Collections.Generic;
 using System.IO;
@@ -16,16 +18,26 @@ namespace Kudutree.Views
     /// <summary>The main window: the start page (drives and folders), scanning, and the results.</summary>
     public sealed class MainWindow : Window
     {
+        /// <summary>Where the page shown is.</summary>
         private readonly ContentControl _page = new ContentControl { Focusable = false };
+        /// <summary>The bar at the bottom.</summary>
         private readonly Grid _footer = new Grid();
+        /// <summary>"A new version is out", shown when there is one.</summary>
         private readonly Button _update = Ui.Link(string.Empty, (s, e) => AppInfo.OpenUrl(AppInfo.ReleasesUrl + "/latest"));
+        /// <summary>The results page.</summary>
         private readonly ResultsView _results;
+        /// <summary>Updates the progress while scanning.</summary>
         private readonly DispatcherTimer _ticker = new DispatcherTimer { Interval = TimeSpan.FromSeconds(1) };
+        /// <summary>The box for typing a folder.</summary>
         private TextBox _pathBox;
+        /// <summary>Stops the scan going on (null when none is).</summary>
         private CancellationTokenSource _cancel;
+        /// <summary>The scan's progress.</summary>
         private ScanProgress _progress;
+        /// <summary>What the ticker does each time.</summary>
         private Action _onTick;
 
+        /// <summary>Makes the main window.</summary>
         public MainWindow()
         {
             Width = 1240;
@@ -64,17 +76,23 @@ namespace Kudutree.Views
             Closing += (s, e) => _cancel?.Cancel();
         }
 
+        /// <summary>The results page.</summary>
         public ResultsView Results => _results;
+        /// <summary>The page shown ("Start", "Results", "Clean"...), for the self-test.</summary>
         public string PageName { get; private set; }
+        /// <summary>True while scanning.</summary>
         public bool IsScanning => _cancel != null;
+        /// <summary>The scan shown.</summary>
         public ScanResult Scan => _results.Scan;
 
+        /// <summary>Shows a page.</summary>
         private void SetPage(UIElement page, string name)
         {
             _page.Content = page;
             PageName = name;
         }
 
+        /// <summary>Fills the bar at the bottom.</summary>
         internal void SetFooter(UIElement left, params Button[] buttons)
         {
             _footer.Children.Clear();
@@ -89,6 +107,7 @@ namespace Kudutree.Views
             }
         }
 
+        /// <summary>Looks for a new version once (unless switched off) and shows the link when there is one.</summary>
         private async Task CheckForUpdates()
         {
             if (!Settings.CheckForUpdates || SelfTest.Running) return;
@@ -107,6 +126,7 @@ namespace Kudutree.Views
 
         // ================================================================== start page
 
+        /// <summary>Shows the start page.</summary>
         public void ShowStart()
         {
             var panel = new StackPanel { Margin = new Thickness(28, 24, 28, 24), MaxWidth = 1100, HorizontalAlignment = HorizontalAlignment.Left };
@@ -158,7 +178,9 @@ namespace Kudutree.Views
 
         // ================================================================== safe to clean
 
+        /// <summary>The Safe to clean page, once made.</summary>
         private CleanView _clean;
+        /// <summary>The Safe to clean page (for the self-test).</summary>
         public CleanView Clean => _clean;
 
         /// <summary>Shows "Safe to clean" and measures it (again).</summary>
@@ -171,24 +193,28 @@ namespace Kudutree.Views
             return _clean;
         }
 
+        /// <summary>Scans the folder typed.</summary>
         private void ScanTyped()
         {
             var path = _pathBox.Text.Trim();
             if (path.Length > 0) StartScan(path, null);
         }
 
+        /// <summary>The drives that can be listed.</summary>
         private static List<DriveInfo> SafeDrives()
         {
             try { return DriveInfo.GetDrives().Where(d => d.DriveType != DriveType.CDRom && IsReady(d)).ToList(); }
             catch { return new List<DriveInfo>(); }
         }
 
+        /// <summary>True when a drive is ready.</summary>
         private static bool IsReady(DriveInfo d)
         {
             try { return d.IsReady; }
             catch { return false; }
         }
 
+        /// <summary>A drive's card: its name, how full it is, and scan buttons.</summary>
         private UIElement DriveCard(DriveInfo d)
         {
             string label = string.Empty, format = string.Empty;
@@ -236,6 +262,7 @@ namespace Kudutree.Views
             return card;
         }
 
+        /// <summary>True when the fast scan can be used: a whole NTFS drive on this PC.</summary>
         public bool CanFastScan(string path)
         {
             if (!Paths.IsDriveRoot(path) || !Paths.IsWindows) return false;
@@ -252,9 +279,12 @@ namespace Kudutree.Views
 
         // ================================================================== scanning
 
+        /// <summary>What was scanned last (for "Scan again").</summary>
         private string _lastPath;
+        /// <summary>Whether it was the fast scan.</summary>
         private bool? _lastFast;
 
+        /// <summary>Scans the same again.</summary>
         public void Rescan()
         {
             if (_lastPath != null && !IsScanning) StartScan(_lastPath, _lastFast == true ? true : (bool?)null);
@@ -266,6 +296,9 @@ namespace Kudutree.Views
         /// </summary>
         public async void StartScan(string path, bool? fast) => await StartScanAsync(path, fast);
 
+        /// <summary>
+        /// Scans a folder or drive (the fast way when asked, falling back to the usual way) and shows the results.
+        /// </summary>
         public async Task StartScanAsync(string path, bool? fast)
         {
             if (IsScanning) return;
@@ -356,6 +389,7 @@ namespace Kudutree.Views
             }
         }
 
+        /// <summary>Adds the drive's size and free room to the result.</summary>
         private static void AddDriveTotals(ScanResult result, string path)
         {
             if (!Paths.IsDriveRoot(path) || result.DriveTotal > 0) return;
@@ -368,10 +402,12 @@ namespace Kudutree.Views
             catch { /* not shown */ }
         }
 
+        /// <summary>Stops the scan.</summary>
         public void Stop() => _cancel?.Cancel();
 
         // ================================================================== saved scans
 
+        /// <summary>Asks where to save the scan and saves it.</summary>
         public void SaveScan()
         {
             var scan = _results.Scan;
@@ -389,8 +425,10 @@ namespace Kudutree.Views
             SaveScanTo(dialog.FileName);
         }
 
+        /// <summary>Saves the scan to a file.</summary>
         public async void SaveScanTo(string file) => await SaveScanToAsync(file);
 
+        /// <summary>Saves the scan to a file, in the background.</summary>
         public async Task SaveScanToAsync(string file)
         {
             var scan = _results.Scan;
@@ -413,6 +451,7 @@ namespace Kudutree.Views
         /// <summary>Opens a saved scan to look through, without scanning again.</summary>
         public async void OpenSavedScan(string file) => await OpenSavedScanAsync(file);
 
+        /// <summary>Opens a saved scan.</summary>
         public async Task OpenSavedScanAsync(string file)
         {
             if (IsScanning) return;
@@ -438,6 +477,7 @@ namespace Kudutree.Views
             }
         }
 
+        /// <summary>The progress page for the fast scan.</summary>
         private void ShowFastProgress(string path)
         {
             var bar = new ProgressBar { Minimum = 0, Maximum = 1000, Height = 8, Margin = new Thickness(0, 16, 0, 10) };
@@ -461,6 +501,7 @@ namespace Kudutree.Views
             _ticker.Start();
         }
 
+        /// <summary>Shows the scan's progress in the bar at the bottom.</summary>
         private void StartLiveFooter()
         {
             var text = Ui.Subtle(string.Empty, 12.5, false);
@@ -479,6 +520,7 @@ namespace Kudutree.Views
 
         // ================================================================== selection and actions
 
+        /// <summary>Shows what's chosen in the bar at the bottom.</summary>
         public void ShowSelection(Node node)
         {
             if (IsScanning && _onTick != null) return; // the footer shows progress while scanning
@@ -501,8 +543,13 @@ namespace Kudutree.Views
             SetFooter(info, open, show, delete);
         }
 
+        /// <summary>Deletes a file or folder (asking first).</summary>
         public async void DeleteNode(Node node, bool permanent) => await DeleteNodeAsync(node, permanent, true);
 
+        /// <summary>
+        /// Deletes a file or folder: refused for system ones, to the Recycle Bin or (asked first) for good; returns
+        /// what went wrong, or null.
+        /// </summary>
         public async Task<string> DeleteNodeAsync(Node node, bool permanent, bool ask)
         {
             if (node == null || node.Parent == null || IsScanning) return "Can't delete that.";
@@ -531,8 +578,10 @@ namespace Kudutree.Views
             return error;
         }
 
+        /// <summary>Scans a folder again.</summary>
         public async void RescanFolder(Node node) => await RescanFolderAsync(node);
 
+        /// <summary>Scans a folder again and puts it in place in the tree.</summary>
         public async Task RescanFolderAsync(Node node)
         {
             try

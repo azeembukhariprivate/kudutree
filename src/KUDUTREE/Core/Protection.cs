@@ -1,3 +1,4 @@
+// The system files and folders that must never be deleted, and why.
 using System;
 using System.Collections.Generic;
 using System.IO;
@@ -40,10 +41,13 @@ namespace Kudutree.Core
             "pagefile.sys", "hiberfil.sys", "swapfile.sys", "bootmgr", "BOOTNXT", "Boot", "Recovery", "DumpStack.log.tmp"
         };
 
+        /// <summary>The system folders, once found.</summary>
         private static SystemFolders _current;
 
+        /// <summary>This PC's system folders.</summary>
         public static SystemFolders Current => _current ?? (_current = Detect());
 
+        /// <summary>Finds this PC's system folders.</summary>
         private static SystemFolders Detect()
         {
             var folders = new SystemFolders();
@@ -73,6 +77,7 @@ namespace Kudutree.Core
         /// <summary>Why a file or folder can't be deleted, or null when it can.</summary>
         public static string Reason(Node node) => node == null || node.Parent == null ? "That's the whole scan." : Reason(node.Path, Current);
 
+        /// <summary>Why this path can't be deleted, or null when it can.</summary>
         public static string Reason(string path, SystemFolders system)
         {
             var p = Clean(path);
@@ -110,9 +115,11 @@ namespace Kudutree.Core
             return null;
         }
 
+        /// <summary>True when the path is inside the folder (or the folder itself, when orSame).</summary>
         private static bool Under(string path, string folder, bool orSame = false) =>
             path.StartsWith(folder + "\\", StringComparison.OrdinalIgnoreCase) || (orSame && path.Equals(folder, StringComparison.OrdinalIgnoreCase));
 
+        /// <summary>A path with backslashes and no trailing backslash, for comparing.</summary>
         private static string Clean(string path) => (path ?? string.Empty).Replace('/', '\\').TrimEnd('\\');
     }
 }

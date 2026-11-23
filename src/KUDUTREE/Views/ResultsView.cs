@@ -1,3 +1,5 @@
+// The results: the folder tree with the treemap, the largest files, finding files, the file types, and the summary at
+// the top.
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -18,48 +20,88 @@ namespace Kudutree.Views
     /// </summary>
     public sealed partial class ResultsView : Grid
     {
+        /// <summary>The main window.</summary>
         private readonly MainWindow _owner;
+        /// <summary>The folder tree.</summary>
         private readonly TreeList _tree = new TreeList();
+        /// <summary>The treemap.</summary>
         private readonly TreemapView _treemap = new TreemapView();
+        /// <summary>The largest files' rows.</summary>
         private readonly RowList<ItemRow> _largestRows = new RowList<ItemRow>();
+        /// <summary>The found files' rows.</summary>
         private readonly RowList<ItemRow> _searchRows = new RowList<ItemRow>();
+        /// <summary>The file types' rows.</summary>
         private readonly RowList<TypeRow> _typeRows = new RowList<TypeRow>();
+        /// <summary>The list of largest files.</summary>
         private readonly ListBox _largest;
+        /// <summary>The list of found files.</summary>
         private readonly ListBox _search;
+        /// <summary>The list of file types.</summary>
         private readonly ListBox _types;
+        /// <summary>Where the tab chosen is shown.</summary>
         private readonly ContentControl _tab = new ContentControl { Focusable = false };
+        /// <summary>The tab buttons, by name.</summary>
         private readonly Dictionary<string, RadioButton> _tabs = new Dictionary<string, RadioButton>();
+        /// <summary>What was scanned.</summary>
         private readonly TextBlock _place = Ui.Text(string.Empty, 14, bold: true);
+        /// <summary>The totals.</summary>
         private readonly TextBlock _summary = Ui.Subtle(string.Empty, 12, false);
+        /// <summary>A note at the top (folders that couldn't be read...).</summary>
         private readonly ContentControl _banner = new ContentControl { Focusable = false };
+        /// <summary>Goes up a folder.</summary>
         private readonly Button _up;
+        /// <summary>Measure room taken on the drive.</summary>
         private readonly RadioButton _onDisk;
+        /// <summary>Measure the files' size.</summary>
         private readonly RadioButton _fileSize;
+        /// <summary>Shows the treemap.</summary>
         private readonly CheckBox _showMap = new CheckBox { Content = "Treemap", VerticalAlignment = VerticalAlignment.Center };
+        /// <summary>The treemap's row.</summary>
         private readonly RowDefinition _mapRow = new RowDefinition { Height = new GridLength(1, GridUnitType.Star), MinHeight = 80 };
+        /// <summary>The row of the line between the tree and the treemap.</summary>
         private readonly RowDefinition _splitRow = new RowDefinition { Height = new GridLength(8) };
+        /// <summary>The name to find.</summary>
         private readonly TextBox _query = new TextBox { MinHeight = 32 };
+        /// <summary>The size to find.</summary>
         private readonly ComboBox _minSize = new ComboBox { MinWidth = 120 };
+        /// <summary>When found files last changed.</summary>
         private readonly ComboBox _changed = new ComboBox { MinWidth = 160 };
+        /// <summary>Files, folders or both.</summary>
         private readonly ComboBox _kind = new ComboBox { MinWidth = 120 };
+        /// <summary>A line about what was found.</summary>
         private readonly TextBlock _searchStatus = Ui.Subtle(string.Empty, 12, false);
+        /// <summary>A note on the file types page.</summary>
         private readonly TextBlock _typesNote = Ui.Subtle("Click a type to show only its files in the treemap.", 11.5);
+        /// <summary>Stops finding.</summary>
         private CancellationTokenSource _searchCancel;
+        /// <summary>True while the scan is still going (the results fill as it goes).</summary>
         private bool _live;
 
+        /// <summary>The sizes to choose from when finding.</summary>
         private static readonly (string Text, long Bytes)[] SizeChoices = { ("Any size", 0), ("1 MB or more", 1L << 20), ("10 MB or more", 10L << 20), ("100 MB or more", 100L << 20), ("1 GB or more", 1L << 30) };
+        /// <summary>The ages to choose from when finding.</summary>
         private static readonly (string Text, int Days, bool Older)[] ChangeChoices = { ("Any date", 0, false), ("Changed in the last 7 days", 7, false), ("Changed in the last 30 days", 30, false), ("Not changed for a year", 365, true), ("Not changed for 3 years", 3 * 365, true) };
 
+        /// <summary>The scan shown.</summary>
         public ScanResult Scan { get; private set; }
+        /// <summary>The folder shown at the top of the tree.</summary>
         public Node ViewRoot { get; private set; }
+        /// <summary>The file or folder chosen.</summary>
         public Node Selected { get; private set; }
+        /// <summary>The folder tree.</summary>
         public TreeList Tree => _tree;
+        /// <summary>The treemap.</summary>
         public TreemapView Map => _treemap;
+        /// <summary>The largest files' rows (for the self-test).</summary>
         public IReadOnlyList<ItemRow> LargestRows => _largestRows;
+        /// <summary>The found files' rows.</summary>
         public IReadOnlyList<ItemRow> SearchRows => _searchRows;
+        /// <summary>The file types' rows.</summary>
         public IReadOnlyList<TypeRow> TypeRows => _typeRows;
+        /// <summary>The tab shown.</summary>
         public string CurrentTab { get; private set; } = "Folders";
 
+        /// <summary>Makes the results.</summary>
         public ResultsView(MainWindow owner)
         {
             _owner = owner;
@@ -166,6 +208,7 @@ namespace Kudutree.Views
             ShowTab("Folders");
         }
 
+        /// <summary>A list of files and folders, with its keys and right-click menu.</summary>
         private ListBox ItemList(RowList<ItemRow> rows)
         {
             var list = new ListBox { ItemsSource = rows, ItemTemplate = Templates.Item }.Styled("TableList");
@@ -194,12 +237,18 @@ namespace Kudutree.Views
             return list;
         }
 
+        /// <summary>The folders page.</summary>
         private Grid _treePage;
+        /// <summary>The headings above the tree.</summary>
         private Grid _treeHeader;
+        /// <summary>The largest files page.</summary>
         private UIElement _largestPage;
+        /// <summary>A note on it.</summary>
         private TextBlock _largestNote;
+        /// <summary>The find page.</summary>
         private UIElement _searchPage;
 
+        /// <summary>The folders page: the tree and the treemap.</summary>
         private UIElement TreePage()
         {
             if (_treePage == null)
@@ -217,6 +266,7 @@ namespace Kudutree.Views
             return _treePage;
         }
 
+        /// <summary>The headings above the tree, which sort it when clicked.</summary>
         private void FillTreeHeader()
         {
             _treeHeader.Children.Clear();
@@ -239,8 +289,10 @@ namespace Kudutree.Views
             Head("Modified", 4, SortBy.Modified, HorizontalAlignment.Left);
         }
 
+        /// <summary>The keys in the tree.</summary>
         private void TreeKeys(object sender, KeyEventArgs e) => KeyAction(e, _tree.SelectedNode);
 
+        /// <summary>The keys: Delete deletes (Shift+Delete for good), Ctrl+C copies the path.</summary>
         private void KeyAction(KeyEventArgs e, Node node)
         {
             if (node == null) return;
@@ -256,6 +308,7 @@ namespace Kudutree.Views
             }
         }
 
+        /// <summary>A page with a list and a note.</summary>
         private UIElement ListPage(ListBox list, TextBlock note)
         {
             var header = Ui.Columns(Ui.Star(), Ui.Px(100), Ui.Px(90), Ui.Px(100));
@@ -276,6 +329,7 @@ namespace Kudutree.Views
             return grid;
         }
 
+        /// <summary>Makes the find controls.</summary>
         private void BuildSearch()
         {
             foreach (var c in SizeChoices) _minSize.Items.Add(c.Text);
@@ -290,6 +344,7 @@ namespace Kudutree.Views
             };
         }
 
+        /// <summary>The find page.</summary>
         private UIElement SearchPage()
         {
             if (_searchPage != null) return _searchPage;
@@ -311,6 +366,7 @@ namespace Kudutree.Views
             return _searchPage = grid;
         }
 
+        /// <summary>Shows a tab.</summary>
         public void ShowTab(string name)
         {
             CurrentTab = name;
@@ -371,6 +427,7 @@ namespace Kudutree.Views
             RefreshAll();
         }
 
+        /// <summary>Fills what's found so far while the scan goes on.</summary>
         public void LiveTick()
         {
             if (!_live) return;
@@ -379,6 +436,7 @@ namespace Kudutree.Views
             UpdateSummary();
         }
 
+        /// <summary>Shows a folder at the top of the tree.</summary>
         public void SetViewRoot(Node root)
         {
             ViewRoot = root;
@@ -389,6 +447,7 @@ namespace Kudutree.Views
             Select(root, null);
         }
 
+        /// <summary>Fills every page again.</summary>
         private void RefreshAll()
         {
             UpdateSummary();
@@ -410,6 +469,7 @@ namespace Kudutree.Views
             if (Settings.ShowTreemap) _treemap.Show(ViewRoot);
         }
 
+        /// <summary>Fills the file types.</summary>
         private void FillTypes()
         {
             var total = Scan.Types.All.Sum(t => t.Measure(RowBase.OnDisk));
@@ -418,11 +478,13 @@ namespace Kudutree.Views
             if (selected != null) _types.SelectedItem = _typeRows.FirstOrDefault(r => r.Type == selected);
         }
 
+        /// <summary>Fills the largest files.</summary>
         private void FillLargest()
         {
             _largestRows.Replace(Queries.Largest(ViewRoot, 1000, RowBase.OnDisk).Select(n => new ItemRow { Node = n }));
         }
 
+        /// <summary>Shows the totals at the top.</summary>
         private void UpdateSummary()
         {
             if (Scan == null) return;
@@ -454,6 +516,7 @@ namespace Kudutree.Views
             _banner.Content = Ui.Banner("IconInfo", body).Margin(0, 0, 0, 8);
         }
 
+        /// <summary>Measures by room taken or by the files' size.</summary>
         private void SetMeasure(bool onDisk)
         {
             if (Settings.SizeOnDisk == onDisk && RowBase.OnDisk == onDisk) return;
@@ -465,6 +528,7 @@ namespace Kudutree.Views
             RefreshAll();
         }
 
+        /// <summary>Shows or hides the treemap.</summary>
         public void SetMapVisible(bool visible)
         {
             Settings.ShowTreemap = visible;
@@ -477,8 +541,10 @@ namespace Kudutree.Views
 
         // ------------------------------------------------------------------ search
 
+        /// <summary>Finds files.</summary>
         public async void RunSearch() => await RunSearchAsync();
 
+        /// <summary>Finds files by what's chosen, in the background.</summary>
         public async Task RunSearchAsync()
         {
             if (Scan == null) return;
@@ -520,6 +586,7 @@ namespace Kudutree.Views
 
         // ------------------------------------------------------------------ selection and actions
 
+        /// <summary>Chooses a file or folder everywhere it's shown.</summary>
         public void Select(Node node, object source)
         {
             if (node == null) return;
@@ -529,6 +596,7 @@ namespace Kudutree.Views
             _owner.ShowSelection(node);
         }
 
+        /// <summary>The right-click menu of a file or folder.</summary>
         public void ShowMenu(Node node, FrameworkElement at)
         {
             var menu = new ContextMenu { PlacementTarget = at, Placement = PlacementMode.MousePoint };

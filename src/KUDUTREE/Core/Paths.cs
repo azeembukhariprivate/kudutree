@@ -1,3 +1,4 @@
+// Small help for paths that works the same on Windows and in the tests on Linux.
 using System;
 using System.IO;
 
@@ -5,8 +6,10 @@ namespace Kudutree.Core
 {
     public static class Paths
     {
+        /// <summary>True when running on Windows.</summary>
         public static readonly bool IsWindows = Environment.OSVersion.Platform == PlatformID.Win32NT;
 
+        /// <summary>True for a network path (\\server\share).</summary>
         public static bool IsUnc(string path) => !string.IsNullOrEmpty(path) && path.StartsWith(@"\\", StringComparison.Ordinal) && !path.StartsWith(@"\\?\", StringComparison.Ordinal);
 
         /// <summary>"E:" for "E:\Stuff", or null.</summary>
@@ -43,6 +46,7 @@ namespace Kudutree.Core
             return path;
         }
 
+        /// <summary>A folder and a name joined (without doubling the backslash).</summary>
         public static string Combine(string folder, string name) =>
             folder.EndsWith("\\") || folder.EndsWith("/") ? folder + name : folder + Path.DirectorySeparatorChar + name;
     }

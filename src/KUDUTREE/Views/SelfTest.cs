@@ -1,3 +1,5 @@
+// KUDUTREE.exe --self-test: makes a small virtual drive with known files, scans it both ways and compares, then drives
+// the windows, keeping screenshots (run by the build on Windows, with administrator rights).
 using System;
 using System.Collections.Generic;
 using System.Diagnostics;
@@ -21,15 +23,22 @@ namespace Kudutree.Views
     /// </summary>
     public static class SelfTest
     {
+        /// <summary>True while the self-test runs (errors are kept instead of shown).</summary>
         public static bool Running { get; private set; }
+        /// <summary>Errors that weren't expected.</summary>
         public static List<string> Errors { get; } = new List<string>();
 
+        /// <summary>The self-test's log.</summary>
         private static StringBuilder _log;
         private static string _temp;
+        /// <summary>The virtual drive's file.</summary>
         private static string _vhd;
+        /// <summary>The virtual drive's letter.</summary>
         private static string _drive;
+        /// <summary>The test folder on it.</summary>
         private static string Data => _drive + @"\Data";
 
+        /// <summary>Runs every step and returns 0 when all passed.</summary>
         public static int Run()
         {
             Running = true;
@@ -76,6 +85,7 @@ namespace Kudutree.Views
 
         // ================================================================== helpers
 
+        /// <summary>Runs one step, writing to the log whether it passed.</summary>
         private static void Step(string name, Action action)
         {
             var before = Errors.Count;
@@ -95,13 +105,16 @@ namespace Kudutree.Views
             }
         }
 
+        /// <summary>Adds a note to the log under the step.</summary>
         private static void Note(string text) => _log.AppendLine("      " + text);
 
+        /// <summary>Fails the step when the condition isn't true.</summary>
         private static void Expect(bool condition, string what)
         {
             if (!condition) throw new Exception("expected " + what);
         }
 
+        /// <summary>Waits until the condition is true (failing after some seconds).</summary>
         private static void WaitFor(Func<bool> condition, int seconds, string what)
         {
             var until = DateTime.UtcNow.AddSeconds(seconds);
@@ -113,12 +126,14 @@ namespace Kudutree.Views
             }
         }
 
+        /// <summary>Waits for a task while the windows keep working.</summary>
         private static void Wait(Task task, int seconds, string what)
         {
             WaitFor(() => task.IsCompleted, seconds, what);
             if (task.IsFaulted) throw task.Exception.InnerException ?? task.Exception;
         }
 
+        /// <summary>Lets the windows handle what's waiting.</summary>
         private static void Pump()
         {
             foreach (Window w in Application.Current.Windows) w.UpdateLayout();
@@ -127,6 +142,7 @@ namespace Kudutree.Views
             Application.Current.Dispatcher.Invoke(() => { }, DispatcherPriority.ContextIdle);
         }
 
+        /// <summary>Puts a window where it can't be seen.</summary>
         private static void OffScreen(Window w)
         {
             w.WindowStartupLocation = WindowStartupLocation.Manual;
@@ -137,6 +153,7 @@ namespace Kudutree.Views
             w.ShowInTaskbar = false;
         }
 
+        /// <summary>Shows a window, takes its screenshot and closes it.</summary>
         private static void ShowAndClose(Window w)
         {
             OffScreen(w);
@@ -146,6 +163,7 @@ namespace Kudutree.Views
             w.Close();
         }
 
+        /// <summary>Runs a program and returns its exit code and output.</summary>
         private static (int Code, string Output) Exec(string file, string args)
         {
             var info = new ProcessStartInfo(file, args) { UseShellExecute = false, CreateNoWindow = true, RedirectStandardOutput = true, RedirectStandardError = true };
@@ -162,12 +180,14 @@ namespace Kudutree.Views
             }
         }
 
+        /// <summary>Runs a program, failing when it fails.</summary>
         private static void Run(string file, string args)
         {
             var (code, output) = Exec(file, args);
             if (code != 0) throw new Exception($"{file} {args} failed ({code}): {output}");
         }
 
+        /// <summary>Runs Windows' diskpart with these commands.</summary>
         private static void Diskpart(params string[] commands)
         {
             var script = Path.Combine(_temp, "diskpart-" + Guid.NewGuid().ToString("N").Substring(0, 6) + ".txt");
@@ -175,6 +195,7 @@ namespace Kudutree.Views
             Run("diskpart.exe", "/s \"" + script + "\"");
         }
 
+        /// <summary>Bytes in a pattern, different for each seed.</summary>
         private static byte[] Pattern(int length, int seed)
         {
             var data = new byte[length];
@@ -189,6 +210,7 @@ namespace Kudutree.Views
             return data;
         }
 
+        /// <summary>Writes a test file on the virtual drive.</summary>
         private static void Put(string relative, byte[] data)
         {
             var path = Path.Combine(Data, relative);
@@ -198,8 +220,10 @@ namespace Kudutree.Views
 
         // ================================================================== the test drive
 
+        /// <summary>Each test file's size.</summary>
         private static readonly Dictionary<string, long> Sizes = new Dictionary<string, long>(StringComparer.OrdinalIgnoreCase);
 
+        /// <summary>Makes the virtual drive (NTFS) with the test files, links and a compressed file.</summary>
         private static void CreateDrive()
         {
             var used = new HashSet<char>(DriveInfo.GetDrives().Select(d => char.ToUpperInvariant(d.Name[0])));
@@ -252,6 +276,7 @@ namespace Kudutree.Views
             Note($"test drive {_drive}");
         }
 
+        /// <summary>The item at this path in a scan.</summary>
         private static Node Find(ScanResult scan, string relative)
         {
             var node = Queries.Find(scan.Root, Path.Combine(Data, relative));
@@ -259,6 +284,7 @@ namespace Kudutree.Views
             return node;
         }
 
+        /// <summary>Checks a scan found the test files with the right sizes.</summary>
         private static void CheckScan(ScanResult scan)
         {
             foreach (var pair in Sizes)
@@ -283,6 +309,7 @@ namespace Kudutree.Views
             Expect(types[".jpg"].Count == 3 && types[".jpg"].Size == 2_400_000 + 1_900_000 + 3_100_000, "file types count the photos");
         }
 
+        /// <summary>Scans the virtual drive the usual way.</summary>
         private static ScanResult WalkScan()
         {
             var scan = FolderScanner.Scan(_drive + "\\");
@@ -292,6 +319,7 @@ namespace Kudutree.Views
             return scan;
         }
 
+        /// <summary>Scans the virtual drive the fast way.</summary>
         private static ScanResult FastScan()
         {
             ScanResult scan;
@@ -304,6 +332,7 @@ namespace Kudutree.Views
             return scan;
         }
 
+        /// <summary>Checks both ways found the same.</summary>
         private static void Compare(ScanResult walk, ScanResult fast)
         {
             var a = Find(walk, string.Empty);
@@ -319,6 +348,7 @@ namespace Kudutree.Views
             }
         }
 
+        /// <summary>Scans the Windows drive the fast way (it must work on a real, busy drive).</summary>
         private static void SystemDriveScan()
         {
             var system = Path.GetPathRoot(Environment.GetFolderPath(Environment.SpecialFolder.Windows));
@@ -340,6 +370,9 @@ namespace Kudutree.Views
 
         // ================================================================== the window
 
+        /// <summary>
+        /// Opens real windows and drives them: scanning, the pages, saving and opening, deleting, Safe to clean.
+        /// </summary>
         private static void UiRound()
         {
             MainWindow main = null;

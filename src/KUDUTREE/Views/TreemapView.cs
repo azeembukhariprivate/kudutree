@@ -1,3 +1,5 @@
+// The treemap on screen: drawn in the background at the window's size, with the item under the mouse named and the one
+// chosen marked.
 using System;
 using System.Threading;
 using System.Threading.Tasks;
@@ -19,29 +21,50 @@ namespace Kudutree.Views
     /// </summary>
     public sealed class TreemapView : Grid
     {
+        /// <summary>The picture.</summary>
         private readonly Image _image = new Image { Stretch = Stretch.None, HorizontalAlignment = HorizontalAlignment.Left, VerticalAlignment = VerticalAlignment.Top };
+        /// <summary>Where the marks are drawn over it.</summary>
         private readonly Canvas _overlay = new Canvas { IsHitTestVisible = false, ClipToBounds = true };
+        /// <summary>The dark edge of the mark.</summary>
         private readonly Rectangle _outerMark = new Rectangle { Stroke = Brushes.Black, StrokeThickness = 3, Visibility = Visibility.Collapsed };
+        /// <summary>The light edge of the mark.</summary>
         private readonly Rectangle _innerMark = new Rectangle { Stroke = Brushes.White, StrokeThickness = 1.5, Visibility = Visibility.Collapsed };
+        /// <summary>A message (while drawing, or when there's nothing to draw).</summary>
         private readonly TextBlock _message = Ui.Subtle(string.Empty, 13, false);
+        /// <summary>Waits a moment after the size changes before drawing again.</summary>
         private readonly DispatcherTimer _debounce = new DispatcherTimer { Interval = TimeSpan.FromMilliseconds(180) };
+        /// <summary>Names the item under the mouse.</summary>
         private readonly ToolTip _tip = new ToolTip { Placement = System.Windows.Controls.Primitives.PlacementMode.Mouse };
+        /// <summary>Stops a drawing going on.</summary>
         private CancellationTokenSource _cancel;
+        /// <summary>The picture drawn.</summary>
         private TreemapImage _picture;
+        /// <summary>Screen pixels per picture pixel (for high-DPI screens).</summary>
         private double _scale = 1;
+        /// <summary>The item chosen.</summary>
         private Node _selected;
+        /// <summary>The item under the mouse.</summary>
         private Node _hover;
 
+        /// <summary>The folder drawn.</summary>
         public Node Root { get; private set; }
+        /// <summary>The file types, for the colours.</summary>
         public FileTypes Types { get; set; }
+        /// <summary>Size by room taken on the drive (else the files' size).</summary>
         public bool OnDisk { get; set; } = true;
+        /// <summary>A file type to show brighter, the rest dimmed (-1 for none).</summary>
         public int Highlight { get; set; } = -1;
+        /// <summary>The picture drawn (for the self-test).</summary>
         public TreemapImage Picture => _picture;
+        /// <summary>True while drawing.</summary>
         public bool IsRendering => _cancel != null;
 
+        /// <summary>An item was clicked.</summary>
         public event Action<Node> Selected;
+        /// <summary>An item's right-click menu was asked for.</summary>
         public event Action<Node, FrameworkElement> MenuRequested;
 
+        /// <summary>Makes the treemap.</summary>
         public TreemapView()
         {
             ClipToBounds = true;
@@ -89,6 +112,7 @@ namespace Kudutree.Views
             MouseLeave += (s, e) => _tip.IsOpen = false;
         }
 
+        /// <summary>Shows a folder (or a message instead).</summary>
         public void Show(Node root, string message = null)
         {
             Root = root;
@@ -105,6 +129,7 @@ namespace Kudutree.Views
             Render();
         }
 
+        /// <summary>Draws the picture again in the background.</summary>
         public void Render()
         {
             _cancel?.Cancel();
@@ -132,6 +157,7 @@ namespace Kudutree.Views
             }, TaskScheduler.FromCurrentSynchronizationContext());
         }
 
+        /// <summary>The item at a point.</summary>
         private Node NodeAt(Point p) => _picture?.HitTest((int)(p.X * _scale), (int)(p.Y * _scale));
 
         /// <summary>Outlines a file or folder (or, if it's too small to see, the folder it's in).</summary>
@@ -141,6 +167,7 @@ namespace Kudutree.Views
             Mark(node);
         }
 
+        /// <summary>Marks an item.</summary>
         private void Mark(Node node)
         {
             var tile = node == null ? null : _picture?.Bounds(node);

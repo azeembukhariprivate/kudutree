@@ -1,3 +1,4 @@
+// The Settings and About windows.
 using System.IO;
 using System.Windows;
 using System.Windows.Controls;
@@ -9,6 +10,7 @@ namespace Kudutree.Views
 {
     public sealed class SettingsWindow : Window
     {
+        /// <summary>Makes the Settings window.</summary>
         public SettingsWindow(Window owner)
         {
             Width = 560;
@@ -72,8 +74,10 @@ namespace Kudutree.Views
         }
     }
 
+    /// <summary>The About window.</summary>
     public static class About
     {
+        /// <summary>Makes the About window.</summary>
         public static Window Build(Window owner)
         {
             var header = Ui.Row(LogoTile.Create(64), Ui.Column(Ui.Text("KUDUTREE", 20, bold: true), Ui.Subtle("Version " + AppInfo.VersionText + " · See what takes up space", 12.5))
@@ -134,8 +138,12 @@ namespace Kudutree.Views
             return window;
         }
 
+        /// <summary>Shows the About window.</summary>
         public static void Show(Window owner) => Build(owner).ShowDialog();
 
+        /// <summary>
+        /// Opens a file that came with the app (the licence...), or the app's page online when it isn't there.
+        /// </summary>
         private static void OpenLocal(string name)
         {
             var path = Path.Combine(Path.GetDirectoryName(AppInfo.ExePath) ?? string.Empty, name);

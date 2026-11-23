@@ -1,3 +1,4 @@
+// The folder tree: a list of rows that opens and closes folders, sorts, and shows big folders a page at a time.
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -9,6 +10,7 @@ using Kudutree.Core;
 
 namespace Kudutree.Views
 {
+    /// <summary>What the tree is sorted by.</summary>
     public enum SortBy { Size, Name, Files, Modified }
 
     /// <summary>
@@ -18,21 +20,33 @@ namespace Kudutree.Views
     /// </summary>
     public sealed class TreeList
     {
+        /// <summary>How many items of a folder are shown before a "more" row.</summary>
         private const int Page = 500;
 
+        /// <summary>The rows shown.</summary>
         private readonly RowList<TreeRow> _rows = new RowList<TreeRow>();
+        /// <summary>The folders that are open.</summary>
         private readonly HashSet<Node> _expanded = new HashSet<Node>();
+        /// <summary>How many items of each folder are shown.</summary>
         private readonly Dictionary<Node, int> _shown = new Dictionary<Node, int>();
+        /// <summary>The folder at the top.</summary>
         private Node _root;
 
+        /// <summary>The list itself.</summary>
         public ListBox List { get; }
+        /// <summary>What it's sorted by.</summary>
         public SortBy Sort { get; private set; } = SortBy.Size;
+        /// <summary>Biggest (or last) first.</summary>
         public bool Descending { get; private set; } = true;
 
+        /// <summary>A row was chosen.</summary>
         public event Action<Node> Selected;
+        /// <summary>A row was double-clicked or Enter pressed.</summary>
         public event Action<Node> Activated;
+        /// <summary>A row's right-click menu was asked for.</summary>
         public event Action<Node, FrameworkElement> MenuRequested;
 
+        /// <summary>Makes the tree.</summary>
         public TreeList()
         {
             List = new ListBox { SelectionMode = SelectionMode.Single, ItemsSource = _rows, ItemTemplate = Templates.Tree }.Styled("TableList");
@@ -87,6 +101,7 @@ namespace Kudutree.Views
             };
         }
 
+        /// <summary>The row a click was on.</summary>
         private static TreeRow RowAt(object source)
         {
             for (var d = source as DependencyObject; d != null; d = System.Windows.Media.VisualTreeHelper.GetParent(d))
@@ -94,11 +109,15 @@ namespace Kudutree.Views
             return null;
         }
 
+        /// <summary>The rows shown (for the self-test).</summary>
         public IReadOnlyList<TreeRow> Rows => _rows;
+        /// <summary>The folder at the top.</summary>
         public Node Root => _root;
 
+        /// <summary>The file or folder chosen.</summary>
         public Node SelectedNode => (List.SelectedItem as TreeRow)?.Node;
 
+        /// <summary>Shows a folder at the top, open.</summary>
         public void SetRoot(Node root)
         {
             _root = root;
@@ -109,6 +128,7 @@ namespace Kudutree.Views
             if (_rows.Count > 0) List.SelectedIndex = 0;
         }
 
+        /// <summary>Sorts by this (the second click turns it round).</summary>
         public void SetSort(SortBy sort)
         {
             if (Sort == sort) Descending = !Descending;
@@ -140,6 +160,7 @@ namespace Kudutree.Views
             foreach (var r in _rows) r.Refresh();
         }
 
+        /// <summary>Adds a folder's rows and those of its open folders.</summary>
         private void Add(List<TreeRow> rows, Node node, int depth)
         {
             var open = node.IsDir && node.Has(NodeFlags.Listed) && _expanded.Contains(node);
@@ -155,6 +176,7 @@ namespace Kudutree.Views
             }
         }
 
+        /// <summary>A folder's items, sorted.</summary>
         private List<Node> Sorted(Node folder)
         {
             var kids = folder.Children.Where(c => !c.Has(NodeFlags.Deleted)).ToList();
@@ -177,6 +199,7 @@ namespace Kudutree.Views
             return ordered.ThenBy(k => k.Name, StringComparer.CurrentCultureIgnoreCase).ToList();
         }
 
+        /// <summary>Opens or closes a folder's row.</summary>
         public void Toggle(TreeRow row)
         {
             if (row.IsMore || !row.Node.IsDir || !row.Node.Has(NodeFlags.Listed) || row.Node.Has(NodeFlags.Link)) return;
@@ -186,11 +209,13 @@ namespace Kudutree.Views
             if (index >= 0 && index < _rows.Count) List.SelectedIndex = index;
         }
 
+        /// <summary>Opens a folder and the folders it's in.</summary>
         public void Expand(Node node)
         {
             if (node.IsDir && _expanded.Add(node)) Rebuild();
         }
 
+        /// <summary>Shows the next page of a big folder.</summary>
         private void ShowMore(TreeRow row)
         {
             _shown[row.MoreOf] = (_shown.TryGetValue(row.MoreOf, out var n) ? n : Page) + Page;

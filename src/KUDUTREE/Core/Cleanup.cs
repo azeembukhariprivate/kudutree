@@ -1,3 +1,5 @@
+// Safe to clean: the spots that hold leftovers (temporary files, caches, the Recycle Bin, Windows' own leftovers),
+// measuring them, and cleaning only what's inside them.
 using System;
 using System.Collections.Generic;
 using System.IO;
@@ -23,9 +25,13 @@ namespace Kudutree.Core
     /// <summary>One kind of file that's safe to clean, and the exact folders it lives in.</summary>
     public sealed class CleanSpot
     {
+        /// <summary>Its short name, used in settings and tests.</summary>
         public string Id { get; set; }
+        /// <summary>Its name as shown.</summary>
         public string Name { get; set; }
+        /// <summary>What it is and why it's safe to clean.</summary>
         public string About { get; set; }
+        /// <summary>How it's cleaned: to the Recycle Bin, or for good (Windows-wide leftovers).</summary>
         public CleanWay Way { get; set; }
         /// <summary>The folders whose contents are cleaned (never the folders themselves).</summary>
         public List<string> Folders { get; set; } = new List<string>();
@@ -35,25 +41,37 @@ namespace Kudutree.Core
         public TimeSpan MinAge { get; set; }
         /// <summary>Only files whose names match this, like "thumbcache_*.db" (null: everything).</summary>
         public string Pattern { get; set; }
+        /// <summary>
+        /// True when cleaning it needs administrator rights (everything not sent to the Recycle Bin).
+        /// </summary>
         public bool NeedsAdmin => Way != CleanWay.RecycleBin;
     }
 
     /// <summary>A file or folder that will be cleaned as one: a top-level item in one of a spot's folders.</summary>
     public sealed class CleanItem
     {
+        /// <summary>Where it is.</summary>
         public string Path { get; set; }
+        /// <summary>True for a folder.</summary>
         public bool IsDir { get; set; }
+        /// <summary>How many bytes it holds.</summary>
         public long Bytes { get; set; }
+        /// <summary>How many files it holds.</summary>
         public int Files { get; set; }
+        /// <summary>When the newest thing in it last changed.</summary>
         public DateTime Newest { get; set; }
     }
 
     /// <summary>What a spot holds now.</summary>
     public sealed class Measured
     {
+        /// <summary>The spot measured.</summary>
         public CleanSpot Spot { get; set; }
+        /// <summary>The items found in it.</summary>
         public List<CleanItem> Items { get; set; } = new List<CleanItem>();
+        /// <summary>How many bytes they hold.</summary>
         public long Bytes => Items.Sum(i => i.Bytes);
+        /// <summary>How many files they hold.</summary>
         public int Files => Items.Sum(i => i.Files);
         /// <summary>Items left because they changed too recently.</summary>
         public int TooNew { get; set; }
@@ -62,7 +80,9 @@ namespace Kudutree.Core
     /// <summary>What cleaning did.</summary>
     public sealed class CleanResult
     {
+        /// <summary>How many bytes were freed.</summary>
         public long Freed { get; set; }
+        /// <summary>How many files were cleaned.</summary>
         public int FilesCleaned { get; set; }
         /// <summary>Items that couldn't be cleaned (usually because a program has them open).</summary>
         public List<string> Skipped { get; } = new List<string>();
@@ -71,12 +91,18 @@ namespace Kudutree.Core
     /// <summary>The folders this PC uses (passed in, so the tests can use made-up ones).</summary>
     public sealed class Places
     {
+        /// <summary>The temporary files folder.</summary>
         public string Temp { get; set; }
+        /// <summary>The person's local app data folder.</summary>
         public string LocalAppData { get; set; }
+        /// <summary>The Windows folder.</summary>
         public string Windows { get; set; }
+        /// <summary>The folder shared by every user's programs (ProgramData).</summary>
         public string ProgramData { get; set; }
+        /// <summary>The drive Windows is on.</summary>
         public string SystemDrive { get; set; }
 
+        /// <summary>This PC's real folders.</summary>
         public static Places ThisPc()
         {
             var windows = Environment.GetFolderPath(Environment.SpecialFolder.Windows);
@@ -97,8 +123,10 @@ namespace Kudutree.Core
     /// </summary>
     public static class Cleanup
     {
+        /// <summary>The cache folders browsers keep inside each profile.</summary>
         private static readonly string[] CacheFolders = { "Cache", "Code Cache", "GPUCache" };
 
+        /// <summary>Every spot, for these places.</summary>
         public static List<CleanSpot> Spots(Places p)
         {
             var spots = new List<CleanSpot>();
@@ -172,6 +200,7 @@ namespace Kudutree.Core
             return spots;
         }
 
+        /// <summary>A browser's caches as a spot.</summary>
         private static CleanSpot Browser(string id, string name, List<string> folders) => new CleanSpot
         {
             Id = id, Name = name + " cache", Way = CleanWay.RecycleBin, Folders = folders,
@@ -182,6 +211,7 @@ namespace Kudutree.Core
         private static List<string> ChromiumProfiles(string userData) =>
             Subfolders(userData).SelectMany(profile => CacheFolders.Select(c => Path.Combine(profile, c))).ToList();
 
+        /// <summary>The folders directly inside a folder (none when it can't be listed).</summary>
         private static IEnumerable<string> Subfolders(string folder)
         {
             try
@@ -245,6 +275,7 @@ namespace Kudutree.Core
             return m;
         }
 
+        /// <summary>Measures one item (skipping links, and folders holding links), or null when it's left.</summary>
         private static CleanItem Describe(FileSystemInfo e, CancellationToken cancel)
         {
             try
@@ -279,6 +310,7 @@ namespace Kudutree.Core
             }
         }
 
+        /// <summary>When an item last changed (written or made, whichever is later).</summary>
         private static DateTime Latest(FileSystemInfo i) => i.LastWriteTime > i.CreationTime ? i.LastWriteTime : i.CreationTime;
 
         // ================================================================ cleaning
@@ -336,6 +368,7 @@ namespace Kudutree.Core
             return result;
         }
 
+        /// <summary>Counts an item as cleaned.</summary>
         private static void Done(CleanResult r, CleanItem i, Action<long> progress)
         {
             r.Freed += i.Bytes;
@@ -343,8 +376,10 @@ namespace Kudutree.Core
             progress?.Invoke(r.Freed);
         }
 
+        /// <summary>True when the item is still there.</summary>
         private static bool Exists(CleanItem i) => i.IsDir ? Directory.Exists(i.Path) : File.Exists(i.Path);
 
+        /// <summary>Items in batches of this size.</summary>
         private static IEnumerable<List<CleanItem>> Batches(List<CleanItem> items, int size)
         {
             for (var i = 0; i < items.Count; i += size) yield return items.Skip(i).Take(size).ToList();

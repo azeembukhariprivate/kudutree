@@ -1,3 +1,4 @@
+// Finds files that are exact copies: the same size first, then the same start, then the same whole content (SHA-256).
 using System;
 using System.Collections.Generic;
 using System.IO;
@@ -10,7 +11,9 @@ namespace Kudutree.Core
     /// <summary>Files with exactly the same contents.</summary>
     public sealed class DuplicateGroup
     {
+        /// <summary>The size of each file.</summary>
         public long Size;
+        /// <summary>The files that are the same.</summary>
         public List<Node> Files = new List<Node>();
 
         /// <summary>Space that would be freed by keeping just one copy.</summary>
@@ -19,10 +22,15 @@ namespace Kudutree.Core
 
     public sealed class DuplicateProgress
     {
+        /// <summary>What it's doing now.</summary>
         public volatile string Phase = "Looking for files of the same size";
+        /// <summary>How many files are looked at so far.</summary>
         public long Done;
+        /// <summary>How many there are to look at.</summary>
         public long Total;
+        /// <summary>How many bytes have been read.</summary>
         public long BytesRead;
+        /// <summary>How many files couldn't be read.</summary>
         public int Unreadable;
     }
 
@@ -33,9 +41,14 @@ namespace Kudutree.Core
     /// </summary>
     public static class Duplicates
     {
+        /// <summary>How much of each file's start is read first (64 KB).</summary>
         private const int Head = 64 * 1024;
+        /// <summary>
+        /// Files kept only online (OneDrive and the like): they're left out, so nothing is downloaded.
+        /// </summary>
         private const FileAttributes Cloud = (FileAttributes)0x400000 | (FileAttributes)0x40000 | FileAttributes.Offline;
 
+        /// <summary>The groups of exact copies of at least minSize bytes, biggest waste first.</summary>
         public static List<DuplicateGroup> Find(Node root, long minSize, DuplicateProgress progress = null, CancellationToken token = default)
         {
             progress = progress ?? new DuplicateProgress();
@@ -102,6 +115,7 @@ namespace Kudutree.Core
 #endif
         }
 
+        /// <summary>A file's checksum of its first limit bytes (or all of it), or null when it can't be read.</summary>
         private static string Hash(Node file, long limit, DuplicateProgress progress, CancellationToken token)
         {
             try

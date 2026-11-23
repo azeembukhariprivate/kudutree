@@ -1,3 +1,5 @@
+// The kinds of file found (by ending), each with its colour on the treemap, and the groups they belong to (pictures,
+// music, video...).
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -7,30 +9,42 @@ namespace Kudutree.Core
     /// <summary>All files of one extension in a scan.</summary>
     public sealed class FileType
     {
+        /// <summary>Its number (also its colour's place).</summary>
         public int Index;
         /// <summary>".mp4", or "" for files without an extension.</summary>
         public string Extension;
+        /// <summary>Its group, like "Pictures".</summary>
         public string Group;
+        /// <summary>How many bytes its files hold.</summary>
         public long Size;
+        /// <summary>How much room they take on the drive.</summary>
         public long Alloc;
+        /// <summary>How many files there are.</summary>
         public int Count;
         /// <summary>Palette colour (0–11) for the biggest types; -1 for the rest, which are drawn grey.</summary>
         public int Color = -1;
 
+        /// <summary>Its size: on the drive, or as files.</summary>
         public long Measure(bool onDisk) => onDisk ? Alloc : Size;
+        /// <summary>Its ending, or "(no extension)".</summary>
         public string Title => Extension.Length == 0 ? "(no extension)" : Extension;
     }
 
     /// <summary>The file types of a scan, with their totals and the colours used for them in the treemap.</summary>
     public sealed class FileTypes
     {
+        /// <summary>How many colours there are for file kinds.</summary>
         public const int Colors = 12;
 
+        /// <summary>Every kind found.</summary>
         public List<FileType> All { get; } = new List<FileType>();
+        /// <summary>Each kind by its ending.</summary>
         private readonly Dictionary<string, FileType> _byExtension = new Dictionary<string, FileType>(StringComparer.Ordinal);
 
+        /// <summary>The kind with this number, or null.</summary>
         public FileType Get(int index) => index >= 0 && index < All.Count ? All[index] : null;
 
+        /// <summary>The kind for an ending (made the first time).</summary>
         public FileType For(string extension)
         {
             if (!_byExtension.TryGetValue(extension, out var t))
@@ -106,8 +120,10 @@ namespace Kudutree.Core
             }
         }
 
+        /// <summary>The group of each ending.</summary>
         private static readonly Dictionary<string, string> Groups = BuildGroups();
 
+        /// <summary>Makes the list of endings and their groups.</summary>
         private static Dictionary<string, string> BuildGroups()
         {
             var map = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
@@ -126,6 +142,7 @@ namespace Kudutree.Core
             return map;
         }
 
+        /// <summary>The group of an ending ("Other" when it isn't known).</summary>
         public static string GroupOf(string extension) =>
             extension.Length > 0 && Groups.TryGetValue(extension, out var g) ? g : "Other";
     }

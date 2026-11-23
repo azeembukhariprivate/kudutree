@@ -1,3 +1,5 @@
+// Reading a drive's bytes directly for the fast NTFS scan: a whole drive (with administrator rights), or a disk image
+// file for the tests; and the Windows calls used.
 using System;
 using System.ComponentModel;
 using System.IO;
@@ -20,8 +22,10 @@ namespace Kudutree.Core
     /// <summary>An image file (or any file) read as a disk. Used for drive images and by the tests.</summary>
     public sealed class ImageDevice : IBlockDevice
     {
+        /// <summary>The image file.</summary>
         private readonly FileStream _stream;
 
+        /// <summary>Opens an image file to read.</summary>
         public ImageDevice(string path, int sectorSize = 512)
         {
             Name = path;
@@ -29,10 +33,14 @@ namespace Kudutree.Core
             _stream = new FileStream(path, FileMode.Open, FileAccess.Read, FileShare.ReadWrite | FileShare.Delete, 1 << 16, FileOptions.RandomAccess);
         }
 
+        /// <summary>The file's name.</summary>
         public string Name { get; }
+        /// <summary>How big it is.</summary>
         public long Length => _stream.Length;
+        /// <summary>How big a sector is.</summary>
         public int SectorSize { get; }
 
+        /// <summary>Reads bytes from a place in the image.</summary>
         public void Read(long offset, byte[] buffer, int index, int count)
         {
             if (offset < 0 || offset + count > Length) throw new IOException($"Read past the end of {Name}.");
@@ -49,6 +57,7 @@ namespace Kudutree.Core
             }
         }
 
+        /// <summary>Closes the file.</summary>
         public void Dispose() => _stream.Dispose();
     }
 
@@ -58,10 +67,14 @@ namespace Kudutree.Core
     /// </summary>
     public sealed class VolumeDevice : IBlockDevice
     {
+        /// <summary>The drive, opened for reading.</summary>
         private readonly SafeFileHandle _handle;
+        /// <summary>Guards reading (one read at a time).</summary>
         private readonly object _lock = new object();
+        /// <summary>A buffer for reads that don't fall on sector edges (the drive only reads whole sectors).</summary>
         private byte[] _aligned = new byte[0];
 
+        /// <summary>A drive opened to read.</summary>
         private VolumeDevice(SafeFileHandle handle, string name, long length, int sectorSize)
         {
             _handle = handle;
@@ -70,8 +83,11 @@ namespace Kudutree.Core
             SectorSize = sectorSize;
         }
 
+        /// <summary>The drive's name, like "C:".</summary>
         public string Name { get; }
+        /// <summary>How big it is.</summary>
         public long Length { get; }
+        /// <summary>How big a sector is.</summary>
         public int SectorSize { get; }
 
         /// <summary>Opens a drive by letter ("D:" or "D:\"). Throws UnauthorizedAccessException without administrator rights.</summary>
@@ -113,6 +129,7 @@ namespace Kudutree.Core
             return new VolumeDevice(handle, $"Drive {letter}:", length, sectorSize);
         }
 
+        /// <summary>The letter of a drive, from a path like "C:\".</summary>
         public static char DriveLetter(string drive)
         {
             var d = (drive ?? string.Empty).Trim();
@@ -120,6 +137,7 @@ namespace Kudutree.Core
             return char.ToUpperInvariant(d[0]);
         }
 
+        /// <summary>Reads bytes from a place on the drive (through whole sectors).</summary>
         public void Read(long offset, byte[] buffer, int index, int count)
         {
             if (count == 0) return;
@@ -143,6 +161,7 @@ namespace Kudutree.Core
             }
         }
 
+        /// <summary>Closes the drive.</summary>
         public void Dispose() => _handle.Dispose();
     }
 
@@ -181,6 +200,7 @@ namespace Kudutree.Core
 
     public static class Native
     {
+        /// <summary>Windows' constants for opening and asking drives (as in Windows' own headers).</summary>
         public const uint GENERIC_READ = 0x80000000;
         public const uint GENERIC_WRITE = 0x40000000;
         public const uint FILE_SHARE_READ = 1, FILE_SHARE_WRITE = 2, FILE_SHARE_DELETE = 4;
@@ -190,26 +210,33 @@ namespace Kudutree.Core
         public const uint IOCTL_STORAGE_QUERY_PROPERTY = 0x002D1400;
         public const uint FSCTL_ALLOW_EXTENDED_DASD_IO = 0x00090083;
 
+        /// <summary>Opens a file or drive.</summary>
         [DllImport("kernel32.dll", SetLastError = true, CharSet = CharSet.Unicode)]
         public static extern SafeFileHandle CreateFile(string name, uint access, uint share, IntPtr security, uint creation, uint flags, IntPtr template);
 
+        /// <summary>Asks a drive something (its size, its sectors...).</summary>
         [DllImport("kernel32.dll", SetLastError = true)]
         public static extern bool DeviceIoControl(SafeFileHandle device, uint code, byte[] input, int inputSize, byte[] output, int outputSize, out int returned, IntPtr overlapped);
 
+        /// <summary>Writes what's waiting to the drive.</summary>
         [DllImport("kernel32.dll", SetLastError = true)]
         public static extern bool FlushFileBuffers(SafeFileHandle file);
 
+        /// <summary>Moves to a place in a file or drive.</summary>
         [DllImport("kernel32.dll", SetLastError = true)]
         public static extern bool SetFilePointerEx(SafeFileHandle file, long distance, out long newPosition, uint method);
 
+        /// <summary>Reads into memory.</summary>
         [DllImport("kernel32.dll", SetLastError = true)]
         private static extern unsafe bool ReadFile(SafeFileHandle file, byte* buffer, int count, out int read, IntPtr overlapped);
 
+        /// <summary>Reads into a byte array.</summary>
         public static unsafe bool ReadFile(SafeFileHandle file, byte[] buffer, int count, out int read, IntPtr overlapped, int offset)
         {
             fixed (byte* p = buffer) return ReadFile(file, p + offset, count, out read, overlapped);
         }
 
+        /// <summary>Constants for listing a folder by its handle and for links.</summary>
         public const uint FILE_LIST_DIRECTORY = 0x0001;
         public const uint FILE_FLAG_BACKUP_SEMANTICS = 0x02000000;
         public const int FileIdBothDirectoryInfo = 10;
@@ -217,20 +244,25 @@ namespace Kudutree.Core
         public const uint IO_REPARSE_TAG_MOUNT_POINT = 0xA0000003;
         public const uint IO_REPARSE_TAG_SYMLINK = 0xA000000C;
 
+        /// <summary>Gets details about an open file (used to list folders quickly).</summary>
         [DllImport("kernel32.dll", SetLastError = true)]
         [return: MarshalAs(UnmanagedType.Bool)]
         public static extern bool GetFileInformationByHandleEx(SafeFileHandle handle, int infoClass, byte[] buffer, int size);
 
+        /// <summary>A drive's cluster and sector sizes.</summary>
         [DllImport("kernel32.dll", SetLastError = true, CharSet = CharSet.Unicode)]
         [return: MarshalAs(UnmanagedType.Bool)]
         public static extern bool GetDiskFreeSpace(string root, out uint sectorsPerCluster, out uint bytesPerSector, out uint freeClusters, out uint totalClusters);
 
+        /// <summary>How much room a compressed file takes on the drive.</summary>
         [DllImport("kernel32.dll", SetLastError = true, CharSet = CharSet.Unicode)]
         public static extern uint GetCompressedFileSize(string file, out uint high);
 
+        /// <summary>The drive or mounted folder a path is on.</summary>
         [DllImport("kernel32.dll", SetLastError = true, CharSet = CharSet.Unicode)]
         public static extern bool GetVolumePathName(string fileName, System.Text.StringBuilder volumePath, int length);
 
+        /// <summary>The drive's own volume name, from where it's mounted.</summary>
         [DllImport("kernel32.dll", SetLastError = true, CharSet = CharSet.Unicode)]
         public static extern bool GetVolumeNameForVolumeMountPoint(string mountPoint, System.Text.StringBuilder volumeName, int length);
     }

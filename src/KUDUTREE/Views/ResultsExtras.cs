@@ -1,3 +1,4 @@
+// The results' other pages: old files, empty folders, duplicates, and what changed since a saved scan.
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -13,38 +14,65 @@ namespace Kudutree.Views
     /// <summary>The "Old & empty", "Duplicates" and "Changes" tabs.</summary>
     public sealed partial class ResultsView
     {
+        /// <summary>How long ago old files last changed.</summary>
         private static readonly (string Text, int Days)[] AgeChoices = { ("for a year", 365), ("for 2 years", 730), ("for 3 years", 1095), ("for 5 years", 1826) };
+        /// <summary>How big old files must be.</summary>
         private static readonly (string Text, long Bytes)[] OldSizeChoices = { ("of any size", 1), ("of 1 MB or more", 1L << 20), ("of 10 MB or more", 10L << 20), ("of 100 MB or more", 100L << 20) };
+        /// <summary>How big duplicates must be.</summary>
         private static readonly (string Text, long Bytes)[] DupSizeChoices = { ("100 KB or more", 100L << 10), ("1 MB or more", 1L << 20), ("10 MB or more", 10L << 20), ("100 MB or more", 100L << 20), ("Any size", 1) };
 
+        /// <summary>The old files' rows.</summary>
         private readonly RowList<ItemRow> _oldRows = new RowList<ItemRow>();
+        /// <summary>The empty folders' rows.</summary>
         private readonly RowList<ItemRow> _emptyRows = new RowList<ItemRow>();
+        /// <summary>The duplicates' rows.</summary>
         private readonly RowList<ItemRow> _dupRows = new RowList<ItemRow>();
+        /// <summary>The changes' rows.</summary>
         private readonly RowList<ItemRow> _changeRows = new RowList<ItemRow>();
+        /// <summary>The age chosen.</summary>
         private readonly ComboBox _age = new ComboBox { MinWidth = 120 };
+        /// <summary>The size of old files chosen.</summary>
         private readonly ComboBox _oldSize = new ComboBox { MinWidth = 150 };
+        /// <summary>The size of duplicates chosen.</summary>
         private readonly ComboBox _dupSize = new ComboBox { MinWidth = 150 };
+        /// <summary>The saved scan to compare with.</summary>
         private readonly ComboBox _savedScans = new ComboBox { MinWidth = 320 };
+        /// <summary>A line about the old files.</summary>
         private readonly TextBlock _oldStatus = Ui.Subtle(string.Empty, 12, false);
+        /// <summary>A line about the empty folders.</summary>
         private readonly TextBlock _emptyStatus = Ui.Subtle(string.Empty, 12, false);
+        /// <summary>A line about the duplicates.</summary>
         private readonly TextBlock _dupStatus = Ui.Subtle(string.Empty, 12, false);
+        /// <summary>A line about the changes.</summary>
         private readonly TextBlock _changeStatus = Ui.Subtle(string.Empty, 12);
+        /// <summary>The pages, once made.</summary>
         private UIElement _oldPage, _dupPage, _changePage;
+        /// <summary>Stops looking for duplicates.</summary>
         private CancellationTokenSource _dupCancel;
+        /// <summary>The last comparison.</summary>
         private ComparisonResult _comparison;
+        /// <summary>The kind of change shown ("All", "Grew"...).</summary>
         private string _changeFilter = "All";
 
+        /// <summary>The old files' rows (for the self-test).</summary>
         public IReadOnlyList<ItemRow> OldRows => _oldRows;
+        /// <summary>The empty folders' rows.</summary>
         public IReadOnlyList<ItemRow> EmptyRows => _emptyRows;
+        /// <summary>The duplicates' rows.</summary>
         public IReadOnlyList<ItemRow> DuplicateRows => _dupRows;
+        /// <summary>The changes' rows.</summary>
         public IReadOnlyList<ItemRow> ChangeRows => _changeRows;
+        /// <summary>The last comparison.</summary>
         public ComparisonResult LastComparison => _comparison;
 
+        /// <summary>The button that moves the empty folders to the Recycle Bin.</summary>
         private Button RecycleEmptyButton => _recycleEmptyButton ?? (_recycleEmptyButton = Ui.Small(Ui.Button("Move them all to the Recycle Bin", "IconTrash", "SecondaryButton", async (s, e) => await RecycleEmptyFolders(true))));
+        /// <summary>That button, once made.</summary>
         private Button _recycleEmptyButton;
 
         // ================================================================== old and empty
 
+        /// <summary>The old files and empty folders page.</summary>
         private UIElement OldPage()
         {
             if (_oldPage == null)
@@ -78,6 +106,7 @@ namespace Kudutree.Views
             return _oldPage;
         }
 
+        /// <summary>Fills the old files and empty folders.</summary>
         private void FillOld()
         {
             if (Scan == null || _live || _age.SelectedIndex < 0) return;
@@ -114,6 +143,7 @@ namespace Kudutree.Views
 
         // ================================================================== duplicates
 
+        /// <summary>The duplicates page.</summary>
         private UIElement DuplicatesPage()
         {
             if (_dupPage != null) return _dupPage;
@@ -138,8 +168,10 @@ namespace Kudutree.Views
             return _dupPage = grid;
         }
 
+        /// <summary>The buttons to look for duplicates and stop.</summary>
         private Button _findDupsButton, _stopDupsButton;
 
+        /// <summary>Looks for duplicates in the background and lists them.</summary>
         public async Task FindDuplicates(long? minSize = null)
         {
             if (Scan == null || _live || _dupCancel != null) return;
@@ -193,6 +225,7 @@ namespace Kudutree.Views
 
         // ================================================================== changes since a saved scan
 
+        /// <summary>The changes page.</summary>
         private UIElement ChangesPage()
         {
             if (_changePage == null)
@@ -228,6 +261,7 @@ namespace Kudutree.Views
             return _changePage;
         }
 
+        /// <summary>Fills the list of saved scans of the same place.</summary>
         private void FillSavedScans()
         {
             _savedScans.Items.Clear();
@@ -241,11 +275,13 @@ namespace Kudutree.Views
                     : "Choose a saved scan to see what grew, shrank, appeared or went away since then.";
         }
 
+        /// <summary>Compares with the saved scan chosen.</summary>
         private async Task CompareWithSelected()
         {
             if ((_savedScans.SelectedItem as ComboBoxItem)?.Tag is string file) await CompareWith(file);
         }
 
+        /// <summary>Compares the scan with a saved one and lists what changed.</summary>
         public async Task CompareWith(string file)
         {
             if (Scan == null || _live) return;
@@ -272,6 +308,7 @@ namespace Kudutree.Views
             }
         }
 
+        /// <summary>Fills the changes (the kind chosen).</summary>
         private void FillChanges()
         {
             if (_comparison == null) return;
@@ -307,6 +344,7 @@ namespace Kudutree.Views
 
         // ================================================================== keeping the tabs in step
 
+        /// <summary>Empties the other pages (for a new scan).</summary>
         private void ResetExtras()
         {
             _oldRows.Replace(Enumerable.Empty<ItemRow>());

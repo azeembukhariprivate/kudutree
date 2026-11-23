@@ -1,34 +1,47 @@
+// Compares a saved scan with the current one: what grew, shrank, is new or was removed.
 using System;
 using System.Collections.Generic;
 using System.Linq;
 
 namespace Kudutree.Core
 {
+    /// <summary>What happened to a file or folder.</summary>
     public enum ChangeKind { Grew, Shrank, New, Removed }
 
     /// <summary>A file or folder whose size is different from a saved scan.</summary>
     public sealed class Change
     {
+        /// <summary>Its path below the folder scanned.</summary>
         public string Path;
+        /// <summary>True for a folder.</summary>
         public bool IsDir;
         /// <summary>The item in the current scan (null when it's gone).</summary>
         public Node Now;
         /// <summary>The item in the saved scan (null when it's new).</summary>
         public Node Then;
+        /// <summary>Its size then.</summary>
         public long Before;
+        /// <summary>Its size now.</summary>
         public long After;
 
+        /// <summary>How much it changed.</summary>
         public long Delta => After - Before;
+        /// <summary>What happened to it.</summary>
         public ChangeKind Kind => Then == null ? ChangeKind.New : Now == null ? ChangeKind.Removed : Delta >= 0 ? ChangeKind.Grew : ChangeKind.Shrank;
     }
 
     /// <summary>What changed between a saved scan and the current one.</summary>
     public sealed class ComparisonResult
     {
+        /// <summary>The saved scan.</summary>
         public ScanResult Then;
+        /// <summary>Every change, biggest first.</summary>
         public List<Change> Changes = new List<Change>();
+        /// <summary>The total then.</summary>
         public long Before;
+        /// <summary>The total now.</summary>
         public long After;
+        /// <summary>How much the total changed.</summary>
         public long Delta => After - Before;
     }
 
@@ -74,6 +87,7 @@ namespace Kudutree.Core
             return result;
         }
 
+        /// <summary>An item's path below the folder scanned.</summary>
         private static string PathIn(Node folder, string name)
         {
             var p = folder.Path;

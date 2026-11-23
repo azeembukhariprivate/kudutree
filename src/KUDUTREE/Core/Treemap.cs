@@ -1,3 +1,5 @@
+// The treemap: every file a rectangle sized by how big it is, inside its folders, coloured by its kind and shaded like
+// a cushion.
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -8,19 +10,24 @@ namespace Kudutree.Core
     /// <summary>A rectangle in the treemap, in pixels.</summary>
     public struct Tile
     {
+        /// <summary>Where the tile is and how big, in pixels.</summary>
         public int X, Y, W, H;
+        /// <summary>The file or folder.</summary>
         public Node Node;
 
+        /// <summary>True when the point is inside the tile.</summary>
         public bool Contains(int x, int y) => x >= X && y >= Y && x < X + W && y < Y + H;
     }
 
     public sealed class TreemapImage
     {
+        /// <summary>The picture's size, in pixels.</summary>
         public int Width, Height;
         /// <summary>BGRA pixels, row by row.</summary>
         public int[] Pixels;
         /// <summary>Every drawn folder and file, parents before what's inside them.</summary>
         public List<Tile> Tiles = new List<Tile>();
+        /// <summary>Each item's tile, by its place in Tiles (made the first time it's asked for).</summary>
         private Dictionary<Node, int> _index;
 
         /// <summary>The deepest item at a point (a file, or a folder too small to show what's inside).</summary>
@@ -52,16 +59,21 @@ namespace Kudutree.Core
     /// </summary>
     public static class Treemap
     {
+        /// <summary>The colours of the file kinds.</summary>
         public static readonly int[] Palette =
         {
             0x3B82F6, 0xEF4444, 0x22C55E, 0xEAB308, 0x06B6D4, 0xD946EF, 0xF97316, 0x8B5CF6, 0x14B8A6, 0xEC4899, 0x84CC16
         };
+        /// <summary>The colour for files of kinds past the last colour.</summary>
         public const int Grey = 0xA3A3A3;
+        /// <summary>The colour of folders' own space.</summary>
         public const int FolderGrey = 0x8A8A8A;
+        /// <summary>The colour of tiles that are dimmed.</summary>
         public const int Dimmed = 0x3A3A3A;
 
         // Cushion shading (van Wijk and van de Wetering), with WinDirStat's usual settings.
         private const double Height = 0.38, ScaleFactor = 0.91, Ambient = 0.15, Diffuse = 1 - Ambient, Gain = 1.12;
+        /// <summary>Where the light comes from, for the shading.</summary>
         private static readonly double Lx, Ly, Lz;
 
         static Treemap()
@@ -72,6 +84,7 @@ namespace Kudutree.Core
             Lz = 10 / len;
         }
 
+        /// <summary>A file's colour, from its kind.</summary>
         public static int ColorOf(Node node, FileTypes types)
         {
             if (node.IsDir) return FolderGrey;
@@ -91,6 +104,7 @@ namespace Kudutree.Core
             return image;
         }
 
+        /// <summary>Draws a folder and what's inside it into the rectangle given.</summary>
         private static void Draw(TreemapImage image, Node node, double x, double y, double w, double h, double[] surface, double ridge,
             bool asRoot, bool onDisk, FileTypes types, CancellationToken token, int highlight)
         {
@@ -116,6 +130,7 @@ namespace Kudutree.Core
 
         public struct Rect
         {
+            /// <summary>A rectangle with fractional edges.</summary>
             public double X, Y, W, H;
         }
 
@@ -188,8 +203,10 @@ namespace Kudutree.Core
             return result;
         }
 
+        /// <summary>How far a rectangle is from a square (the layout keeps tiles near squares).</summary>
         private static double Ratio(double a, double b) => a <= 0 || b <= 0 ? double.MaxValue : Math.Max(a / b, b / a);
 
+        /// <summary>Adds a ridge to the cushion for a rectangle (so each folder looks raised).</summary>
         private static void AddRidge(double x, double y, double w, double h, double[] s, double ridge)
         {
             var h4 = 4 * ridge;
@@ -201,6 +218,7 @@ namespace Kudutree.Core
             s[1] -= hf;
         }
 
+        /// <summary>Fills a tile's pixels with its colour, shaded by the cushion.</summary>
         private static void Fill(TreemapImage image, int x0, int y0, int x1, int y1, double[] s, int rgb)
         {
             double r = (rgb >> 16) & 0xFF, g = (rgb >> 8) & 0xFF, b = rgb & 0xFF;
@@ -224,6 +242,7 @@ namespace Kudutree.Core
             }
         }
 
+        /// <summary>A colour part kept between 0 and 255.</summary>
         private static int Clamp(double v) => v < 0 ? 0 : v > 255 ? 255 : (int)v;
     }
 }

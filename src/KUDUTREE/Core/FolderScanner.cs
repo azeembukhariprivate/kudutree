@@ -1,3 +1,5 @@
+// The usual scan: lists folders one by one with several threads (for any drive, network folders too), counting each
+// file once even when it has more than one name.
 using System;
 using System.Collections.Concurrent;
 using System.Collections.Generic;
@@ -15,15 +17,27 @@ namespace Kudutree.Core
     /// </summary>
     public sealed class FolderScanner
     {
+        /// <summary>Where to report how far the scan is.</summary>
         private readonly ScanProgress _progress;
+        /// <summary>Stops the scan.</summary>
         private readonly CancellationToken _token;
+        /// <summary>Folders waiting to be listed.</summary>
         private readonly ConcurrentQueue<Node> _queue = new ConcurrentQueue<Node>();
+        /// <summary>Folders that couldn't be read.</summary>
         private readonly ConcurrentBag<string> _unreadable = new ConcurrentBag<string>();
+        /// <summary>
+        /// Files already counted, by their id (split in 64 parts, each with its own lock), so a file with several names
+        /// counts once.
+        /// </summary>
         private readonly HashSet<long>[] _seenIds = new HashSet<long>[64];
+        /// <summary>True when files with several names are counted once (not on network folders).</summary>
         private readonly bool _dedupeLinks;
+        /// <summary>The drive's cluster size (to work out room taken).</summary>
         private readonly long _cluster;
+        /// <summary>How many folders are waiting or being listed.</summary>
         private int _pending;
 
+        /// <summary>A scanner for one folder.</summary>
         private FolderScanner(string root, ScanProgress progress, CancellationToken token)
         {
             _progress = progress;
@@ -33,6 +47,7 @@ namespace Kudutree.Core
             for (var i = 0; i < _seenIds.Length; i++) _seenIds[i] = new HashSet<long>();
         }
 
+        /// <summary>Scans a folder and everything below it.</summary>
         public static ScanResult Scan(string path, ScanProgress progress = null, CancellationToken token = default, Action<ScanResult> started = null)
         {
             progress = progress ?? new ScanProgress();
@@ -68,6 +83,7 @@ namespace Kudutree.Core
             return result;
         }
 
+        /// <summary>One thread's work: lists folders from the queue until none are left.</summary>
         private void Work()
         {
             while (true)
@@ -84,6 +100,7 @@ namespace Kudutree.Core
             }
         }
 
+        /// <summary>Lists one folder (quickly through Windows when it can), adding its files and folders.</summary>
         private void List(Node folder)
         {
             var path = folder.Path;
@@ -138,6 +155,7 @@ namespace Kudutree.Core
             lock (set) return !set.Add(fileId);
         }
 
+        /// <summary>True for a link to another folder (not followed).</summary>
         private static bool IsFolderLink(uint tag) => tag == Native.IO_REPARSE_TAG_MOUNT_POINT || tag == Native.IO_REPARSE_TAG_SYMLINK;
 
         /// <summary>
@@ -210,6 +228,7 @@ namespace Kudutree.Core
             }
         }
 
+        /// <summary>Lists a folder the ordinary .NET way (when the quick way isn't there).</summary>
         private List<Node> ListManaged(string path)
         {
             var list = new List<Node>();
@@ -231,6 +250,7 @@ namespace Kudutree.Core
             return list;
         }
 
+        /// <summary>Files kept only online.</summary>
         private const FileAttributes Cloud = (FileAttributes)0x400000 | (FileAttributes)0x40000 | FileAttributes.Offline;
 
         /// <summary>Space on the drive when the listing doesn't say: whole clusters, or what Windows reports for compressed and sparse files.</summary>
@@ -245,6 +265,7 @@ namespace Kudutree.Core
             return size == 0 ? 0 : (size + _cluster - 1) / _cluster * _cluster;
         }
 
+        /// <summary>The cluster size of the drive a path is on.</summary>
         public static long ClusterSize(string path)
         {
             if (Paths.IsWindows)
@@ -259,6 +280,7 @@ namespace Kudutree.Core
             return 4096;
         }
 
+        /// <summary>A Windows file time as .NET ticks.</summary>
         private static long Ticks(long fileTime)
         {
             try { return fileTime > 0 ? DateTime.FromFileTimeUtc(fileTime).Ticks : 0; }

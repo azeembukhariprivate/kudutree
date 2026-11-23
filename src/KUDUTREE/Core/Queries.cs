@@ -1,3 +1,5 @@
+// Finding in a scan: files and folders by name, size and age, every file below a folder, and the matcher for typed
+// names (with * and ?).
 using System;
 using System.Collections.Generic;
 using System.IO;
@@ -7,19 +9,24 @@ using System.Threading;
 
 namespace Kudutree.Core
 {
+    /// <summary>What to find.</summary>
     public enum FindKind { FilesAndFolders, Files, Folders }
 
     public sealed class SearchQuery
     {
         /// <summary>Part of a name ("invoice"), or a pattern with * and ? ("*.iso", "IMG_????.jpg"). Empty matches everything.</summary>
         public string Text { get; set; } = string.Empty;
+        /// <summary>The smallest size found.</summary>
         public long MinSize { get; set; }
         /// <summary>Only items last changed before this (local time), e.g. "not changed for a year".</summary>
         public DateTime? ChangedBefore { get; set; }
         /// <summary>Only items changed after this.</summary>
         public DateTime? ChangedAfter { get; set; }
+        /// <summary>Files, folders or both.</summary>
         public FindKind Kind { get; set; } = FindKind.FilesAndFolders;
+        /// <summary>Measure room taken on the drive (else the files' size).</summary>
         public bool OnDisk { get; set; } = true;
+        /// <summary>The most results kept.</summary>
         public int Limit { get; set; } = 5000;
     }
 
@@ -69,6 +76,7 @@ namespace Kudutree.Core
             return heap.OrderByDescending(Key).ToList();
         }
 
+        /// <summary>Every file below a folder.</summary>
         public static IEnumerable<Node> Files(Node root)
         {
             var stack = new Stack<Node>();
@@ -87,6 +95,7 @@ namespace Kudutree.Core
             }
         }
 
+        /// <summary>Every file and folder below a folder.</summary>
         public static IEnumerable<Node> All(Node root)
         {
             var stack = new Stack<Node>();
@@ -124,6 +133,10 @@ namespace Kudutree.Core
             return found.OrderByDescending(n => n.Measure(q.OnDisk)).Take(q.Limit).ToList();
         }
 
+        /// <summary>
+        /// A test for names from what was typed: with * or ? each pattern (split at ; or ,) must match the whole name,
+        /// else any part of the name matches.
+        /// </summary>
         public static Func<string, bool> Matcher(string text)
         {
             text = (text ?? string.Empty).Trim();

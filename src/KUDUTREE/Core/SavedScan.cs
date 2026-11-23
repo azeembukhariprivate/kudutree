@@ -1,3 +1,4 @@
+// Saving a scan to a .kudutree file and opening it again (to look at later, or to compare with a newer scan).
 using System;
 using System.Collections.Generic;
 using System.IO;
@@ -10,20 +11,34 @@ namespace Kudutree.Core
     /// <summary>A saved scan's details, read without loading the whole tree (for the list of saved scans).</summary>
     public sealed class SavedScanInfo
     {
+        /// <summary>The file it's kept in.</summary>
         public string File;
+        /// <summary>What was scanned.</summary>
         public string Path;
+        /// <summary>How it was scanned.</summary>
         public string Method;
+        /// <summary>When.</summary>
         public DateTime Started;
+        /// <summary>The files' size.</summary>
         public long Size;
+        /// <summary>The room they took.</summary>
         public long Alloc;
+        /// <summary>How many files.</summary>
         public int Files;
+        /// <summary>True when it was the fast scan.</summary>
         public bool Fast;
+        /// <summary>How long it took.</summary>
         public TimeSpan Duration;
+        /// <summary>The drive's cluster size.</summary>
         public int ClusterSize;
+        /// <summary>The drive's size (-1 when not known).</summary>
         public long DriveTotal = -1;
+        /// <summary>How much room it had free.</summary>
         public long DriveFree = -1;
+        /// <summary>Folders that couldn't be read.</summary>
         public List<string> Unreadable = new List<string>();
 
+        /// <summary>Its size: room taken, or the files' size.</summary>
         public long Measure(bool onDisk) => onDisk ? Alloc : Size;
     }
 
@@ -33,13 +48,17 @@ namespace Kudutree.Core
     /// </summary>
     public static class SavedScan
     {
+        /// <summary>The ending of saved scans.</summary>
         public const string Extension = ".kudutree";
+        /// <summary>The choice of file kind in the save and open windows.</summary>
         public const string FileFilter = "KUDUTREE scans (*.kudutree)|*.kudutree";
+        /// <summary>The first bytes of every saved scan, to know it's one.</summary>
         private const string Magic = "KTS1";
 
         /// <summary>Where scans are saved unless another place is chosen.</summary>
         public static string Folder => System.IO.Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "KUDUTREE", "Scans");
 
+        /// <summary>A name for a saved scan: what was scanned and when.</summary>
         public static string DefaultName(ScanResult scan)
         {
             var name = scan.Path.TrimEnd('\\', '/');
@@ -50,6 +69,7 @@ namespace Kudutree.Core
             return safe + " " + scan.Started.ToString("yyyy-MM-dd HHmm") + Extension;
         }
 
+        /// <summary>Saves a scan (compressed), under a temporary name first.</summary>
         public static void Save(ScanResult scan, string file)
         {
             Directory.CreateDirectory(System.IO.Path.GetDirectoryName(file));
@@ -99,6 +119,7 @@ namespace Kudutree.Core
             File.Move(temp, file);
         }
 
+        /// <summary>Opens a saved scan.</summary>
         public static ScanResult Load(string file)
         {
             try
@@ -165,6 +186,7 @@ namespace Kudutree.Core
             }
         }
 
+        /// <summary>Reads a saved scan's details at its start.</summary>
         private static SavedScanInfo ReadHeader(BinaryReader r, string file)
         {
             if (r.ReadString() != Magic) throw new InvalidDataException("This isn't a KUDUTREE scan file.");
@@ -184,6 +206,7 @@ namespace Kudutree.Core
             return info;
         }
 
+        /// <summary>A saved scan's details, without reading the whole tree.</summary>
         public static SavedScanInfo ReadInfo(string file)
         {
             try

@@ -1,3 +1,5 @@
+// The tests for the parts that don't need Windows: the fast scan on a made-up NTFS image, the usual scan, finding, the
+// treemap, saved scans, comparing, duplicates, Safe to clean, and what can't be deleted. Run with "dotnet run".
 using System;
 using System.Collections.Generic;
 using System.IO;
@@ -9,10 +11,14 @@ namespace Kudutree.Tests
 {
     public static class Program
     {
+        /// <summary>How many checks failed.</summary>
         private static int _failed;
+        /// <summary>How many checks passed.</summary>
         private static int _passed;
+        /// <summary>A folder for the test files, removed at the end.</summary>
         private static string _root;
 
+        /// <summary>Runs every test and returns 1 when any check failed.</summary>
         public static int Main()
         {
             _root = Path.Combine(Path.GetTempPath(), "kudutree-tests-" + Guid.NewGuid().ToString("N").Substring(0, 8));
@@ -46,6 +52,7 @@ namespace Kudutree.Tests
 
         // ================================================================== safe to clean
 
+        /// <summary>A made-up PC's folders, for Safe to clean.</summary>
         private static Places FakePc(out string root)
         {
             root = Path.Combine(_root, "pc-" + Guid.NewGuid().ToString("N").Substring(0, 6));
@@ -60,6 +67,7 @@ namespace Kudutree.Tests
             return p;
         }
 
+        /// <summary>Makes a test file of this size (and time).</summary>
         private static string Make(string path, int bytes, DateTime? when = null)
         {
             Directory.CreateDirectory(Path.GetDirectoryName(path));
@@ -70,6 +78,7 @@ namespace Kudutree.Tests
             return path;
         }
 
+        /// <summary>Makes everything in a folder old, so it counts as safe to clean.</summary>
         private static void Old(string folder)
         {
             foreach (var d in Directory.GetDirectories(folder, "*", SearchOption.AllDirectories).Concat(new[] { folder }))
@@ -79,9 +88,14 @@ namespace Kudutree.Tests
             }
         }
 
+        /// <summary>The language tests.</summary>
         private static void TestOtherLanguages() => LangTests.Run();
 
 
+        /// <summary>
+        /// Safe to clean finds the right files: links and folders holding links are left, Windows.old is left to
+        /// Windows' cleanup, a spot's own folder is never cleaned.
+        /// </summary>
         private static void TestSafeToCleanFindsTheRightFiles()
         {
             var p = FakePc(out var root);
@@ -136,6 +150,10 @@ namespace Kudutree.Tests
             Check(!Cleanup.Belongs(spots.Single(s => s.Id == "updates"), Path.Combine(p.Windows, "System32", "kernel32.dll")), "nothing outside the known folders");
         }
 
+        /// <summary>
+        /// Cleaning removes only what's inside the spots, leaves files in use, keeps the spot's folder, and retries a
+        /// failed batch one by one.
+        /// </summary>
         private static void TestSafeToCleanCleans()
         {
             var p = FakePc(out var root);
@@ -185,22 +203,27 @@ namespace Kudutree.Tests
             Check(File.Exists(outside), "a file outside the known folders stays");
         }
 
+        /// <summary>Counts a check, writing what failed.</summary>
         private static void Check(bool condition, string what)
         {
             if (!condition) throw new Exception("Check failed: " + what);
         }
 
+        /// <summary>Checks two values are equal, writing both when they aren't.</summary>
         private static void Equal<T>(T expected, T actual, string what)
         {
             if (!EqualityComparer<T>.Default.Equals(expected, actual)) throw new Exception($"{what}: expected {expected}, got {actual}");
         }
 
+        /// <summary>The item with this name in a folder.</summary>
         private static Node Child(Node folder, string name) => folder.Children.Single(c => c.Name == name);
 
         // ================================================================== fast scan (file index)
 
+        /// <summary>The image's cluster size.</summary>
         private const int C = NtfsImage.Cluster;
 
+        /// <summary>A new record for the image.</summary>
         private static NtfsImage.Record R(long n, bool dir = false, int seq = 1) => new NtfsImage.Record { Number = n, InUse = true, Directory = dir, Sequence = seq };
 
         /// <summary>A non-resident attribute the way NTFS writes compressed or sparse ones: with the "really used" size at 0x40.</summary>
@@ -225,6 +248,7 @@ namespace Kudutree.Tests
             return a;
         }
 
+        /// <summary>Scans a made-up NTFS image the fast way.</summary>
         private static ScanResult FastScanOfTestDrive()
         {
             var img = new NtfsImage();
@@ -319,6 +343,7 @@ namespace Kudutree.Tests
             }
         }
 
+        /// <summary>The fast scan gives the right tree, sizes and times.</summary>
         private static void TestFastScanTree()
         {
             var scan = FastScanOfTestDrive();
@@ -359,6 +384,7 @@ namespace Kudutree.Tests
 
         // ================================================================== folder listing
 
+        /// <summary>Makes a folder tree for the tests.</summary>
         private static string MakeTree()
         {
             var dir = Path.Combine(_root, "tree-" + Guid.NewGuid().ToString("N").Substring(0, 6));
@@ -379,6 +405,7 @@ namespace Kudutree.Tests
             return dir;
         }
 
+        /// <summary>The usual scan gives the right tree and sizes.</summary>
         private static void TestFolderScan()
         {
             var dir = MakeTree();
@@ -406,6 +433,7 @@ namespace Kudutree.Tests
             Equal("Video", scan.Types.All.Single(t => t.Extension == ".mp4").Group, "group");
         }
 
+        /// <summary>Links to other folders aren't followed.</summary>
         private static void TestFolderLinksNotFollowed()
         {
             if (Paths.IsWindows) return; // the Windows self-test checks junctions
@@ -417,6 +445,7 @@ namespace Kudutree.Tests
             Equal(1_271_000L, scan.Root.Size, "nothing counted twice");
         }
 
+        /// <summary>A missing folder says so.</summary>
         private static void TestMissingFolder()
         {
             try
@@ -429,6 +458,7 @@ namespace Kudutree.Tests
 
         // ================================================================== queries
 
+        /// <summary>The largest files and finding work.</summary>
         private static void TestLargestAndSearch()
         {
             var scan = FolderScanner.Scan(MakeTree());
@@ -447,6 +477,7 @@ namespace Kudutree.Tests
             Equal(11, total, "total matches counted beyond the limit");
         }
 
+        /// <summary>Removing an item updates the totals above it.</summary>
         private static void TestRemoveUpdatesTotals()
         {
             var scan = FolderScanner.Scan(MakeTree());
@@ -469,6 +500,7 @@ namespace Kudutree.Tests
 
         // ================================================================== treemap
 
+        /// <summary>The treemap's tiles fill their space, without overlaps.</summary>
         private static void TestTreemapLayout()
         {
             var sizes = new List<double> { 500, 250, 120, 60, 40, 20, 6, 3, 1 };
@@ -496,6 +528,7 @@ namespace Kudutree.Tests
             }
         }
 
+        /// <summary>The treemap is drawn.</summary>
         private static void TestTreemapRender()
         {
             var scan = FolderScanner.Scan(MakeTree());
@@ -515,6 +548,7 @@ namespace Kudutree.Tests
 
         // ================================================================== v1.1: saved scans, comparing, duplicates, old and empty
 
+        /// <summary>Checks two trees are the same.</summary>
         private static void SameTree(Node a, Node b, string where)
         {
             Equal(a.Name, b.Name, where + " name");
@@ -535,6 +569,7 @@ namespace Kudutree.Tests
             }
         }
 
+        /// <summary>Scans are saved and opened again the same.</summary>
         private static void TestSaveAndOpenScans()
         {
             foreach (var scan in new[] { FolderScanner.Scan(MakeTree()), FastScanOfTestDrive() })
@@ -566,6 +601,7 @@ namespace Kudutree.Tests
             Check(SavedScan.ReadInfo(Path.Combine(_root, "bad" + SavedScan.Extension)) == null, "bad file has no summary");
         }
 
+        /// <summary>Comparing scans finds what grew, shrank, is new and was removed.</summary>
         private static void TestCompareScans()
         {
             var dir = MakeTree();
@@ -595,6 +631,7 @@ namespace Kudutree.Tests
             Check(cmp.Changes.All(c => c.Path != Path.Combine(dir, "Docs", "report.pdf")), "unchanged files aren't listed");
         }
 
+        /// <summary>Duplicates are found and only real copies grouped.</summary>
         private static void TestDuplicates()
         {
             var dir = Path.Combine(_root, "dups-" + Guid.NewGuid().ToString("N").Substring(0, 6));
@@ -638,6 +675,7 @@ namespace Kudutree.Tests
             Equal(1, Duplicates.Find(scan.Root, 1000).Count, "a minimum size leaves out small files");
         }
 
+        /// <summary>Old files and empty folders are found.</summary>
         private static void TestOldAndEmpty()
         {
             var dir = MakeTree();
@@ -659,6 +697,7 @@ namespace Kudutree.Tests
             Equal("holiday.mp4", old[0].Name, "biggest first");
         }
 
+        /// <summary>System files and folders can't be deleted.</summary>
         private static void TestSystemItemsCantBeDeleted()
         {
             var sys = new Protection.SystemFolders { Windows = "C:\\Windows", Users = "C:\\Users" };
@@ -694,6 +733,7 @@ namespace Kudutree.Tests
 
         // ================================================================== small things
 
+        /// <summary>Paths and sizes are written right.</summary>
         private static void TestPathsAndFormat()
         {
             Check(Paths.IsDriveRoot("C:\\") && !Paths.IsDriveRoot("C:\\Users"), "drive root");
