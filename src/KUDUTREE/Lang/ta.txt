@@ -1,0 +1,366 @@
+Something went wrong:\n\n{0}	ஏதோ தவறு நடந்துவிட்டது:\n\n{0}
+Azeem Bukhari	Azeem Bukhari
+less than a second	ஒரு வினாடிக்கும் குறைவு
+{0} h {1} min	{0} ம {1} நிமி
+{0} min {1} s	{0} நிமி {1} வி
+Cache	Cache
+Code Cache	Code Cache
+Your temporary files	உங்கள் தற்காலிகக் கோப்புகள்
+Files programs make while they work and usually forget to remove. Only ones untouched for a day are cleaned, so nothing a program is using now goes.	நிரல்கள் வேலை செய்யும்போது உருவாக்கி, பொதுவாக அகற்ற மறந்துவிடும் கோப்புகள். ஒரு நாளாகத் தொடப்படாதவை மட்டுமே சுத்தம் செய்யப்படும், எனவே ஒரு நிரல் இப்போது பயன்படுத்துவது எதுவும் போகாது.
+Microsoft Edge	Microsoft Edge
+Microsoft	Microsoft
+Edge	Edge
+User Data	User Data
+Google Chrome	Google Chrome
+Google	Google
+Chrome	Chrome
+Brave	Brave
+Firefox	Firefox
+Mozilla	Mozilla
+Profiles	Profiles
+Picture previews	படச் சிறுதோற்றங்கள்
+Small previews File Explorer keeps of your pictures and videos. They're made again when folders are opened. Some may be in use and stay.	உங்கள் படங்கள் மற்றும் வீடியோக்களுக்கு File Explorer வைத்திருக்கும் சிறிய முன்னோட்டங்கள். கோப்புறைகள் திறக்கப்படும்போது மீண்டும் உருவாக்கப்படும். சில பயன்பாட்டில் இருந்து அப்படியே இருக்கலாம்.
+Windows	Windows
+Explorer	Explorer
+Your error reports and crash files	உங்கள் பிழை அறிக்கைகளும் செயலிழப்புக் கோப்புகளும்
+Reports kept after programs stopped working, and their crash files. Windows has already sent what it needed.	நிரல்கள் வேலை செய்வதை நிறுத்திய பிறகு வைக்கப்பட்ட அறிக்கைகளும் அவற்றின் செயலிழப்புக் கோப்புகளும். Windows தனக்குத் தேவையானதை ஏற்கனவே அனுப்பிவிட்டது.
+Downloaded Windows updates	பதிவிறக்கப்பட்ட Windows புதுப்பிப்புகள்
+Update files Windows downloaded and has already installed. Windows downloads them again if it ever needs them.	Windows பதிவிறக்கி ஏற்கனவே நிறுவிய புதுப்பிப்புக் கோப்புகள். தேவைப்பட்டால் Windows மீண்டும் பதிவிறக்கும்.
+Download	பதிவிறக்கம்
+Windows' temporary files	Windows-இன் தற்காலிகக் கோப்புகள்
+Windows' own temporary files. Only ones untouched for a day are cleaned.	Windows-இன் சொந்தத் தற்காலிகக் கோப்புகள். ஒரு நாளாகத் தொடப்படாதவை மட்டுமே சுத்தம் செய்யப்படும்.
+Temp	Temp
+Crash dumps and error reports for everyone	அனைவருக்குமான செயலிழப்புப் பதிவுகளும் பிழை அறிக்கைகளும்
+Copies of memory Windows saved when the PC or a program crashed, and error reports for all accounts. Only useful to someone fixing that crash.	PC அல்லது ஒரு நிரல் செயலிழந்தபோது Windows சேமித்த நினைவகத்தின் நகல்களும், எல்லாக் கணக்குகளின் பிழை அறிக்கைகளும். அந்தச் செயலிழப்பைச் சரிசெய்பவருக்கு மட்டுமே பயனுள்ளவை.
+Minidump	Minidump
+Update sharing files	புதுப்பிப்புப் பகிர்வுக் கோப்புகள்
+Pieces of updates Windows keeps to share with other PCs. They're fetched again if needed.	மற்ற PC-களுடன் பகிர Windows வைத்திருக்கும் புதுப்பிப்புத் துண்டுகள். தேவைப்பட்டால் மீண்டும் பெறப்படும்.
+Local	Local
+Your previous Windows (Windows.old)	உங்கள் முந்தைய Windows (Windows.old)
+Kept after a big Windows update, to go back to the earlier version. Windows' cleanup removes it safely (it's usually removed by itself after 10 days).	பெரிய Windows புதுப்பிப்புக்குப் பிறகு, முந்தைய பதிப்புக்குத் திரும்புவதற்காக வைக்கப்பட்டது. Windows-இன் சுத்திகரிப்பு அதைப் பாதுகாப்பாக அகற்றும் (பொதுவாக 10 நாட்களுக்குப் பிறகு தானாகவே அகற்றப்படும்).
+Old system parts from updates	புதுப்பிப்புகளிலிருந்து பழைய கணினிப் பகுதிகள்
+Earlier copies of Windows' own parts that updates replaced. They're shared with the running Windows, so only Windows' cleanup can tell which can go.	புதுப்பிப்புகள் மாற்றிய Windows-இன் சொந்தப் பகுதிகளின் முந்தைய நகல்கள். அவை இயங்கும் Windows-உடன் பகிரப்படுகின்றன, எனவே எவற்றை அகற்றலாம் என்று Windows-இன் சுத்திகரிப்பால் மட்டுமே சொல்ல முடியும்.
+{0} cache	{0} cache
+Copies of web pages and pictures {0} keeps to load sites faster. They're fetched again when needed; your passwords, history and logins aren't touched. While {1} is open some of it stays.	தளங்களை விரைவாக ஏற்ற {0} வைத்திருக்கும் வலைப்பக்கங்கள், படங்களின் நகல்கள். தேவைப்படும்போது மீண்டும் பெறப்படும்; உங்கள் கடவுச்சொற்கள், வரலாறு, உள்நுழைவுகள் தொடப்படாது. {1} திறந்திருக்கும்போது அதில் சில அப்படியே இருக்கும்.
+Read past the end of {0}.	{0}-இன் முடிவைத் தாண்டிப் படிக்கப்பட்டது.
+Unexpected end of {0}.	{0} எதிர்பாராமல் முடிந்தது.
+Reading a drive directly needs administrator rights.	இயக்ககத்தை நேரடியாகப் படிக்க நிர்வாகி உரிமைகள் தேவை.
+Drive {0}: can't be opened: {1}	இயக்ககம் {0}: திறக்க முடியவில்லை: {1}
+Drive {0}:	இயக்ககம் {0}:
+Not a drive letter: {0}	இயக்கக எழுத்து அல்ல: {0}
+Can't move to byte {0} on {1}: {2}	{1}-இல் பைட் {0}-க்குச் செல்ல முடியவில்லை: {2}
+Can't read byte {0} on {1}: {2}	{1}-இல் பைட் {0}-ஐப் படிக்க முடியவில்லை: {2}
+Looking for files of the same size	ஒரே அளவுள்ள கோப்புகளைத் தேடுகிறது
+Comparing the start of each file	ஒவ்வொரு கோப்பின் தொடக்கத்தையும் ஒப்பிடுகிறது
+Comparing whole files	முழுக் கோப்புகளையும் ஒப்பிடுகிறது
+(no extension)	(நீட்டிப்பு இல்லை)
+Video	வீடியோ
+mp4 mkv mov avi wmv m4v webm mpg mpeg ts mts m2ts 3gp flv vob	mp4 mkv mov avi wmv m4v webm mpg mpeg ts mts m2ts 3gp flv vob
+Pictures	படங்கள்
+jpg jpeg png gif bmp tif tiff heic heif webp raw cr2 cr3 nef arw dng orf rw2 psd svg ico	jpg jpeg png gif bmp tif tiff heic heif webp raw cr2 cr3 nef arw dng orf rw2 psd svg ico
+Music	இசை
+mp3 wav flac m4a aac ogg opus wma aiff mid	mp3 wav flac m4a aac ogg opus wma aiff mid
+Documents	ஆவணங்கள்
+pdf doc docx xls xlsx ppt pptx odt ods odp rtf txt md csv epub one pst ost msg eml	pdf doc docx xls xlsx ppt pptx odt ods odp rtf txt md csv epub one pst ost msg eml
+Archives	காப்பகங்கள்
+zip 7z rar gz tgz tar bz2 xz cab iso img vhd vhdx wim esd	zip 7z rar gz tgz tar bz2 xz cab iso img vhd vhdx wim esd
+Programs	நிரல்கள்
+exe dll msi msix appx sys drv ocx cpl mui	exe dll msi msix appx sys drv ocx cpl mui
+Code	குறியீடு
+cs js ts py java c cpp h hpp go rs rb php html css json xml yml yaml sql sh ps1 bat cmd	cs js ts py java c cpp h hpp go rs rb php html css json xml yml yaml sql sh ps1 bat cmd
+Data	தரவு
+db sqlite mdb accdb dat log bak tmp cache pak bin	db sqlite mdb accdb dat log bak tmp cache pak bin
+Other	பிற
+The folder {0} wasn't found.	கோப்புறை {0} கிடைக்கவில்லை.
+Folder listing	கோப்புறைப் பட்டியல்
+KUDUTREE scan {0}	KUDUTREE scan {0}
+Access is denied.	அணுகல் மறுக்கப்பட்டது.
+This drive is locked with BitLocker. Unlock it first.	இந்த இயக்ககம் BitLocker-ஆல் பூட்டப்பட்டுள்ளது. முதலில் அதைத் திறக்கவும்.
+Reading the file index	கோப்பு அட்டவணையைப் படிக்கிறது
+Building the folder tree	கோப்புறை மரம் உருவாக்கப்படுகிறது
+Fast scan (file index)	விரைவு ஸ்கேன் (கோப்பு அட்டவணை)
+The drive's file index (MFT) can't be read.	இயக்ககத்தின் கோப்பு அட்டவணையை (MFT) படிக்க முடியவில்லை.
+Position outside the file index.	கோப்பு அட்டவணைக்கு வெளியே உள்ள நிலை.
+The drive's top folder isn't in its file index.	இயக்ககத்தின் மேல் கோப்புறை அதன் கோப்பு அட்டவணையில் இல்லை.
+(Files without a folder)	(கோப்புறை இல்லாத கோப்புகள்)
+Scanning	ஸ்கேன் செய்கிறது
+Damaged runlist.	சேதமடைந்த runlist.
+This drive isn't formatted as NTFS.	இந்த இயக்ககம் NTFS ஆக வடிவமைக்கப்படவில்லை.
+The NTFS boot sector is damaged.	NTFS boot sector சேதமடைந்துள்ளது.
+System Volume Information	System Volume Information
+Boot	Boot
+Recovery	Recovery
+That's the whole scan.	இதுதான் முழு ஸ்கேன்.
+"{0}" is part of the drive's file system, not a normal file. Deleting it would damage the drive.	"{0}" இயக்ககத்தின் கோப்பு முறைமையின் ஒரு பகுதி, சாதாரணக் கோப்பு அல்ல. அதை நீக்கினால் இயக்ககம் சேதமடையும்.
+{0}\\System Volume Information	{0}\\System Volume Information
+This is part of the drive's file system, which Windows looks after. It can't be deleted here.	இது Windows கவனித்துக்கொள்ளும் இயக்ககத்தின் கோப்பு முறைமையின் ஒரு பகுதி. இங்கே நீக்க முடியாது.
+This is the Recycle Bin. Empty it from the Recycle Bin on the desktop instead.	இது மறுசுழற்சித் தொட்டி. அதற்குப் பதிலாக டெஸ்க்தாவல்பிலுள்ள மறுசுழற்சித் தொட்டியிலிருந்து காலியாக்கவும்.
+Windows keeps "{0}" on every drive. It can't be deleted here.	Windows ஒவ்வொரு இயக்ககத்திலும் "{0}"-ஐ வைத்திருக்கிறது. இங்கே நீக்க முடியாது.
+Windows needs "{0}" to start and run. Use Settings or Disk Cleanup to make it smaller instead.	Windows தொடங்கவும் இயங்கவும் "{0}" தேவை. அதற்குப் பதிலாக அமைப்புகள் அல்லது Disk Cleanup மூலம் அதைச் சிறிதாக்குங்கள்.
+Windows needs this to run. Use Disk Cleanup (or Settings → System → Storage) to free space in the Windows folder safely.	Windows இயங்க இது தேவை. Windows கோப்புறையில் பாதுகாப்பாக இடம் விடுவிக்க Disk Cleanup (அல்லது அமைப்புகள் → System → Storage) பயன்படுத்துங்கள்.
+Windows needs the "{0}" folder itself. You can delete things inside it, and uninstall apps from Settings → Apps.	Windows-க்கு "{0}" கோப்புறையே தேவை. அதற்குள் உள்ளவற்றை நீக்கலாம், அமைப்புகள் → Apps மூலம் பயன்பாடுகளை நீக்கலாம்.
+This is someone's whole profile folder. Delete things inside it instead, or remove the account in Settings → Accounts.	இது ஒருவரின் முழு profile கோப்புறை. அதற்குப் பதிலாக அதற்குள் உள்ளவற்றை நீக்குங்கள், அல்லது அமைப்புகள் → Accounts-இல் கணக்கை அகற்றுங்கள்.
+KUDUTREE scans (*.kudutree)	KUDUTREE ஸ்கேன்கள் (*.kudutree)
+Scans	ஸ்கேன்கள்
+Drive {0}	இயக்ககம் {0}
+Scan	ஸ்கேன் செய்
+{0}.saving	{0}.saving
+Damaged scan file.	சேதமடைந்த ஸ்கேன் கோப்பு.
+This scan file can't be read: {0}	இந்த ஸ்கேன் கோப்பைப் படிக்க முடியவில்லை: {0}
+This isn't a KUDUTREE scan file.	இது KUDUTREE ஸ்கேன் கோப்பு அல்ல.
+Theme	தோற்றம்
+Show sizes with KUDUTREE	KUDUTREE மூலம் அளவுகளைக் காட்டு
+"{0}" --scan "%1"	"{0}" --scan "%1"
+Missing theme resource {0}	Missing theme resource {0}
+Light	வெளிர்
+Styles	Styles
+Dark	இருண்ட
+Application	Application
+Cancelled.	ரத்துசெய்யப்பட்டது.
+Safe to clean	பாதுகாப்பாகச் சுத்தம் செய்யலாம்
+Kinds of files that can go without harm, and how much room each gives back. Only these exact folders are cleaned; the folders themselves stay, and anything in use is left.	தீங்கின்றி அகற்றக்கூடிய கோப்பு வகைகளும், ஒவ்வொன்றும் எவ்வளவு இடத்தைத் திருப்பித் தரும் என்பதும். இந்தக் குறிப்பிட்ட கோப்புறைகள் மட்டுமே சுத்தம் செய்யப்படும்; கோப்புறைகள் அப்படியே இருக்கும், பயன்பாட்டில் உள்ளவை விடப்படும்.
+Your files	உங்கள் கோப்புகள்
+Ticked to start with. They go to the Recycle Bin, so you can still get them back.	தொடக்கத்திலேயே தேர்வுசெய்யப்பட்டவை. அவை மறுசுழற்சித் தொட்டிக்குச் செல்லும், எனவே இன்னும் திரும்பப் பெறலாம்.
+Windows-wide leftovers	Windows முழுவதுமான மீதங்கள்
+Not ticked to start with. Windows doesn't put these in the Recycle Bin, so they're deleted for good (you're asked first).	தொடக்கத்தில் தேர்வுசெய்யப்படாதவை. Windows இவற்றை மறுசுழற்சித் தொட்டியில் வைப்பதில்லை, எனவே நிரந்தரமாக நீக்கப்படும் (முதலில் உங்களிடம் கேட்கப்படும்).
+These need administrator rights, and are deleted for good (you're asked first).	இவற்றுக்கு நிர்வாகி உரிமைகள் தேவை, நிரந்தரமாக நீக்கப்படும் (முதலில் உங்களிடம் கேட்கப்படும்).
+Restart KUDUTREE as administrator	KUDUTREE-ஐ நிர்வாகியாக மீண்டும் தொடங்கு
+Only Windows' own cleanup can remove these	Windows-இன் சொந்தச் சுத்திகரிப்பால் மட்டுமே இவற்றை அகற்ற முடியும்
+They're tied to how Windows runs and updates, so KUDUTREE doesn't delete them file by file.	இவை Windows இயங்கும், புதுப்பிக்கும் விதத்துடன் தொடர்புடையவை, எனவே KUDUTREE இவற்றைக் கோப்பு கோப்பாக நீக்குவதில்லை.
+Open Windows' cleanup	Windows-இன் சுத்திகரிப்பைத் திற
+Clean	சுத்தம் செய்
+Stop	நிறுத்து
+Measure again	மீண்டும் அளவிடு
+Show the files	கோப்புகளைக் காட்டு
+Measuring...	அளவிடுகிறது...
+Nothing	எதுவுமில்லை
+ ({0} recent ones left)	({0} சமீபத்தியவை விடப்பட்டன)
+Tick what to clean.	எதைச் சுத்தம் செய்வது என்று தேர்வுசெய்யவும்.
+Ticked: {0}	தேர்வுசெய்யப்பட்டவை: {0}
+Clean {0}	{0} சுத்தம் செய்
+Nothing ticked to clean.	சுத்தம் செய்ய எதுவும் தேர்வுசெய்யப்படவில்லை.
+Delete {0} of Windows-wide leftovers for good? They don't go to the Recycle Bin.	{0} Windows முழுவதுமான மீதங்களை நிரந்தரமாக நீக்கவா? அவை மறுசுழற்சித் தொட்டிக்குச் செல்லாது.
+Move {0} of files to the Recycle Bin?	{0} கோப்புகளை மறுசுழற்சித் தொட்டிக்கு நகர்த்தவா?
+Cleaning...	சுத்தம் செய்கிறது...
+Cleaning: {0} of {1}	சுத்தம் செய்கிறது: {1}-இல் {0}
+Stopped. What was cleaned so far is gone; the rest is still there.	நிறுத்தப்பட்டது. இதுவரை சுத்தம் செய்தவை போய்விட்டன; மீதி இன்னும் உள்ளது.
+Cleaned {0} ({1}).	{0} சுத்தம் செய்யப்பட்டது ({1}).
+1 item was left because a program has it open (close it and clean again).	ஒரு நிரல் திறந்து வைத்திருப்பதால் 1 உருப்படி விடப்பட்டது (அதை மூடிவிட்டு மீண்டும் சுத்தம் செய்யவும்).
+{0} items were left because a program has them open (close it and clean again).	ஒரு நிரல் திறந்து வைத்திருப்பதால் {0} உருப்படிகள் விடப்பட்டன (அதை மூடிவிட்டு மீண்டும் சுத்தம் செய்யவும்).
+{0} is in the Recycle Bin: the space comes back when it's emptied.	{0} மறுசுழற்சித் தொட்டியில் உள்ளது: அது காலியாக்கப்படும்போது இடம் திரும்பக் கிடைக்கும்.
+Empty the Recycle Bin	மறுசுழற்சித் தொட்டியைக் காலியாக்கு
+Error message shown: {0}	Error message shown: {0}
+All files	அனைத்துக் கோப்புகளும்
+Save	சேமி
+Cancel	ரத்துசெய்
+KUDUTREE	KUDUTREE
+Drives and folders	இயக்ககங்களும் கோப்புறைகளும்
+Settings	அமைப்புகள்
+About	பற்றி
+KUDUTREE {0} is available	KUDUTREE {0} கிடைக்கிறது
+What's taking up the space?	இடத்தை எது எடுத்துக்கொள்கிறது?
+Choose a drive or a folder. KUDUTREE shows how much space every folder and file takes, biggest first.	ஒரு இயக்ககத்தையோ கோப்புறையையோ தேர்ந்தெடுங்கள். ஒவ்வொரு கோப்புறையும் கோப்பும் எவ்வளவு இடம் எடுக்கிறது என்று, பெரியவை முதலில், KUDUTREE காட்டும்.
+Temporary files, browser caches and Windows leftovers that can go without harm.	தீங்கின்றி அகற்றக்கூடிய தற்காலிகக் கோப்புகள், உலாவி cache-கள், Windows மீதங்கள்.
+A folder or network share	ஒரு கோப்புறை அல்லது நெட்வொர்க் பகிர்வு
+Choose a folder…	ஒரு கோப்புறையைத் தேர்ந்தெடு…
+Choose a folder to scan	ஸ்கேன் செய்ய ஒரு கோப்புறையைத் தேர்ந்தெடு
+Saved scans	சேமித்த ஸ்கேன்கள்
+Open a saved scan…	சேமித்த ஸ்கேனைத் திற…
+Open a saved scan	சேமித்த ஸ்கேனைத் திற
+Save a scan from its results, to look at it again later or see what changed since.	பின்னர் மீண்டும் பார்க்க, அல்லது அதன் பிறகு என்ன மாறியது என்று பார்க்க, முடிவுகளிலிருந்து ஒரு ஸ்கேனைச் சேமியுங்கள்.
+Scan again: {0}	மீண்டும் ஸ்கேன் செய்: {0}
+Running as administrator: whole NTFS drives use the fast scan.	நிர்வாகியாக இயங்குகிறது: முழு NTFS இயக்ககங்கள் விரைவு ஸ்கேனைப் பயன்படுத்தும்.
+The fast scan reads a whole NTFS drive's file index in seconds; it asks for administrator rights.	விரைவு ஸ்கேன் முழு NTFS இயக்ககத்தின் கோப்பு அட்டவணையைச் சில வினாடிகளில் படிக்கும்; அது நிர்வாகி உரிமைகளைக் கேட்கும்.
+USB drive	USB இயக்ககம்
+Network drive	நெட்வொர்க் இயக்ககம்
+Local disk	உள்ளூர் வட்டு
+{0} free of {1}	{1}-இல் {0} காலி
+Size unknown	அளவு தெரியவில்லை
+Fast scan	விரைவு ஸ்கேன்
+Reads the drive's file index directly: seconds instead of minutes, and every folder is counted. Asks for administrator rights.	இயக்ககத்தின் கோப்பு அட்டவணையை நேரடியாகப் படிக்கும்: நிமிடங்களுக்குப் பதிலாக வினாடிகள், ஒவ்வொரு கோப்புறையும் கணக்கிடப்படும். நிர்வாகி உரிமைகளைக் கேட்கும்.
+Lists folders one by one, without administrator rights. Slower, and folders you can't open aren't counted.	நிர்வாகி உரிமைகள் இல்லாமல் கோப்புறைகளை ஒவ்வொன்றாகப் பட்டியலிடும். மெதுவானது, நீங்கள் திறக்க முடியாத கோப்புறைகள் கணக்கிடப்படாது.
+{0} wasn't found.	{0} கிடைக்கவில்லை.
+The fast scan couldn't read this drive ({0}). Scanning it folder by folder instead.	விரைவு ஸ்கேனால் இந்த இயக்ககத்தைப் படிக்க முடியவில்லை ({0}). அதற்குப் பதிலாகக் கோப்புறை கோப்புறையாக ஸ்கேன் செய்கிறது.
+Fast scan failed: {0}	விரைவு ஸ்கேன் தோல்வியடைந்தது: {0}
+The scan couldn't finish: {0}	ஸ்கேனை முடிக்க முடியவில்லை: {0}
+Save the scan	ஸ்கேனைச் சேமி
+The scan couldn't be saved: {0}	ஸ்கேனைச் சேமிக்க முடியவில்லை: {0}
+Opening the drive…	இயக்ககம் திறக்கப்படுகிறது…
+Reading the drive's file index. Nothing on the drive is changed.	இயக்ககத்தின் கோப்பு அட்டவணையைப் படிக்கிறது. இயக்ககத்தில் எதுவும் மாற்றப்படாது.
+{0} of {1} index records	{1} அட்டவணைப் பதிவுகளில் {0}
+Scanning… {0} files in {1} folders · {2} so far. You can look around while it runs.	ஸ்கேன் செய்கிறது… {1} கோப்புறைகளில் {0} கோப்புகள் · இதுவரை {2}. இயங்கும்போதே சுற்றிப் பார்க்கலாம்.
+newest file {0}	சமீபத்திய கோப்பு {0}
+modified {0}	மாற்றப்பட்டது {0}
+Open	திற
+Show in Explorer	Explorer-இல் காட்டு
+Delete…	நீக்கு…
+Move to the Recycle Bin (Shift+Delete in the list deletes permanently)	மறுசுழற்சித் தொட்டிக்கு நகர்த்து (பட்டியலில் Shift+Delete நிரந்தரமாக நீக்கும்)
+Can't delete that.	அதை நீக்க முடியாது.
+Network folders have no Recycle Bin. Delete {0} permanently?\n\nThis can't be undone.	நெட்வொர்க் கோப்புறைகளுக்கு மறுசுழற்சித் தொட்டி இல்லை. {0}-ஐ நிரந்தரமாக நீக்கவா?\n\nஇதைத் திரும்பப் பெற முடியாது.
+Delete {0} permanently?\n\nIt won't go to the Recycle Bin, so this can't be undone.	{0}-ஐ நிரந்தரமாக நீக்கவா?\n\nஅது மறுசுழற்சித் தொட்டிக்குச் செல்லாது, எனவே இதைத் திரும்பப் பெற முடியாது.
+Move {0} to the Recycle Bin?	{0}-ஐ மறுசுழற்சித் தொட்டிக்கு நகர்த்தவா?
+Not everything could be deleted: {0}	அனைத்தையும் நீக்க முடியவில்லை: {0}
+That folder couldn't be scanned: {0}	அந்தக் கோப்புறையை ஸ்கேன் செய்ய முடியவில்லை: {0}
+Settings · KUDUTREE	அமைப்புகள் · KUDUTREE
+Appearance	தோற்றம்
+Same as Windows	Windows போலவே
+Language	மொழி
+Deleting	நீக்குதல்
+Ask before moving items to the Recycle Bin	மறுசுழற்சித் தொட்டிக்கு நகர்த்தும் முன் கேள்
+Deleting permanently always asks first.	நிரந்தரமாக நீக்கும் முன் எப்போதும் கேட்கப்படும்.
+File Explorer	File Explorer
+Add "Show sizes with KUDUTREE" to folders' and drives' right-click menu	கோப்புறைகள் மற்றும் இயக்ககங்களின் வலது கிளிக் மெனுவில் "KUDUTREE மூலம் அளவுகளைக் காட்டு" சேர்
+For your Windows account only. On Windows 11 it's under "Show more options".	உங்கள் Windows கணக்குக்கு மட்டும். Windows 11-இல் இது "மேலும் விருப்பங்களைக் காட்டு" கீழ் இருக்கும்.
+Updates	புதுப்பிப்புகள்
+Check for a new KUDUTREE version when it starts	தொடங்கும்போது புதிய KUDUTREE பதிப்பைச் சரிபார்
+Only asks GitHub for the latest version number. Nothing is downloaded without asking.	சமீபத்திய பதிப்பு எண்ணை மட்டுமே GitHub-இடம் கேட்கிறது. கேட்காமல் எதுவும் பதிவிறக்கப்படாது.
+About KUDUTREE	KUDUTREE பற்றி
+Close	மூடு
+Version {0} · See what takes up space	பதிப்பு {0} · இடத்தை எது எடுக்கிறது என்று பாருங்கள்
+Azeem, with Claude and	Azeem, with Claude and
+Made by	Made by
+Licence	உரிமம்
+MIT · free and open source	MIT · இலவசம், திறந்த மூலம்
+View	பார்
+Source code	மூலக் குறியீடு
+Its own engine: reads NTFS file indexes directly, or lists folders	சொந்த இயந்திரம்: NTFS கோப்பு அட்டவணைகளை நேரடியாகப் படிக்கும், அல்லது கோப்புறைகளைப் பட்டியலிடும்
+Third-party	மூன்றாம் தரப்பு
+Third-party notices	மூன்றாம் தரப்பு அறிவிப்புகள்
+KUDUTREE only reads your drives. Nothing is changed unless you delete something yourself, and moving to the Recycle Bin can be undone.	KUDUTREE உங்கள் இயக்ககங்களைப் படிக்க மட்டுமே செய்யும். நீங்களே எதையாவது நீக்காதவரை எதுவும் மாற்றப்படாது; மறுசுழற்சித் தொட்டிக்கு நகர்த்தியதைத் திரும்பப் பெறலாம்.
+Check for updates	புதுப்பிப்புகளைச் சரிபார்
+Couldn't find any published version yet.	இன்னும் வெளியிடப்பட்ட பதிப்பு எதுவும் கிடைக்கவில்லை.
+KUDUTREE {0} is available. Open the download page?	KUDUTREE {0} கிடைக்கிறது. பதிவிறக்கப் பக்கத்தைத் திறக்கவா?
+You have the latest version.	உங்களிடம் சமீபத்திய பதிப்பு உள்ளது.
+Couldn't check for updates. Check your internet connection and try again.	புதுப்பிப்புகளைச் சரிபார்க்க முடியவில்லை. இணைய இணைப்பைச் சரிபார்த்து மீண்டும் முயற்சிக்கவும்.
+for a year	ஒரு வருடமாக
+for 2 years	2 வருடங்களாக
+for 3 years	3 வருடங்களாக
+for 5 years	5 வருடங்களாக
+of any size	எந்த அளவும்
+of 1 MB or more	1 MB அல்லது அதற்கு மேல்
+of 10 MB or more	10 MB அல்லது அதற்கு மேல்
+of 100 MB or more	100 MB அல்லது அதற்கு மேல்
+100 KB or more	100 KB அல்லது அதற்கு மேல்
+1 MB or more	1 MB அல்லது அதற்கு மேல்
+10 MB or more	10 MB அல்லது அதற்கு மேல்
+100 MB or more	100 MB அல்லது அதற்கு மேல்
+Any size	எந்த அளவும்
+All	அனைத்தும்
+Move them all to the Recycle Bin	அனைத்தையும் மறுசுழற்சித் தொட்டிக்கு நகர்த்து
+Files not opened or changed	திறக்கப்படாத அல்லது மாற்றப்படாத கோப்புகள்
+Windows doesn't always record when a file is opened, so a file counts as old only if it wasn't changed or (as far as Windows knows) opened.	ஒரு கோப்பு எப்போது திறக்கப்பட்டது என்று Windows எப்போதும் பதிவு செய்வதில்லை, எனவே மாற்றப்படாமலும் (Windows-க்குத் தெரிந்தவரை) திறக்கப்படாமலும் இருந்தால் மட்டுமே கோப்பு பழையதாகக் கருதப்படும்.
+Empty folders	காலியான கோப்புறைகள்
+None found.	எதுவும் கிடைக்கவில்லை.
+{0}, {1} in all{2}	{0}, மொத்தம் {1}{2}
+ (the biggest {0} are listed)	(பெரிய {0} பட்டியலிடப்பட்டுள்ளன)
+{0}. The date is when each was last opened or changed.	{0}. தேதி என்பது ஒவ்வொன்றும் கடைசியாகத் திறக்கப்பட்ட அல்லது மாற்றப்பட்ட நேரம்.
+{0} inside	உள்ளே {0}
+empty folder	காலியான கோப்புறை
+No empty folders.	காலியான கோப்புறைகள் இல்லை.
+{0} with no files in them (counting empty folders inside only once).	கோப்புகள் இல்லாத {0} (உள்ளே உள்ள காலியான கோப்புறைகள் ஒருமுறை மட்டும் கணக்கிடப்படும்).
+Find duplicates	நகல்களைக் கண்டுபிடி
+Files of	கோப்புகள்
+Files count as duplicates only when their whole contents are the same. Online-only OneDrive files aren't read (that would download them), and hard links are one file already.	முழு உள்ளடக்கமும் ஒன்றாக இருந்தால் மட்டுமே கோப்புகள் நகல்களாகக் கருதப்படும். ஆன்லைனில் மட்டும் உள்ள OneDrive கோப்புகள் படிக்கப்படாது (அது அவற்றைப் பதிவிறக்கும்), hard link-கள் ஏற்கனவே ஒரே கோப்பு.
+Looks for identical files in {0}.	{0}-இல் ஒரே மாதிரியான கோப்புகளைத் தேடுகிறது.
+the scan	ஸ்கேன்
+{0}… {1} of {2} files · {3} read	{0}… {2} கோப்புகளில் {1} · {3} படிக்கப்பட்டது
+{0} copies of {1}	{1}-இன் {0} நகல்கள்
+{0} each	ஒவ்வொன்றும் {0}
+could be freed	விடுவிக்கலாம்
+No duplicates found.	நகல்கள் எதுவும் கிடைக்கவில்லை.
+{0} of identical files; {1} could be freed by keeping one of each.{2}	ஒரே மாதிரியான கோப்புகள் {0}; ஒவ்வொன்றிலும் ஒன்றை வைத்தால் {1} விடுவிக்கலாம்.{2}
+The 2,000 biggest sets are listed.	பெரிய 2,000 தொகுப்புகள் பட்டியலிடப்பட்டுள்ளன.
+ {0} couldn't be read.	{0}-ஐப் படிக்க முடியவில்லை.
+Stopped.	நிறுத்தப்பட்டது.
+Compare	ஒப்பிடு
+Other file…	வேறு கோப்பு…
+Choose a saved scan to compare with	ஒப்பிட ஒரு சேமித்த ஸ்கேனைத் தேர்ந்தெடு
+Compare with	இதனுடன் ஒப்பிடு
+Folders	கோப்புறைகள்
+Files	கோப்புகள்
+New	புதியது
+Removed	அகற்றப்பட்டது
+No saved scans of this place yet. Use "Save scan" now, and next time you scan it you'll see here what changed.	இந்த இடத்தின் சேமித்த ஸ்கேன்கள் இன்னும் இல்லை. இப்போது "ஸ்கேனைச் சேமி" பயன்படுத்துங்கள், அடுத்த முறை ஸ்கேன் செய்யும்போது என்ன மாறியது என்று இங்கே பார்க்கலாம்.
+Choose a saved scan to see what grew, shrank, appeared or went away since then.	அதன் பிறகு எது வளர்ந்தது, சுருங்கியது, தோன்றியது அல்லது மறைந்தது என்று பார்க்க ஒரு சேமித்த ஸ்கேனைத் தேர்ந்தெடுக்கவும்.
+Comparing…	ஒப்பிடுகிறது…
+The saved scan couldn't be opened: {0}	சேமித்த ஸ்கேனைத் திறக்க முடியவில்லை: {0}
+New · {0}	புதியது · {0}
+Gone · was {0}	போனது · இருந்தது {0}
+Was {0}, now {1}	இருந்தது {0}, இப்போது {1}
+Grew	வளர்ந்தது
+Shrank	சுருங்கியது
+Since {0}: {1}{2} (was {3}, now {4}).	{0} முதல்: {1}{2} (இருந்தது {3}, இப்போது {4}).
+Nothing changed.	எதுவும் மாறவில்லை.
+{0} changed, biggest change first; the first 3,000 are listed.	{0} மாறின, பெரிய மாற்றம் முதலில்; முதல் 3,000 பட்டியலிடப்பட்டுள்ளன.
+{0} changed, biggest change first.	{0} மாறின, பெரிய மாற்றம் முதலில்.
+Treemap	Treemap
+Click a type to show only its files in the treemap.	treemap-இல் ஒரு வகையின் கோப்புகளை மட்டும் காட்ட அந்த வகையைக் கிளிக் செய்யவும்.
+1 GB or more	1 GB அல்லது அதற்கு மேல்
+Any date	எந்தத் தேதியும்
+Changed in the last 7 days	கடந்த 7 நாட்களில் மாற்றப்பட்டது
+Changed in the last 30 days	கடந்த 30 நாட்களில் மாற்றப்பட்டது
+Not changed for a year	ஒரு வருடமாக மாற்றப்படவில்லை
+Not changed for 3 years	3 வருடங்களாக மாற்றப்படவில்லை
+Up	மேலே
+Show the folder above	மேலுள்ள கோப்புறையைக் காட்டு
+Size on disk	வட்டில் அளவு
+Space used on the drive: compressed, sparse and online-only files take less; hard links count once	இயக்ககத்தில் பயன்படுத்தப்பட்ட இடம்: சுருக்கப்பட்ட, sparse, ஆன்லைனில் மட்டும் உள்ள கோப்புகள் குறைவாக எடுக்கும்; hard link-கள் ஒருமுறை கணக்கிடப்படும்
+File size	கோப்பு அளவு
+The sizes File Explorer shows	File Explorer காட்டும் அளவுகள்
+Save scan	ஸ்கேனைச் சேமி
+Save this scan to look at again later, or to compare with a later scan	பின்னர் மீண்டும் பார்க்க, அல்லது பிந்தைய ஸ்கேனுடன் ஒப்பிட இந்த ஸ்கேனைச் சேமி
+Scan again	மீண்டும் ஸ்கேன் செய்
+Largest files	பெரிய கோப்புகள்
+Search	தேடு
+Old & empty	பழையவையும் காலியானவையும்
+Duplicates	நகல்கள்
+Changes	மாற்றங்கள்
+The treemap shows only {0} files. Click it again to show everything.	treemap {0} கோப்புகளை மட்டும் காட்டுகிறது. அனைத்தையும் காட்ட மீண்டும் கிளிக் செய்யவும்.
+File types	கோப்பு வகைகள்
+Name	பெயர்
+Size	அளவு
+Share of folder	கோப்புறையில் பங்கு
+Modified	மாற்றப்பட்டது
+Name and folder	பெயரும் கோப்புறையும்
+Files and folders	கோப்புகளும் கோப்புறைகளும்
+Part of a name, or a pattern like *.iso or IMG_????.jpg (separate several with ;). Leave it empty to use only the filters.	ஒரு பெயரின் பகுதி, அல்லது *.iso, IMG_????.jpg போன்ற வடிவம் (பலவற்றை ; ஆல் பிரிக்கவும்). வடிகட்டிகளை மட்டும் பயன்படுத்தக் காலியாக விடுங்கள்.
+The largest files are listed when the scan finishes.	ஸ்கேன் முடிந்ததும் பெரிய கோப்புகள் பட்டியலிடப்படும்.
+The {0} biggest files in {1}.	{1}-இல் உள்ள பெரிய {0} கோப்புகள்.
+The treemap appears when the scan finishes.	ஸ்கேன் முடிந்ததும் treemap தோன்றும்.
+{0} in {1} · {2} on disk · {3} in files	{1}-இல் {0} · வட்டில் {2} · கோப்புகளில் {3}
+ · saved scan from {0}	· {0} அன்று சேமித்த ஸ்கேன்
+The drive has {0} in use, but the scan found {1}. The other {2} is in folders that couldn't be read{3}	இயக்ககத்தில் {0} பயன்பாட்டில் உள்ளது, ஆனால் ஸ்கேன் {1} கண்டுபிடித்தது. மீதமுள்ள {2} படிக்க முடியாத கோப்புறைகளில் உள்ளது{3}
+or in Windows' own system space (restore points, the page file's reserve).	அல்லது Windows-இன் சொந்தக் கணினி இடத்தில் (restore points, page file-இன் ஒதுக்கீடு).
+(without administrator rights) or in Windows' own system space.	(நிர்வாகி உரிமைகள் இல்லாமல்) அல்லது Windows-இன் சொந்தக் கணினி இடத்தில்.
+{0} couldn't be read (marked in the tree).	{0}-ஐப் படிக்க முடியவில்லை (மரத்தில் குறிக்கப்பட்டுள்ளது).
+Use the fast scan instead (reads the drive's file index, counts everything; asks for administrator rights)	அதற்குப் பதிலாக விரைவு ஸ்கேனைப் பயன்படுத்து (இயக்ககத்தின் கோப்பு அட்டவணையைப் படிக்கும், அனைத்தையும் கணக்கிடும்; நிர்வாகி உரிமைகளைக் கேட்கும்)
+Searching…	தேடுகிறது…
+Nothing found.	எதுவும் கிடைக்கவில்லை.
+{0} found; showing the biggest {1} ({2}).	{0} கிடைத்தன; பெரிய {1} காட்டப்படுகின்றன ({2}).
+{0} found, {1} in all.	{0} கிடைத்தன, மொத்தம் {1}.
+Open folder	கோப்புறையைத் திற
+Enter	உள்ளே செல்
+Show in File Explorer	File Explorer-இல் காட்டு
+Copy path	பாதையை நகலெடு
+Show only this folder	இந்தக் கோப்புறையை மட்டும் காட்டு
+Scan this folder again	இந்தக் கோப்புறையை மீண்டும் ஸ்கேன் செய்
+Move to Recycle Bin	மறுசுழற்சித் தொட்டிக்கு நகர்த்து
+Delete	நீக்கு
+Delete permanently…	நிரந்தரமாக நீக்கு…
+Count	எண்ணிக்கை
+{0} smaller items	{0} சிறிய உருப்படிகள்
+(couldn't be read)	(படிக்க முடியவில்லை)
+(link, not followed)	(இணைப்பு, பின்தொடரப்படவில்லை)
+(hard link)	(hard link)
+Click to show more	மேலும் காட்டக் கிளிக் செய்யவும்
+{0} ran into a problem it couldn't get past, and has to close.	{0} கடக்க முடியாத ஒரு சிக்கலைச் சந்தித்தது, மூட வேண்டியுள்ளது.
+{0} file	{0} கோப்பு
+{0} files	{0} கோப்புகள்
+{0} folder	{0} கோப்புறை
+{0} folders	{0} கோப்புறைகள்
+{0} empty folder	{0} காலியான கோப்புறை
+{0} empty folders	{0} காலியான கோப்புறைகள்
+{0} set	{0} தொகுப்பு
+{0} sets	{0} தொகுப்புகள்
+{0} item	{0} உருப்படி
+{0} items	{0} உருப்படிகள்

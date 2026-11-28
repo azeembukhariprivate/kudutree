@@ -608,7 +608,7 @@ namespace Kudutree.Views
             });
             Step("Settings window", () => ShowAndClose(new SettingsWindow(main)));
             Step("About window", () => ShowAndClose(About.Build(main)));
-            foreach (var (code, heading) in new[] { ("ml", "ക്രമീകരണങ്ങൾ"), ("hi", "सेटिंग्स"), ("ar", "الإعدادات") })
+            foreach (var (code, heading) in new[] { ("ml", "ക്രമീകരണങ്ങൾ"), ("hi", "सेटिंग्स"), ("ar", "الإعدادات"), ("ta", "அமைப்புகள்") })
                 Step("In another language: " + code, () =>
                 {
                     LangUi.Use(code);

@@ -1,0 +1,366 @@
+Something went wrong:\n\n{0}	Etwas ist schiefgelaufen:\n\n{0}
+Azeem Bukhari	Azeem Bukhari
+less than a second	weniger als eine Sekunde
+{0} h {1} min	{0} Std. {1} Min.
+{0} min {1} s	{0} Min. {1} Sek.
+Cache	Cache
+Code Cache	Code Cache
+Your temporary files	Ihre temporären Dateien
+Files programs make while they work and usually forget to remove. Only ones untouched for a day are cleaned, so nothing a program is using now goes.	Dateien, die Programme bei der Arbeit anlegen und meist vergessen zu entfernen. Es werden nur solche aufgeräumt, die seit einem Tag unberührt sind, damit nichts verschwindet, was ein Programm gerade nutzt.
+Microsoft Edge	Microsoft Edge
+Microsoft	Microsoft
+Edge	Edge
+User Data	User Data
+Google Chrome	Google Chrome
+Google	Google
+Chrome	Chrome
+Brave	Brave
+Firefox	Firefox
+Mozilla	Mozilla
+Profiles	Profiles
+Picture previews	Bildvorschauen
+Small previews File Explorer keeps of your pictures and videos. They're made again when folders are opened. Some may be in use and stay.	Kleine Vorschauen, die der Datei-Explorer von Ihren Bildern und Videos aufbewahrt. Sie werden beim Öffnen von Ordnern neu erstellt. Manche sind vielleicht in Gebrauch und bleiben.
+Windows	Windows
+Explorer	Explorer
+Your error reports and crash files	Ihre Fehlerberichte und Absturzdateien
+Reports kept after programs stopped working, and their crash files. Windows has already sent what it needed.	Berichte, die nach Programmabstürzen aufbewahrt wurden, und ihre Absturzdateien. Windows hat schon gesendet, was es brauchte.
+Downloaded Windows updates	Heruntergeladene Windows-Updates
+Update files Windows downloaded and has already installed. Windows downloads them again if it ever needs them.	Updatedateien, die Windows heruntergeladen und schon installiert hat. Windows lädt sie neu herunter, falls es sie je braucht.
+Download	Download
+Windows' temporary files	Temporäre Dateien von Windows
+Windows' own temporary files. Only ones untouched for a day are cleaned.	Die eigenen temporären Dateien von Windows. Es werden nur solche aufgeräumt, die seit einem Tag unberührt sind.
+Temp	Temp
+Crash dumps and error reports for everyone	Absturzabbilder und Fehlerberichte für alle
+Copies of memory Windows saved when the PC or a program crashed, and error reports for all accounts. Only useful to someone fixing that crash.	Speicherkopien, die Windows bei einem Absturz des PCs oder eines Programms gespeichert hat, und Fehlerberichte aller Konten. Nur nützlich für jemanden, der diesen Absturz behebt.
+Minidump	Minidump
+Update sharing files	Dateien zum Teilen von Updates
+Pieces of updates Windows keeps to share with other PCs. They're fetched again if needed.	Teile von Updates, die Windows aufbewahrt, um sie mit anderen PCs zu teilen. Sie werden bei Bedarf neu geholt.
+Local	Local
+Your previous Windows (Windows.old)	Ihr früheres Windows (Windows.old)
+Kept after a big Windows update, to go back to the earlier version. Windows' cleanup removes it safely (it's usually removed by itself after 10 days).	Nach einem großen Windows-Update aufbewahrt, um zur früheren Version zurückzukehren. Die Windows-Bereinigung entfernt es sicher (meist verschwindet es nach 10 Tagen von selbst).
+Old system parts from updates	Alte Systemteile aus Updates
+Earlier copies of Windows' own parts that updates replaced. They're shared with the running Windows, so only Windows' cleanup can tell which can go.	Frühere Kopien von Windows-Teilen, die Updates ersetzt haben. Sie werden mit dem laufenden Windows geteilt, daher kann nur die Windows-Bereinigung sagen, welche wegkönnen.
+{0} cache	Cache von {0}
+Copies of web pages and pictures {0} keeps to load sites faster. They're fetched again when needed; your passwords, history and logins aren't touched. While {1} is open some of it stays.	Kopien von Webseiten und Bildern, die {0} aufbewahrt, um Seiten schneller zu laden. Sie werden bei Bedarf neu geholt; Ihre Passwörter, der Verlauf und Anmeldungen bleiben unberührt. Solange {1} offen ist, bleibt ein Teil davon.
+Read past the end of {0}.	Über das Ende von {0} hinaus gelesen.
+Unexpected end of {0}.	Unerwartetes Ende von {0}.
+Reading a drive directly needs administrator rights.	Ein Laufwerk direkt zu lesen braucht Administratorrechte.
+Drive {0}: can't be opened: {1}	Laufwerk {0}: kann nicht geöffnet werden: {1}
+Drive {0}:	Laufwerk {0}:
+Not a drive letter: {0}	Kein Laufwerksbuchstabe: {0}
+Can't move to byte {0} on {1}: {2}	Kann nicht zu Byte {0} auf {1} springen: {2}
+Can't read byte {0} on {1}: {2}	Kann Byte {0} auf {1} nicht lesen: {2}
+Looking for files of the same size	Dateien gleicher Größe werden gesucht
+Comparing the start of each file	Der Anfang jeder Datei wird verglichen
+Comparing whole files	Ganze Dateien werden verglichen
+(no extension)	(keine Endung)
+Video	Video
+mp4 mkv mov avi wmv m4v webm mpg mpeg ts mts m2ts 3gp flv vob	mp4 mkv mov avi wmv m4v webm mpg mpeg ts mts m2ts 3gp flv vob
+Pictures	Bilder
+jpg jpeg png gif bmp tif tiff heic heif webp raw cr2 cr3 nef arw dng orf rw2 psd svg ico	jpg jpeg png gif bmp tif tiff heic heif webp raw cr2 cr3 nef arw dng orf rw2 psd svg ico
+Music	Musik
+mp3 wav flac m4a aac ogg opus wma aiff mid	mp3 wav flac m4a aac ogg opus wma aiff mid
+Documents	Dokumente
+pdf doc docx xls xlsx ppt pptx odt ods odp rtf txt md csv epub one pst ost msg eml	pdf doc docx xls xlsx ppt pptx odt ods odp rtf txt md csv epub one pst ost msg eml
+Archives	Archive
+zip 7z rar gz tgz tar bz2 xz cab iso img vhd vhdx wim esd	zip 7z rar gz tgz tar bz2 xz cab iso img vhd vhdx wim esd
+Programs	Programme
+exe dll msi msix appx sys drv ocx cpl mui	exe dll msi msix appx sys drv ocx cpl mui
+Code	Code
+cs js ts py java c cpp h hpp go rs rb php html css json xml yml yaml sql sh ps1 bat cmd	cs js ts py java c cpp h hpp go rs rb php html css json xml yml yaml sql sh ps1 bat cmd
+Data	Daten
+db sqlite mdb accdb dat log bak tmp cache pak bin	db sqlite mdb accdb dat log bak tmp cache pak bin
+Other	Sonstiges
+The folder {0} wasn't found.	Der Ordner {0} wurde nicht gefunden.
+Folder listing	Ordnerauflistung
+KUDUTREE scan {0}	KUDUTREE scan {0}
+Access is denied.	Zugriff verweigert.
+This drive is locked with BitLocker. Unlock it first.	Dieses Laufwerk ist mit BitLocker gesperrt. Entsperren Sie es zuerst.
+Reading the file index	Das Dateiverzeichnis wird gelesen
+Building the folder tree	Der Ordnerbaum wird aufgebaut
+Fast scan (file index)	Schneller Scan (Dateiverzeichnis)
+The drive's file index (MFT) can't be read.	Das Dateiverzeichnis (MFT) des Laufwerks kann nicht gelesen werden.
+Position outside the file index.	Position außerhalb des Dateiverzeichnisses.
+The drive's top folder isn't in its file index.	Der oberste Ordner des Laufwerks ist nicht in seinem Dateiverzeichnis.
+(Files without a folder)	(Dateien ohne Ordner)
+Scanning	Wird gescannt
+Damaged runlist.	Beschädigte Runlist.
+This drive isn't formatted as NTFS.	Dieses Laufwerk ist nicht als NTFS formatiert.
+The NTFS boot sector is damaged.	Der NTFS-Bootsektor ist beschädigt.
+System Volume Information	System Volume Information
+Boot	Boot
+Recovery	Recovery
+That's the whole scan.	Das ist der ganze Scan.
+"{0}" is part of the drive's file system, not a normal file. Deleting it would damage the drive.	„{0}“ gehört zum Dateisystem des Laufwerks und ist keine normale Datei. Sie zu löschen würde das Laufwerk beschädigen.
+{0}\\System Volume Information	{0}\\System Volume Information
+This is part of the drive's file system, which Windows looks after. It can't be deleted here.	Das gehört zum Dateisystem des Laufwerks, um das sich Windows kümmert. Es kann hier nicht gelöscht werden.
+This is the Recycle Bin. Empty it from the Recycle Bin on the desktop instead.	Das ist der Papierkorb. Leeren Sie ihn stattdessen über den Papierkorb auf dem Desktop.
+Windows keeps "{0}" on every drive. It can't be deleted here.	Windows hält „{0}“ auf jedem Laufwerk vor. Es kann hier nicht gelöscht werden.
+Windows needs "{0}" to start and run. Use Settings or Disk Cleanup to make it smaller instead.	Windows braucht „{0}“ zum Starten und Laufen. Verkleinern Sie es stattdessen über die Einstellungen oder die Datenträgerbereinigung.
+Windows needs this to run. Use Disk Cleanup (or Settings → System → Storage) to free space in the Windows folder safely.	Windows braucht das zum Laufen. Nutzen Sie die Datenträgerbereinigung (oder Einstellungen → System → Speicher), um im Windows-Ordner sicher Platz zu schaffen.
+Windows needs the "{0}" folder itself. You can delete things inside it, and uninstall apps from Settings → Apps.	Windows braucht den Ordner „{0}“ selbst. Sie können darin Dinge löschen und Apps über Einstellungen → Apps deinstallieren.
+This is someone's whole profile folder. Delete things inside it instead, or remove the account in Settings → Accounts.	Das ist der ganze Profilordner einer Person. Löschen Sie stattdessen Dinge darin, oder entfernen Sie das Konto unter Einstellungen → Konten.
+KUDUTREE scans (*.kudutree)	KUDUTREE-Scans (*.kudutree)
+Scans	Scans
+Drive {0}	Laufwerk {0}
+Scan	Scannen
+{0}.saving	{0}.saving
+Damaged scan file.	Beschädigte Scandatei.
+This scan file can't be read: {0}	Diese Scandatei kann nicht gelesen werden: {0}
+This isn't a KUDUTREE scan file.	Das ist keine KUDUTREE-Scandatei.
+Theme	Design
+Show sizes with KUDUTREE	Größen mit KUDUTREE zeigen
+"{0}" --scan "%1"	"{0}" --scan "%1"
+Missing theme resource {0}	Missing theme resource {0}
+Light	Hell
+Styles	Styles
+Dark	Dunkel
+Application	Application
+Cancelled.	Abgebrochen.
+Safe to clean	Sicher aufzuräumen
+Kinds of files that can go without harm, and how much room each gives back. Only these exact folders are cleaned; the folders themselves stay, and anything in use is left.	Dateiarten, die ohne Schaden wegkönnen, und wie viel Platz jede zurückgibt. Nur genau diese Ordner werden aufgeräumt; die Ordner selbst bleiben, und alles, was in Gebrauch ist, bleibt liegen.
+Your files	Ihre Dateien
+Ticked to start with. They go to the Recycle Bin, so you can still get them back.	Von Anfang an angehakt. Sie kommen in den Papierkorb, Sie können sie also noch zurückholen.
+Windows-wide leftovers	Windows-weite Reste
+Not ticked to start with. Windows doesn't put these in the Recycle Bin, so they're deleted for good (you're asked first).	Von Anfang an nicht angehakt. Windows legt diese nicht in den Papierkorb, daher werden sie endgültig gelöscht (Sie werden vorher gefragt).
+These need administrator rights, and are deleted for good (you're asked first).	Diese brauchen Administratorrechte und werden endgültig gelöscht (Sie werden vorher gefragt).
+Restart KUDUTREE as administrator	KUDUTREE als Administrator neu starten
+Only Windows' own cleanup can remove these	Nur die Windows-eigene Bereinigung kann diese entfernen
+They're tied to how Windows runs and updates, so KUDUTREE doesn't delete them file by file.	Sie hängen damit zusammen, wie Windows läuft und sich aktualisiert, daher löscht KUDUTREE sie nicht Datei für Datei.
+Open Windows' cleanup	Die Windows-Bereinigung öffnen
+Clean	Aufräumen
+Stop	Stopp
+Measure again	Neu messen
+Show the files	Die Dateien zeigen
+Measuring...	Wird gemessen...
+Nothing	Nichts
+ ({0} recent ones left)	({0} neue übrig gelassen)
+Tick what to clean.	Haken Sie an, was aufgeräumt werden soll.
+Ticked: {0}	Angehakt: {0}
+Clean {0}	{0} aufräumen
+Nothing ticked to clean.	Nichts zum Aufräumen angehakt.
+Delete {0} of Windows-wide leftovers for good? They don't go to the Recycle Bin.	{0} Windows-weite Reste endgültig löschen? Sie kommen nicht in den Papierkorb.
+Move {0} of files to the Recycle Bin?	{0} an Dateien in den Papierkorb verschieben?
+Cleaning...	Wird aufgeräumt...
+Cleaning: {0} of {1}	Wird aufgeräumt: {0} von {1}
+Stopped. What was cleaned so far is gone; the rest is still there.	Gestoppt. Was bisher aufgeräumt wurde, ist weg; der Rest ist noch da.
+Cleaned {0} ({1}).	{0} aufgeräumt ({1}).
+1 item was left because a program has it open (close it and clean again).	1 Element blieb, weil ein Programm es geöffnet hat (schließen Sie es und räumen Sie noch einmal auf).
+{0} items were left because a program has them open (close it and clean again).	{0} Elemente blieben, weil ein Programm sie geöffnet hat (schließen Sie es und räumen Sie noch einmal auf).
+{0} is in the Recycle Bin: the space comes back when it's emptied.	{0} liegt im Papierkorb: Der Platz kommt zurück, wenn er geleert wird.
+Empty the Recycle Bin	Den Papierkorb leeren
+Error message shown: {0}	Error message shown: {0}
+All files	Alle Dateien
+Save	Speichern
+Cancel	Abbrechen
+KUDUTREE	KUDUTREE
+Drives and folders	Laufwerke und Ordner
+Settings	Einstellungen
+About	Info
+KUDUTREE {0} is available	KUDUTREE {0} ist verfügbar
+What's taking up the space?	Was belegt den Platz?
+Choose a drive or a folder. KUDUTREE shows how much space every folder and file takes, biggest first.	Wählen Sie ein Laufwerk oder einen Ordner. KUDUTREE zeigt, wie viel Platz jeder Ordner und jede Datei belegt, die größten zuerst.
+Temporary files, browser caches and Windows leftovers that can go without harm.	Temporäre Dateien, Browser-Caches und Windows-Reste, die ohne Schaden wegkönnen.
+A folder or network share	Ein Ordner oder eine Netzwerkfreigabe
+Choose a folder…	Einen Ordner wählen…
+Choose a folder to scan	Einen Ordner zum Scannen wählen
+Saved scans	Gespeicherte Scans
+Open a saved scan…	Einen gespeicherten Scan öffnen…
+Open a saved scan	Einen gespeicherten Scan öffnen
+Save a scan from its results, to look at it again later or see what changed since.	Speichern Sie einen Scan aus seinen Ergebnissen, um ihn später wieder anzusehen oder zu sehen, was sich seitdem geändert hat.
+Scan again: {0}	Noch einmal scannen: {0}
+Running as administrator: whole NTFS drives use the fast scan.	Läuft als Administrator: Ganze NTFS-Laufwerke nutzen den schnellen Scan.
+The fast scan reads a whole NTFS drive's file index in seconds; it asks for administrator rights.	Der schnelle Scan liest das Dateiverzeichnis eines ganzen NTFS-Laufwerks in Sekunden; er fragt nach Administratorrechten.
+USB drive	USB-Laufwerk
+Network drive	Netzlaufwerk
+Local disk	Lokaler Datenträger
+{0} free of {1}	{0} frei von {1}
+Size unknown	Größe unbekannt
+Fast scan	Schneller Scan
+Reads the drive's file index directly: seconds instead of minutes, and every folder is counted. Asks for administrator rights.	Liest das Dateiverzeichnis des Laufwerks direkt: Sekunden statt Minuten, und jeder Ordner wird gezählt. Fragt nach Administratorrechten.
+Lists folders one by one, without administrator rights. Slower, and folders you can't open aren't counted.	Listet Ordner einzeln auf, ohne Administratorrechte. Langsamer, und Ordner, die Sie nicht öffnen können, werden nicht gezählt.
+{0} wasn't found.	{0} wurde nicht gefunden.
+The fast scan couldn't read this drive ({0}). Scanning it folder by folder instead.	Der schnelle Scan konnte dieses Laufwerk nicht lesen ({0}). Es wird stattdessen Ordner für Ordner gescannt.
+Fast scan failed: {0}	Schneller Scan fehlgeschlagen: {0}
+The scan couldn't finish: {0}	Der Scan konnte nicht fertig werden: {0}
+Save the scan	Den Scan speichern
+The scan couldn't be saved: {0}	Der Scan konnte nicht gespeichert werden: {0}
+Opening the drive…	Das Laufwerk wird geöffnet…
+Reading the drive's file index. Nothing on the drive is changed.	Das Dateiverzeichnis des Laufwerks wird gelesen. Auf dem Laufwerk wird nichts geändert.
+{0} of {1} index records	{0} von {1} Verzeichniseinträgen
+Scanning… {0} files in {1} folders · {2} so far. You can look around while it runs.	Wird gescannt… {0} Dateien in {1} Ordnern · bisher {2}. Sie können sich umsehen, während es läuft.
+newest file {0}	neueste Datei {0}
+modified {0}	geändert {0}
+Open	Öffnen
+Show in Explorer	Im Explorer zeigen
+Delete…	Löschen…
+Move to the Recycle Bin (Shift+Delete in the list deletes permanently)	In den Papierkorb verschieben (Umschalt+Entf in der Liste löscht endgültig)
+Can't delete that.	Das kann nicht gelöscht werden.
+Network folders have no Recycle Bin. Delete {0} permanently?\n\nThis can't be undone.	Netzwerkordner haben keinen Papierkorb. {0} endgültig löschen?\n\nDas lässt sich nicht rückgängig machen.
+Delete {0} permanently?\n\nIt won't go to the Recycle Bin, so this can't be undone.	{0} endgültig löschen?\n\nEs kommt nicht in den Papierkorb, daher lässt sich das nicht rückgängig machen.
+Move {0} to the Recycle Bin?	{0} in den Papierkorb verschieben?
+Not everything could be deleted: {0}	Nicht alles konnte gelöscht werden: {0}
+That folder couldn't be scanned: {0}	Dieser Ordner konnte nicht gescannt werden: {0}
+Settings · KUDUTREE	Einstellungen · KUDUTREE
+Appearance	Aussehen
+Same as Windows	Wie Windows
+Language	Sprache
+Deleting	Löschen
+Ask before moving items to the Recycle Bin	Vor dem Verschieben in den Papierkorb fragen
+Deleting permanently always asks first.	Endgültiges Löschen fragt immer zuerst.
+File Explorer	Datei-Explorer
+Add "Show sizes with KUDUTREE" to folders' and drives' right-click menu	„Größen mit KUDUTREE zeigen“ zum Rechtsklickmenü von Ordnern und Laufwerken hinzufügen
+For your Windows account only. On Windows 11 it's under "Show more options".	Nur für Ihr Windows-Konto. Unter Windows 11 steht es unter „Weitere Optionen anzeigen“.
+Updates	Updates
+Check for a new KUDUTREE version when it starts	Beim Start nach einer neuen KUDUTREE-Version suchen
+Only asks GitHub for the latest version number. Nothing is downloaded without asking.	Fragt GitHub nur nach der neuesten Versionsnummer. Ohne Nachfrage wird nichts heruntergeladen.
+About KUDUTREE	Über KUDUTREE
+Close	Schließen
+Version {0} · See what takes up space	Version {0} · Sehen, was Platz belegt
+Azeem, with Claude and	Azeem, with Claude and
+Made by	Made by
+Licence	Lizenz
+MIT · free and open source	MIT · frei und quelloffen
+View	Ansehen
+Source code	Quellcode
+Its own engine: reads NTFS file indexes directly, or lists folders	Eigene Engine: liest NTFS-Dateiverzeichnisse direkt oder listet Ordner auf
+Third-party	Drittanbieter
+Third-party notices	Hinweise zu Drittanbietern
+KUDUTREE only reads your drives. Nothing is changed unless you delete something yourself, and moving to the Recycle Bin can be undone.	KUDUTREE liest Ihre Laufwerke nur. Es wird nichts geändert, außer Sie löschen selbst etwas, und das Verschieben in den Papierkorb lässt sich rückgängig machen.
+Check for updates	Nach Updates suchen
+Couldn't find any published version yet.	Es wurde noch keine veröffentlichte Version gefunden.
+KUDUTREE {0} is available. Open the download page?	KUDUTREE {0} ist verfügbar. Die Download-Seite öffnen?
+You have the latest version.	Sie haben die neueste Version.
+Couldn't check for updates. Check your internet connection and try again.	Konnte nicht nach Updates suchen. Prüfen Sie Ihre Internetverbindung und versuchen Sie es noch einmal.
+for a year	seit einem Jahr
+for 2 years	seit 2 Jahren
+for 3 years	seit 3 Jahren
+for 5 years	seit 5 Jahren
+of any size	jeder Größe
+of 1 MB or more	ab 1 MB
+of 10 MB or more	ab 10 MB
+of 100 MB or more	ab 100 MB
+100 KB or more	ab 100 KB
+1 MB or more	ab 1 MB
+10 MB or more	ab 10 MB
+100 MB or more	ab 100 MB
+Any size	Jede Größe
+All	Alle
+Move them all to the Recycle Bin	Alle in den Papierkorb verschieben
+Files not opened or changed	Nicht geöffnete oder geänderte Dateien
+Windows doesn't always record when a file is opened, so a file counts as old only if it wasn't changed or (as far as Windows knows) opened.	Windows vermerkt nicht immer, wann eine Datei geöffnet wird; eine Datei gilt daher nur als alt, wenn sie nicht geändert und (soweit Windows weiß) nicht geöffnet wurde.
+Empty folders	Leere Ordner
+None found.	Keine gefunden.
+{0}, {1} in all{2}	{0}, zusammen {1}{2}
+ (the biggest {0} are listed)	(die größten {0} sind aufgeführt)
+{0}. The date is when each was last opened or changed.	{0}. Das Datum ist, wann jede zuletzt geöffnet oder geändert wurde.
+{0} inside	{0} darin
+empty folder	leerer Ordner
+No empty folders.	Keine leeren Ordner.
+{0} with no files in them (counting empty folders inside only once).	{0} ohne Dateien darin (leere Ordner darin nur einmal gezählt).
+Find duplicates	Duplikate finden
+Files of	Dateien
+Files count as duplicates only when their whole contents are the same. Online-only OneDrive files aren't read (that would download them), and hard links are one file already.	Dateien gelten nur als Duplikate, wenn ihr ganzer Inhalt gleich ist. Nur online gespeicherte OneDrive-Dateien werden nicht gelesen (sie würden sonst heruntergeladen), und feste Verknüpfungen sind schon eine einzige Datei.
+Looks for identical files in {0}.	Sucht nach identischen Dateien in {0}.
+the scan	dem Scan
+{0}… {1} of {2} files · {3} read	{0}… {1} von {2} Dateien · {3} gelesen
+{0} copies of {1}	{0} Kopien von {1}
+{0} each	je {0}
+could be freed	könnten frei werden
+No duplicates found.	Keine Duplikate gefunden.
+{0} of identical files; {1} could be freed by keeping one of each.{2}	{0} an identischen Dateien; {1} könnten frei werden, wenn Sie von jeder eine behalten.{2}
+The 2,000 biggest sets are listed.	Die 2.000 größten Gruppen sind aufgeführt.
+ {0} couldn't be read.	{0} konnten nicht gelesen werden.
+Stopped.	Gestoppt.
+Compare	Vergleichen
+Other file…	Andere Datei…
+Choose a saved scan to compare with	Einen gespeicherten Scan zum Vergleichen wählen
+Compare with	Vergleichen mit
+Folders	Ordner
+Files	Dateien
+New	Neu
+Removed	Entfernt
+No saved scans of this place yet. Use "Save scan" now, and next time you scan it you'll see here what changed.	Noch keine gespeicherten Scans dieses Orts. Nutzen Sie jetzt „Scan speichern“, und beim nächsten Scan sehen Sie hier, was sich geändert hat.
+Choose a saved scan to see what grew, shrank, appeared or went away since then.	Wählen Sie einen gespeicherten Scan, um zu sehen, was seitdem gewachsen, geschrumpft, dazugekommen oder verschwunden ist.
+Comparing…	Wird verglichen…
+The saved scan couldn't be opened: {0}	Der gespeicherte Scan konnte nicht geöffnet werden: {0}
+New · {0}	Neu · {0}
+Gone · was {0}	Weg · war {0}
+Was {0}, now {1}	War {0}, jetzt {1}
+Grew	Gewachsen
+Shrank	Geschrumpft
+Since {0}: {1}{2} (was {3}, now {4}).	Seit {0}: {1}{2} (war {3}, jetzt {4}).
+Nothing changed.	Nichts hat sich geändert.
+{0} changed, biggest change first; the first 3,000 are listed.	{0} geändert, größte Änderung zuerst; die ersten 3.000 sind aufgeführt.
+{0} changed, biggest change first.	{0} geändert, größte Änderung zuerst.
+Treemap	Kachelkarte
+Click a type to show only its files in the treemap.	Klicken Sie auf eine Art, um in der Kachelkarte nur ihre Dateien zu zeigen.
+1 GB or more	ab 1 GB
+Any date	Jedes Datum
+Changed in the last 7 days	In den letzten 7 Tagen geändert
+Changed in the last 30 days	In den letzten 30 Tagen geändert
+Not changed for a year	Seit einem Jahr nicht geändert
+Not changed for 3 years	Seit 3 Jahren nicht geändert
+Up	Nach oben
+Show the folder above	Den Ordner darüber zeigen
+Size on disk	Größe auf dem Datenträger
+Space used on the drive: compressed, sparse and online-only files take less; hard links count once	Auf dem Laufwerk belegter Platz: komprimierte, Sparse- und Nur-online-Dateien brauchen weniger; feste Verknüpfungen zählen einmal
+File size	Dateigröße
+The sizes File Explorer shows	Die Größen, die der Datei-Explorer zeigt
+Save scan	Scan speichern
+Save this scan to look at again later, or to compare with a later scan	Diesen Scan speichern, um ihn später wieder anzusehen oder mit einem späteren Scan zu vergleichen
+Scan again	Noch einmal scannen
+Largest files	Größte Dateien
+Search	Suchen
+Old & empty	Alt und leer
+Duplicates	Duplikate
+Changes	Änderungen
+The treemap shows only {0} files. Click it again to show everything.	Die Kachelkarte zeigt nur {0}-Dateien. Klicken Sie noch einmal darauf, um alles zu zeigen.
+File types	Dateiarten
+Name	Name
+Size	Größe
+Share of folder	Anteil am Ordner
+Modified	Geändert
+Name and folder	Name und Ordner
+Files and folders	Dateien und Ordner
+Part of a name, or a pattern like *.iso or IMG_????.jpg (separate several with ;). Leave it empty to use only the filters.	Ein Teil eines Namens oder ein Muster wie *.iso oder IMG_????.jpg (mehrere mit ; trennen). Leer lassen, um nur die Filter zu nutzen.
+The largest files are listed when the scan finishes.	Die größten Dateien werden aufgeführt, wenn der Scan fertig ist.
+The {0} biggest files in {1}.	Die {0} größten Dateien in {1}.
+The treemap appears when the scan finishes.	Die Kachelkarte erscheint, wenn der Scan fertig ist.
+{0} in {1} · {2} on disk · {3} in files	{0} in {1} · {2} auf dem Datenträger · {3} in Dateien
+ · saved scan from {0}	· gespeicherter Scan vom {0}
+The drive has {0} in use, but the scan found {1}. The other {2} is in folders that couldn't be read{3}	Auf dem Laufwerk sind {0} belegt, der Scan hat aber {1} gefunden. Die anderen {2} liegen in Ordnern, die nicht gelesen werden konnten{3}
+or in Windows' own system space (restore points, the page file's reserve).	oder im eigenen Systembereich von Windows (Wiederherstellungspunkte, die Reserve der Auslagerungsdatei).
+(without administrator rights) or in Windows' own system space.	(ohne Administratorrechte) oder im eigenen Systembereich von Windows.
+{0} couldn't be read (marked in the tree).	{0} konnten nicht gelesen werden (im Baum markiert).
+Use the fast scan instead (reads the drive's file index, counts everything; asks for administrator rights)	Stattdessen den schnellen Scan nutzen (liest das Dateiverzeichnis des Laufwerks, zählt alles; fragt nach Administratorrechten)
+Searching…	Wird gesucht…
+Nothing found.	Nichts gefunden.
+{0} found; showing the biggest {1} ({2}).	{0} gefunden; die größten {1} werden gezeigt ({2}).
+{0} found, {1} in all.	{0} gefunden, zusammen {1}.
+Open folder	Ordner öffnen
+Enter	Öffnen
+Show in File Explorer	Im Datei-Explorer zeigen
+Copy path	Pfad kopieren
+Show only this folder	Nur diesen Ordner zeigen
+Scan this folder again	Diesen Ordner noch einmal scannen
+Move to Recycle Bin	In den Papierkorb verschieben
+Delete	Löschen
+Delete permanently…	Endgültig löschen…
+Count	Anzahl
+{0} smaller items	{0} kleinere Elemente
+(couldn't be read)	(konnte nicht gelesen werden)
+(link, not followed)	(Verknüpfung, nicht verfolgt)
+(hard link)	(feste Verknüpfung)
+Click to show more	Klicken, um mehr zu zeigen
+{0} ran into a problem it couldn't get past, and has to close.	{0} ist auf ein Problem gestoßen, das es nicht lösen konnte, und muss sich schließen.
+{0} file	{0} Datei
+{0} files	{0} Dateien
+{0} folder	{0} Ordner
+{0} folders	{0} Ordner
+{0} empty folder	{0} leerer Ordner
+{0} empty folders	{0} leere Ordner
+{0} set	{0} Gruppe
+{0} sets	{0} Gruppen
+{0} item	{0} Element
+{0} items	{0} Elemente
