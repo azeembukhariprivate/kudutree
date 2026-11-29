@@ -621,7 +621,7 @@ namespace Kudutree.Views
                 var places = new Places
                 {
                     Temp = Path.Combine(pc, "Temp"), LocalAppData = Path.Combine(pc, "Local"), Windows = Path.Combine(pc, "Windows"),
-                    ProgramData = Path.Combine(pc, "ProgramData"), SystemDrive = pc
+                    ProgramData = Path.Combine(pc, "ProgramData"), SystemDrive = pc, Downloads = Path.Combine(pc, "Downloads")
                 };
                 string Old(string path, int bytes)
                 {
@@ -638,6 +638,14 @@ namespace Kudutree.Views
                 Old(Path.Combine(places.LocalAppData, "Google", "Chrome", "User Data", "Default", "Bookmarks"), 3_000);
                 Old(Path.Combine(places.Windows, "SoftwareDistribution", "Download", "abc", "update.cab"), 300_000);
                 Old(Path.Combine(pc, "Windows.old", "Windows", "x.dll"), 70_000);
+                // The Downloads folder: an old setup file, a new one, and a report downloaded twice.
+                var setup = Old(Path.Combine(places.Downloads, "OldSetup.exe"), 200_000);
+                File.SetLastWriteTime(setup, DateTime.Now.AddDays(-45));
+                File.SetCreationTime(setup, DateTime.Now.AddDays(-45));
+                File.WriteAllBytes(Path.Combine(places.Downloads, "NewSetup.exe"), new byte[150_000]);
+                var report = Pattern(25_000, 3);
+                File.WriteAllBytes(Path.Combine(places.Downloads, "report.pdf"), report);
+                File.WriteAllBytes(Path.Combine(places.Downloads, "report (1).pdf"), report);
 
                 var page = main.ShowClean(places);
                 page.SkipConfirm = true;
@@ -648,6 +656,10 @@ namespace Kudutree.Views
                 Expect(page.MeasuredOf("updates").Bytes == 300_000, "downloaded updates");
                 Expect(page.MeasuredOf("windowsold").Bytes == 70_000, "Windows.old measured");
                 Expect(page.Ticked.Contains("temp") && page.Ticked.Contains("chrome") && !page.Ticked.Contains("updates"), "your files ticked, Windows-wide ones not");
+                Expect(page.MeasuredOf("installers").Bytes == 200_000, "the old setup file, not the new one: " + page.MeasuredOf("installers").Bytes);
+                Expect(page.MeasuredOf("downloadcopies").Bytes == 25_000 && page.MeasuredOf("downloadcopies").Items.Single().Path.EndsWith("report (1).pdf"),
+                    "the report's copy, not the report");
+                Expect(!page.Ticked.Contains("installers") && !page.Ticked.Contains("downloadcopies"), "the Downloads kinds aren't ticked to start with");
                 Screenshots.All("Safe to clean");
 
                 page.Tick("updates", true);
@@ -674,7 +686,19 @@ namespace Kudutree.Views
                 Expect(page.Note.StartsWith("Cleaned"), "a summary: " + page.Note);
                 WaitFor(() => !page.IsMeasuring, 60, "measuring again");
                 Expect(page.MeasuredOf("chrome").Bytes == 0, "measured again: nothing left in the cache");
+                Expect(File.Exists(setup) && File.Exists(Path.Combine(places.Downloads, "report (1).pdf")), "nothing in Downloads went while it wasn't ticked");
                 Screenshots.All("Safe to clean: cleaned");
+
+                // Now the Downloads kinds alone.
+                foreach (var id in page.Ticked.ToList()) page.Tick(id, false);
+                page.Tick("installers", true);
+                page.Tick("downloadcopies", true);
+                var again = page.Clean();
+                Wait(again, 120, "cleaning Downloads");
+                Expect(again.Result != null && again.Result.Freed == 225_000, "the old setup file and the copy: " + again.Result?.Freed);
+                Expect(!File.Exists(setup) && !File.Exists(Path.Combine(places.Downloads, "report (1).pdf")), "they went to the Recycle Bin");
+                Expect(File.Exists(Path.Combine(places.Downloads, "report.pdf")) && File.Exists(Path.Combine(places.Downloads, "NewSetup.exe")), "the report and the new setup file stay");
+                WaitFor(() => !page.IsMeasuring, 60, "measuring again");
             });
             Step("Dark theme", () =>
             {

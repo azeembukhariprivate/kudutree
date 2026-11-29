@@ -62,7 +62,8 @@ namespace Kudutree.Tests
                 LocalAppData = Path.Combine(root, "Users", "a", "AppData", "Local"),
                 Windows = Path.Combine(root, "Windows"),
                 ProgramData = Path.Combine(root, "ProgramData"),
-                SystemDrive = root
+                SystemDrive = root,
+                Downloads = Path.Combine(root, "Users", "a", "Downloads")
             };
             return p;
         }
@@ -154,6 +155,67 @@ namespace Kudutree.Tests
         /// Cleaning removes only what's inside the spots, leaves files in use, keeps the spot's folder, and retries a
         /// failed batch one by one.
         /// </summary>
+        /// <summary>Your Downloads folder: old setup files, and files downloaded more than once (exact copies only).</summary>
+        private static void TestDownloadsCleanup()
+        {
+            var p = FakePc(out var root);
+            var d = p.Downloads;
+            var old = DateTime.Now.AddDays(-60);
+            Make(Path.Combine(d, "OldSetup.exe"), 3000, old);
+            Make(Path.Combine(d, "office.MSI"), 2000, old);
+            Make(Path.Combine(d, "ubuntu.iso"), 9000, old);
+            Make(Path.Combine(d, "NewSetup.exe"), 3100, DateTime.Now.AddDays(-3)); // downloaded this week: may not be installed yet
+            Make(Path.Combine(d, "letter.pdf"), 400, old);                         // not a setup file
+            Make(Path.Combine(d, "Tools", "inner.exe"), 500, old);                 // in a folder of its own: left
+            Old(Path.Combine(d, "Tools"));
+
+            File.WriteAllText(Path.Combine(d, "report.pdf"), "the same report");
+            File.WriteAllText(Path.Combine(d, "report (1).pdf"), "the same report");
+            File.WriteAllText(Path.Combine(d, "report (2).pdf"), "the same report");
+            File.WriteAllText(Path.Combine(d, "photo (1).jpg"), "first photo..");  // same size as photo.jpg, other contents
+            File.WriteAllText(Path.Combine(d, "photo.jpg"), "other photo..");
+            File.WriteAllText(Path.Combine(d, "notes.txt"), "kept once, the oldest");
+            File.WriteAllText(Path.Combine(d, "notes-copy.txt"), "kept once, the oldest");
+            File.SetLastWriteTime(Path.Combine(d, "notes.txt"), DateTime.Now.AddDays(-5));
+            File.SetCreationTime(Path.Combine(d, "notes.txt"), DateTime.Now.AddDays(-5));
+
+            var spots = Cleanup.Spots(p);
+            var installers = spots.Single(s => s.Id == "installers");
+            var copies = spots.Single(s => s.Id == "downloadcopies");
+            Check(!installers.StartsTicked && !copies.StartsTicked && spots.Where(s => s.Id != "installers" && s.Id != "downloadcopies").All(s => s.StartsTicked),
+                "the Downloads kinds aren't ticked to start with; the others are as they were");
+            Check(installers.Way == CleanWay.RecycleBin && copies.Way == CleanWay.RecycleBin, "both go to the Recycle Bin");
+
+            var setup = Cleanup.Measure(installers, DateTime.Now);
+            Equal("office.MSI, OldSetup.exe, ubuntu.iso", string.Join(", ", setup.Items.Select(i => Path.GetFileName(i.Path)).OrderBy(n => n, StringComparer.OrdinalIgnoreCase)),
+                "setup files older than a month, whatever the letters' case; not new ones, other files or files in folders");
+            Equal(1, setup.TooNew, "the new setup file is counted as left");
+
+            var dup = Cleanup.Measure(copies, DateTime.Now);
+            Equal("notes-copy.txt, report (1).pdf, report (2).pdf", string.Join(", ", dup.Items.Select(i => Path.GetFileName(i.Path))),
+                "only exact copies: the first of each stays, files of the same size with other contents aren't copies");
+            Check(dup.Items.All(i => i.CopyOf != null && File.Exists(i.CopyOf)), "each copy knows the file it copies");
+            Equal(Path.Combine(d, "report.pdf"), dup.Items.First(i => i.Path.EndsWith("(1).pdf")).CopyOf, "the name not like a copy's is kept");
+            Equal(Path.Combine(d, "notes.txt"), dup.Items.Single(i => i.Path.EndsWith(".txt")).CopyOf, "the copy-like name goes");
+
+            var bin = Path.Combine(root, "Recycle Bin");
+            Directory.CreateDirectory(bin);
+            bool Recycle(IList<string> paths)
+            {
+                foreach (var path in paths) if (File.Exists(path)) File.Move(path, Path.Combine(bin, Guid.NewGuid().ToString("N")));
+                return true;
+            }
+            // The original went in the meantime: its copies are kept, so one of them is left.
+            File.Delete(Path.Combine(d, "notes.txt"));
+            var result = Cleanup.Clean(new[] { setup, dup, Cleanup.Measure(installers, DateTime.Now) }, Recycle, null, System.Threading.CancellationToken.None);
+            Equal(14000L + 30, result.Freed, "the setup files and the report's two copies, each counted once");
+            Check(File.Exists(Path.Combine(d, "report.pdf")) && !File.Exists(Path.Combine(d, "report (1).pdf")) && !File.Exists(Path.Combine(d, "report (2).pdf")), "one report stays");
+            Check(File.Exists(Path.Combine(d, "notes-copy.txt")), "a copy whose original is gone stays");
+            Check(File.Exists(Path.Combine(d, "NewSetup.exe")) && File.Exists(Path.Combine(d, "letter.pdf")) && File.Exists(Path.Combine(d, "Tools", "inner.exe"))
+                && File.Exists(Path.Combine(d, "photo.jpg")) && File.Exists(Path.Combine(d, "photo (1).jpg")), "everything else is left");
+            Equal(5, Directory.GetFiles(bin).Length, "they went to the Recycle Bin");
+        }
+
         private static void TestSafeToCleanCleans()
         {
             var p = FakePc(out var root);

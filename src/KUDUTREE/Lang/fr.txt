@@ -383,3 +383,12 @@ Move {0} ({1}) to the Recycle Bin? The best copy of each photo is kept.	Mettre {
 {0} moved to the Recycle Bin; {1} couldn't be moved.	Mis à la Corbeille : {0} ; impossible à déplacer : {1}.
 {0} photo	{0} photo
 {0} photos	{0} photos
+Old setup files	Anciens fichiers d'installation
+Programs' setup files and disc images (.exe, .msi, .iso...) downloaded more than a month ago. Once a program is installed its setup file is rarely needed again; check them first with "Show the files".	Fichiers d'installation de programmes et images disque (.exe, .msi, .iso...) téléchargés il y a plus d'un mois. Une fois un programme installé, son fichier d'installation sert rarement à nouveau ; vérifiez-les d'abord avec « Afficher les fichiers ».
+Files downloaded more than once	Fichiers téléchargés plusieurs fois
+Files in Downloads whose contents are exactly the same as another one there, like "report (1).pdf" next to "report.pdf". The first one of each is kept.	Fichiers de Téléchargements dont le contenu est exactement le même qu'un autre s'y trouvant, comme « report (1).pdf » à côté de « report.pdf ». Le premier de chacun est gardé.
+Your Downloads folder	Votre dossier Téléchargements
+Not ticked to start with: these are files you chose to download. They go to the Recycle Bin, and you're asked first.	Non cochés au départ : ce sont des fichiers que vous avez choisi de télécharger. Ils vont à la Corbeille, et on vous demande d'abord.
+Move {0} of files to the Recycle Bin, {1} of them from your Downloads folder?	Mettre {0} de fichiers à la Corbeille, dont {1} de votre dossier Téléchargements ?
+{0} (a copy of {1})	{0} (copie de {1})
+and {0} more	et {0} de plus

@@ -383,3 +383,12 @@ Move {0} ({1}) to the Recycle Bin? The best copy of each photo is kept.	{0} ({1}
 {0} moved to the Recycle Bin; {1} couldn't be moved.	{0} மறுசுழற்சித் தொட்டிக்கு நகர்த்தப்பட்டன; {1} நகர்த்த முடியவில்லை.
 {0} photo	{0} புகைப்படம்
 {0} photos	{0} புகைப்படங்கள்
+Old setup files	பழைய நிறுவல் கோப்புகள்
+Programs' setup files and disc images (.exe, .msi, .iso...) downloaded more than a month ago. Once a program is installed its setup file is rarely needed again; check them first with "Show the files".	ஒரு மாதத்திற்கு முன்பு பதிவிறக்கிய நிரல்களின் நிறுவல் கோப்புகளும் வட்டுப் படங்களும் (.exe, .msi, .iso...). ஒரு நிரல் நிறுவப்பட்ட பிறகு அதன் நிறுவல் கோப்பு அரிதாகவே மீண்டும் தேவைப்படும்; முதலில் "கோப்புகளைக் காட்டு" மூலம் சரிபார்க்கவும்.
+Files downloaded more than once	ஒன்றுக்கு மேற்பட்ட முறை பதிவிறக்கிய கோப்புகள்
+Files in Downloads whose contents are exactly the same as another one there, like "report (1).pdf" next to "report.pdf". The first one of each is kept.	அங்குள்ள இன்னொரு கோப்புடன் உள்ளடக்கம் சரியாக ஒன்றாக இருக்கும் Downloads கோப்புகள், "report.pdf"-க்கு அருகே "report (1).pdf" போல. ஒவ்வொன்றின் முதலாவது வைக்கப்படும்.
+Your Downloads folder	உங்கள் Downloads கோப்புறை
+Not ticked to start with: these are files you chose to download. They go to the Recycle Bin, and you're asked first.	தொடக்கத்தில் குறிக்கப்படவில்லை: இவை நீங்கள் பதிவிறக்கத் தேர்ந்தெடுத்த கோப்புகள். இவை மறுசுழற்சித் தொட்டிக்குச் செல்லும், முதலில் உங்களிடம் கேட்கப்படும்.
+Move {0} of files to the Recycle Bin, {1} of them from your Downloads folder?	{0} கோப்புகளை மறுசுழற்சித் தொட்டிக்கு நகர்த்தவா? அவற்றில் {1} உங்கள் Downloads கோப்புறையிலிருந்து.
+{0} (a copy of {1})	{0} ({1}-இன் நகல்)
+and {0} more	மேலும் {0}

@@ -383,3 +383,12 @@ Move {0} ({1}) to the Recycle Bin? The best copy of each photo is kept.	{0} ({1}
 {0} moved to the Recycle Bin; {1} couldn't be moved.	{0} റീസൈക്കിൾ ബിന്നിലേക്ക് മാറ്റി; {1} മാറ്റാനായില്ല.
 {0} photo	{0} ഫോട്ടോ
 {0} photos	{0} ഫോട്ടോകൾ
+Old setup files	പഴയ സെറ്റപ്പ് ഫയലുകൾ
+Programs' setup files and disc images (.exe, .msi, .iso...) downloaded more than a month ago. Once a program is installed its setup file is rarely needed again; check them first with "Show the files".	ഒരു മാസത്തിലേറെ മുമ്പ് ഡൗൺലോഡ് ചെയ്ത പ്രോഗ്രാമുകളുടെ സെറ്റപ്പ് ഫയലുകളും ഡിസ്ക് ഇമേജുകളും (.exe, .msi, .iso...). ഒരു പ്രോഗ്രാം ഇൻസ്റ്റാൾ ചെയ്തുകഴിഞ്ഞാൽ അതിന്റെ സെറ്റപ്പ് ഫയൽ അപൂർവമായേ വീണ്ടും വേണ്ടിവരൂ; ആദ്യം "ഫയലുകൾ കാണിക്കുക" ഉപയോഗിച്ച് പരിശോധിക്കുക.
+Files downloaded more than once	ഒന്നിലധികം തവണ ഡൗൺലോഡ് ചെയ്ത ഫയലുകൾ
+Files in Downloads whose contents are exactly the same as another one there, like "report (1).pdf" next to "report.pdf". The first one of each is kept.	ഉള്ളടക്കം അവിടെയുള്ള മറ്റൊന്നിനോട് കൃത്യമായി ഒന്നായ Downloads-ലെ ഫയലുകൾ, "report.pdf"-ന്റെ അടുത്തുള്ള "report (1).pdf" പോലെ. ഓരോന്നിന്റെയും ആദ്യത്തേത് സൂക്ഷിക്കും.
+Your Downloads folder	നിങ്ങളുടെ Downloads ഫോൾഡർ
+Not ticked to start with: these are files you chose to download. They go to the Recycle Bin, and you're asked first.	തുടക്കത്തിൽ ടിക്ക് ചെയ്തിട്ടില്ല: ഇവ നിങ്ങൾ ഡൗൺലോഡ് ചെയ്യാൻ തിരഞ്ഞെടുത്ത ഫയലുകളാണ്. അവ റീസൈക്കിൾ ബിന്നിലേക്ക് പോകും, ആദ്യം നിങ്ങളോട് ചോദിക്കും.
+Move {0} of files to the Recycle Bin, {1} of them from your Downloads folder?	{0} ഫയലുകൾ റീസൈക്കിൾ ബിന്നിലേക്ക് മാറ്റണോ? അതിൽ {1} നിങ്ങളുടെ Downloads ഫോൾഡറിൽ നിന്നാണ്.
+{0} (a copy of {1})	{0} ({1}-ന്റെ പകർപ്പ്)
+and {0} more	{0} എണ്ണം കൂടി

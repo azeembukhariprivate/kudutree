@@ -41,6 +41,15 @@ namespace Kudutree.Core
         public TimeSpan MinAge { get; set; }
         /// <summary>Only files whose names match this, like "thumbcache_*.db" (null: everything).</summary>
         public string Pattern { get; set; }
+        /// <summary>Only files of these kinds (".exe", ".iso"...), not folders (null: everything).</summary>
+        public HashSet<string> Extensions { get; set; }
+        /// <summary>
+        /// Only files that are exact copies of another file in the same folder (the same contents); in each set of
+        /// copies the one kept is the first (a name not like a copy's, then the oldest).
+        /// </summary>
+        public bool CopiesOnly { get; set; }
+        /// <summary>Ticked to start with (your Downloads folder's kinds aren't: those are files you chose to keep).</summary>
+        public bool StartsTicked { get; set; } = true;
         /// <summary>
         /// True when cleaning it needs administrator rights (everything not sent to the Recycle Bin).
         /// </summary>
@@ -60,6 +69,8 @@ namespace Kudutree.Core
         public int Files { get; set; }
         /// <summary>When the newest thing in it last changed.</summary>
         public DateTime Newest { get; set; }
+        /// <summary>For a copy: the file it's a copy of (which stays).</summary>
+        public string CopyOf { get; set; }
     }
 
     /// <summary>What a spot holds now.</summary>
@@ -101,6 +112,8 @@ namespace Kudutree.Core
         public string ProgramData { get; set; }
         /// <summary>The drive Windows is on.</summary>
         public string SystemDrive { get; set; }
+        /// <summary>The person's Downloads folder.</summary>
+        public string Downloads { get; set; }
 
         /// <summary>This PC's real folders.</summary>
         public static Places ThisPc()
@@ -112,9 +125,32 @@ namespace Kudutree.Core
                 LocalAppData = Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
                 Windows = windows,
                 ProgramData = Environment.GetFolderPath(Environment.SpecialFolder.CommonApplicationData),
-                SystemDrive = string.IsNullOrEmpty(windows) ? string.Empty : Path.GetPathRoot(windows)
+                SystemDrive = string.IsNullOrEmpty(windows) ? string.Empty : Path.GetPathRoot(windows),
+                Downloads = DownloadsFolder()
             };
         }
+
+        /// <summary>Where Windows keeps this person's downloads (it can be moved), else the usual place.</summary>
+        private static string DownloadsFolder()
+        {
+            if (Paths.IsWindows)
+            {
+                try
+                {
+                    var id = new Guid("374DE290-123F-4565-9164-39C4925E467B");
+                    if (SHGetKnownFolderPath(ref id, 0, IntPtr.Zero, out var ptr) == 0)
+                        try { return System.Runtime.InteropServices.Marshal.PtrToStringUni(ptr); }
+                        finally { System.Runtime.InteropServices.Marshal.FreeCoTaskMem(ptr); }
+                }
+                catch (Exception ex) when (ex is DllNotFoundException || ex is EntryPointNotFoundException) { }
+            }
+            var home = Environment.GetFolderPath(Environment.SpecialFolder.UserProfile);
+            return string.IsNullOrEmpty(home) ? null : Path.Combine(home, "Downloads");
+        }
+
+        /// <summary>Windows' list of its own folders.</summary>
+        [System.Runtime.InteropServices.DllImport("shell32.dll")]
+        private static extern int SHGetKnownFolderPath(ref Guid id, uint flags, IntPtr token, out IntPtr path);
     }
 
     /// <summary>
@@ -123,6 +159,9 @@ namespace Kudutree.Core
     /// </summary>
     public static class Cleanup
     {
+        /// <summary>The kinds of file programs are installed from.</summary>
+        public static readonly string[] SetupKinds = { ".exe", ".msi", ".msix", ".msixbundle", ".appx", ".appxbundle", ".iso", ".img" };
+
         /// <summary>The cache folders browsers keep inside each profile.</summary>
         private static readonly string[] CacheFolders = { "Cache", "Code Cache", "GPUCache" };
 
@@ -156,6 +195,20 @@ namespace Kudutree.Core
                 Id = "reports", Name = "Your error reports and crash files", Way = CleanWay.RecycleBin,
                 About = "Reports kept after programs stopped working, and their crash files. Windows has already sent what it needed.",
                 Folders = { In(p.LocalAppData, "Microsoft", "Windows", "WER", "ReportArchive"), In(p.LocalAppData, "Microsoft", "Windows", "WER", "ReportQueue"), In(p.LocalAppData, "CrashDumps") }
+            });
+
+            // ---- your Downloads folder (to the Recycle Bin, not ticked to start with)
+            spots.Add(new CleanSpot
+            {
+                Id = "installers", Name = "Old setup files", Way = CleanWay.RecycleBin, MinAge = TimeSpan.FromDays(30), StartsTicked = false,
+                About = "Programs' setup files and disc images (.exe, .msi, .iso...) downloaded more than a month ago. Once a program is installed its setup file is rarely needed again; check them first with \"Show the files\".",
+                Folders = { p.Downloads }, Extensions = new HashSet<string>(SetupKinds, StringComparer.OrdinalIgnoreCase)
+            });
+            spots.Add(new CleanSpot
+            {
+                Id = "downloadcopies", Name = "Files downloaded more than once", Way = CleanWay.RecycleBin, StartsTicked = false, CopiesOnly = true,
+                About = "Files in Downloads whose contents are exactly the same as another one there, like \"report (1).pdf\" next to \"report.pdf\". The first one of each is kept.",
+                Folders = { p.Downloads }
             });
 
             // ---- Windows-wide leftovers (permanently, administrator rights)
@@ -252,6 +305,8 @@ namespace Kudutree.Core
                     // Links (junctions, symbolic links) are never followed or removed.
                     if ((e.Attributes & FileAttributes.ReparsePoint) != 0) continue;
                     if (match != null && (e is DirectoryInfo || !match.IsMatch(e.Name))) continue;
+                    if ((spot.Extensions != null || spot.CopiesOnly) && !(e is FileInfo)) continue;
+                    if (spot.Extensions != null && !spot.Extensions.Contains(Path.GetExtension(e.Name))) continue;
                     var item = Describe(e, cancel);
                     if (item == null) continue;
                     if (spot.MinAge > TimeSpan.Zero && now - item.Newest < spot.MinAge)
@@ -262,6 +317,7 @@ namespace Kudutree.Core
                     m.Items.Add(item);
                 }
             }
+            if (spot.CopiesOnly) m.Items = Copies(m.Items, cancel);
             foreach (var file in spot.SingleFiles.Where(f => !string.IsNullOrEmpty(f)))
             {
                 try
@@ -310,6 +366,64 @@ namespace Kudutree.Core
             }
         }
 
+        /// <summary>Names that look like a copy's: "(1)", "copy", "- Copy", "-1".</summary>
+        private static readonly Regex CopyName = new Regex(@"(\(\d+\)|\bcopy\b|\bkopie\b|-\d+$|~\d+$)", RegexOptions.IgnoreCase);
+
+        /// <summary>
+        /// The files that are exact copies of another one in the list: only files of the same size are read, then compared
+        /// by their whole contents (SHA-256). In each set the first one stays (a name not like a copy's, then the oldest,
+        /// then the shortest name); the others are given back, with the file they're a copy of.
+        /// </summary>
+        public static List<CleanItem> Copies(IEnumerable<CleanItem> files, CancellationToken cancel = default)
+        {
+            var copies = new List<CleanItem>();
+            foreach (var sameSize in files.Where(f => !f.IsDir && f.Bytes > 0).GroupBy(f => f.Bytes).Where(g => g.Count() > 1))
+            {
+                var byContents = new Dictionary<string, List<CleanItem>>(StringComparer.Ordinal);
+                foreach (var f in sameSize)
+                {
+                    cancel.ThrowIfCancellationRequested();
+                    string hash;
+                    try { hash = Hash(f.Path, cancel); }
+                    catch (Exception ex) when (ex is IOException || ex is UnauthorizedAccessException) { continue; } // in use or unreadable: left
+                    if (!byContents.TryGetValue(hash, out var list)) byContents[hash] = list = new List<CleanItem>();
+                    list.Add(f);
+                }
+                foreach (var set in byContents.Values.Where(l => l.Count > 1))
+                {
+                    var keep = set.OrderBy(f => CopyName.IsMatch(Path.GetFileNameWithoutExtension(f.Path)) ? 1 : 0)
+                                  .ThenBy(f => f.Newest)
+                                  .ThenBy(f => Path.GetFileName(f.Path).Length)
+                                  .ThenBy(f => f.Path, StringComparer.OrdinalIgnoreCase)
+                                  .First();
+                    foreach (var f in set.Where(f => f != keep))
+                    {
+                        f.CopyOf = keep.Path;
+                        copies.Add(f);
+                    }
+                }
+            }
+            return copies.OrderBy(c => c.Path, StringComparer.OrdinalIgnoreCase).ToList();
+        }
+
+        /// <summary>A file's SHA-256, as hex.</summary>
+        private static string Hash(string path, CancellationToken cancel)
+        {
+            using (var sha = System.Security.Cryptography.SHA256.Create())
+            using (var fs = new FileStream(Paths.Long(path), FileMode.Open, FileAccess.Read, FileShare.ReadWrite | FileShare.Delete, 1 << 20))
+            {
+                var buffer = new byte[1 << 20];
+                int n;
+                while ((n = fs.Read(buffer, 0, buffer.Length)) > 0)
+                {
+                    cancel.ThrowIfCancellationRequested();
+                    sha.TransformBlock(buffer, 0, n, null, 0);
+                }
+                sha.TransformFinalBlock(buffer, 0, 0);
+                return BitConverter.ToString(sha.Hash).Replace("-", string.Empty);
+            }
+        }
+
         /// <summary>When an item last changed (written or made, whichever is later).</summary>
         private static DateTime Latest(FileSystemInfo i) => i.LastWriteTime > i.CreationTime ? i.LastWriteTime : i.CreationTime;
 
@@ -332,10 +446,12 @@ namespace Kudutree.Core
         public static CleanResult Clean(IEnumerable<Measured> measured, Func<IList<string>, bool> recycle, Action<long> progress, CancellationToken cancel)
         {
             var result = new CleanResult();
+            var seen = new HashSet<string>(StringComparer.OrdinalIgnoreCase); // a file listed by two spots is cleaned once
             foreach (var m in measured)
             {
                 if (m.Spot.Way == CleanWay.WindowsCleanup) continue;
-                var items = m.Items.Where(i => Belongs(m.Spot, i.Path)).ToList();
+                // A copy goes only while the file it's a copy of is still there.
+                var items = m.Items.Where(i => Belongs(m.Spot, i.Path) && seen.Add(i.Path) && (i.CopyOf == null || File.Exists(i.CopyOf))).ToList();
                 if (m.Spot.Way == CleanWay.RecycleBin)
                 {
                     foreach (var batch in Batches(items, 200))

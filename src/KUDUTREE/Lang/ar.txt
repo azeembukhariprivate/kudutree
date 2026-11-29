@@ -383,3 +383,12 @@ Move {0} ({1}) to the Recycle Bin? The best copy of each photo is kept.	نقل {
 {0} moved to the Recycle Bin; {1} couldn't be moved.	تم نقل {0} إلى سلة المحذوفات؛ وتعذّر نقل {1}.
 {0} photo	{0} صورة
 {0} photos	{0} صور
+Old setup files	ملفات إعداد قديمة
+Programs' setup files and disc images (.exe, .msi, .iso...) downloaded more than a month ago. Once a program is installed its setup file is rarely needed again; check them first with "Show the files".	ملفات إعداد البرامج وصور الأقراص (.exe, .msi, .iso...) التي نُزّلت قبل أكثر من شهر. بعد تثبيت البرنامج نادرًا ما يُحتاج إلى ملف إعداده مرة أخرى؛ تحقق منها أولًا بـ "إظهار الملفات".
+Files downloaded more than once	ملفات نُزّلت أكثر من مرة
+Files in Downloads whose contents are exactly the same as another one there, like "report (1).pdf" next to "report.pdf". The first one of each is kept.	ملفات في التنزيلات محتواها مطابق تمامًا لملف آخر هناك، مثل "report (1).pdf" بجانب "report.pdf". يُحتفظ بالأول من كل منها.
+Your Downloads folder	مجلد التنزيلات
+Not ticked to start with: these are files you chose to download. They go to the Recycle Bin, and you're asked first.	غير محددة في البداية: هذه ملفات اخترت تنزيلها. تذهب إلى سلة المحذوفات، ويُسأل أولًا.
+Move {0} of files to the Recycle Bin, {1} of them from your Downloads folder?	نقل {0} من الملفات إلى سلة المحذوفات، منها {1} من مجلد التنزيلات؟
+{0} (a copy of {1})	{0} (نسخة من {1})
+and {0} more	و{0} أخرى

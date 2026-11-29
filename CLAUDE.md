@@ -42,6 +42,10 @@ out\KUDUTREE\KUDUTREE.exe --self-test        (Windows only; needs administrator 
   (a failed batch is retried one by one), Windows-wide ones permanently. `Views/CleanView.cs` is the page;
   `Recycler` moves batches to the Recycle Bin with SHFileOperation (Windows asks before anything can't go there) and
   reads/empties it. Windows.old and old system parts are only measured and left to Windows' cleanup (cleanmgr).
+  Your Downloads folder (1.6): `Places.Downloads` (Windows' own Downloads folder, wherever it was moved); spots
+  "installers" (`Extensions` = `SetupKinds`, files only, 30 days) and "downloadcopies" (`CopiesOnly`: same size, then
+  SHA-256; `Copies` keeps a name not like a copy's, then the oldest; `CleanItem.CopyOf`), both `StartsTicked = false`.
+  `Clean` skips a copy whose original is gone and a file listed twice; the page always asks before Downloads files go.
 
 - Other languages (1.3): the shared `Lang`/`LangUi` (kudu-common) put each window into the chosen language as it's shown.
   Rows drawn from templates (`Views/Rows.cs`) aren't reached by that, so their texts call `Lang.T` in code (file names

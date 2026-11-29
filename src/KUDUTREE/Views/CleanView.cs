@@ -32,6 +32,8 @@ namespace Kudutree.Views
         private readonly Dictionary<string, Measured> _measured = new Dictionary<string, Measured>();
         /// <summary>Each spot's tick box.</summary>
         private readonly Dictionary<string, CheckBox> _boxes = new Dictionary<string, CheckBox>();
+        /// <summary>The files found, by name, for the Downloads folder's spots (so they can be checked before ticking).</summary>
+        private readonly Dictionary<string, TextBlock> _names = new Dictionary<string, TextBlock>();
         /// <summary>Each spot's size.</summary>
         private readonly Dictionary<string, TextBlock> _sizes = new Dictionary<string, TextBlock>();
         /// <summary>A note above the list (what was cleaned, what to do next).</summary>
@@ -69,7 +71,10 @@ namespace Kudutree.Views
             panel.Children.Add(_note.Margin(0, 0, 0, 14));
 
             panel.Children.Add(Section("Your files", "Ticked to start with. They go to the Recycle Bin, so you can still get them back."));
-            foreach (var s in _spots.Where(x => x.Way == CleanWay.RecycleBin)) panel.Children.Add(Row(s, true));
+            foreach (var s in _spots.Where(x => x.Way == CleanWay.RecycleBin && x.StartsTicked)) panel.Children.Add(Row(s, true));
+
+            panel.Children.Add(Section("Your Downloads folder", "Not ticked to start with: these are files you chose to download. They go to the Recycle Bin, and you're asked first."));
+            foreach (var s in _spots.Where(x => x.Way == CleanWay.RecycleBin && !x.StartsTicked)) panel.Children.Add(Row(s, false));
 
             var admin = Admin.IsAdmin;
             panel.Children.Add(Section("Windows-wide leftovers", admin
@@ -138,6 +143,13 @@ namespace Kudutree.Views
             else g.Children.Add(Ui.Icon("IconInfo", 15).Margin(2, 2, 12, 0).At(0, 0));
             var text = Ui.Column(Ui.Text(spot.Name, 13.5, bold: true), Ui.Subtle(spot.About, 12, true).Margin(0, 2, 0, 0));
             var folder = spot.Folders.FirstOrDefault(f => !string.IsNullOrEmpty(f) && Directory.Exists(f));
+            if (!spot.StartsTicked)
+            {
+                var names = Ui.Subtle(string.Empty, 11.5, true);
+                names.Visibility = Visibility.Collapsed;
+                _names[spot.Id] = names;
+                text.Children.Add(names.Margin(0, 4, 0, 0));
+            }
             if (folder != null) text.Children.Add(Ui.Link("Show the files", (s, e) => AppInfo.OpenFolder(folder)).Margin(0, 2, 0, 0));
             g.Children.Add(text.At(0, 1));
             var size = Ui.Text(spot.Folders.Count == 0 ? "–" : "Measuring...", 13, bold: true);
@@ -165,6 +177,13 @@ namespace Kudutree.Views
                 _measured[spot.Id] = m;
                 _sizes[spot.Id].Text = m.Bytes == 0 ? "Nothing" : Format.Size(m.Bytes);
                 _sizes[spot.Id].ToolTip = Format.Count(m.Files, "file") + (m.TooNew > 0 ? $" ({m.TooNew:N0} recent ones left)" : string.Empty);
+                if (_names.TryGetValue(spot.Id, out var names))
+                {
+                    // The files' own names, never translated; a copy says what it's a copy of.
+                    var shown = m.Items.Take(8).Select(i => i.CopyOf == null ? Path.GetFileName(i.Path) : Lang.T("{0} (a copy of {1})", Path.GetFileName(i.Path), Path.GetFileName(i.CopyOf)));
+                    names.Text = string.Join(" · ", shown) + (m.Items.Count > 8 ? " " + Lang.T("and {0} more", (m.Items.Count - 8).ToString("N0")) : string.Empty);
+                    names.Visibility = m.Items.Count > 0 ? Visibility.Visible : Visibility.Collapsed;
+                }
                 UpdateTotal();
             }
             IsMeasuring = false;
@@ -198,7 +217,11 @@ namespace Kudutree.Views
             {
                 if (permanent > 0 && !Dialogs.Confirm(_owner, $"Delete {Format.Size(permanent)} of Windows-wide leftovers for good? They don't go to the Recycle Bin."))
                     return null;
-                if (permanent == 0 && Settings.ConfirmRecycle && !Dialogs.Confirm(_owner, $"Move {Format.Size(recycled)} of files to the Recycle Bin?"))
+                // Files from your Downloads folder are always asked about, whatever Settings say.
+                var downloads = chosen.Where(m => !m.Spot.StartsTicked).Sum(m => m.Bytes);
+                if (downloads > 0 && !Dialogs.Confirm(_owner, Lang.T("Move {0} of files to the Recycle Bin, {1} of them from your Downloads folder?", Format.Size(recycled), Format.Size(downloads))))
+                    return null;
+                if (permanent == 0 && downloads == 0 && Settings.ConfirmRecycle && !Dialogs.Confirm(_owner, $"Move {Format.Size(recycled)} of files to the Recycle Bin?"))
                     return null;
             }
             _working = new CancellationTokenSource();

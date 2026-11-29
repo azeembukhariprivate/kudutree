@@ -383,3 +383,12 @@ Move {0} ({1}) to the Recycle Bin? The best copy of each photo is kept.	{0} ({1}
 {0} moved to the Recycle Bin; {1} couldn't be moved.	रीसायकल बिन में भेजी गईं: {0}; नहीं भेजी जा सकीं: {1}।
 {0} photo	{0} फ़ोटो
 {0} photos	{0} फ़ोटो
+Old setup files	पुरानी सेटअप फ़ाइलें
+Programs' setup files and disc images (.exe, .msi, .iso...) downloaded more than a month ago. Once a program is installed its setup file is rarely needed again; check them first with "Show the files".	एक महीने से पहले डाउनलोड की गईं प्रोग्राम की सेटअप फ़ाइलें और डिस्क इमेज (.exe, .msi, .iso...)। प्रोग्राम इंस्टॉल हो जाने के बाद उसकी सेटअप फ़ाइल की शायद ही फिर ज़रूरत पड़ती है; पहले "फ़ाइलें दिखाएँ" से जाँच लें।
+Files downloaded more than once	एक से ज़्यादा बार डाउनलोड हुई फ़ाइलें
+Files in Downloads whose contents are exactly the same as another one there, like "report (1).pdf" next to "report.pdf". The first one of each is kept.	Downloads की वे फ़ाइलें जिनकी सामग्री वहाँ की किसी दूसरी फ़ाइल से हूबहू मिलती है, जैसे "report.pdf" के पास "report (1).pdf"। हर एक की पहली रखी जाती है।
+Your Downloads folder	आपका Downloads फ़ोल्डर
+Not ticked to start with: these are files you chose to download. They go to the Recycle Bin, and you're asked first.	शुरू में टिक नहीं किया गया: ये वे फ़ाइलें हैं जिन्हें आपने डाउनलोड करना चुना। ये रीसायकल बिन में जाती हैं, और पहले आपसे पूछा जाता है।
+Move {0} of files to the Recycle Bin, {1} of them from your Downloads folder?	{0} फ़ाइलें रीसायकल बिन में भेजें, जिनमें से {1} आपके Downloads फ़ोल्डर से हैं?
+{0} (a copy of {1})	{0} ({1} की कॉपी)
+and {0} more	और {0}

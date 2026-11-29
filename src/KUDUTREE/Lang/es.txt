@@ -383,3 +383,12 @@ Move {0} ({1}) to the Recycle Bin? The best copy of each photo is kept.	¿Mover 
 {0} moved to the Recycle Bin; {1} couldn't be moved.	Se movieron a la papelera de reciclaje: {0}; no se pudieron mover: {1}.
 {0} photo	{0} foto
 {0} photos	{0} fotos
+Old setup files	Archivos de instalación antiguos
+Programs' setup files and disc images (.exe, .msi, .iso...) downloaded more than a month ago. Once a program is installed its setup file is rarely needed again; check them first with "Show the files".	Archivos de instalación de programas e imágenes de disco (.exe, .msi, .iso...) descargados hace más de un mes. Una vez instalado un programa, casi nunca se vuelve a necesitar su archivo de instalación; revísalos antes con "Mostrar los archivos".
+Files downloaded more than once	Archivos descargados más de una vez
+Files in Downloads whose contents are exactly the same as another one there, like "report (1).pdf" next to "report.pdf". The first one of each is kept.	Archivos de Descargas cuyo contenido es exactamente igual al de otro que está allí, como "report (1).pdf" junto a "report.pdf". Se conserva el primero de cada uno.
+Your Downloads folder	Tu carpeta Descargas
+Not ticked to start with: these are files you chose to download. They go to the Recycle Bin, and you're asked first.	No marcados al principio: son archivos que decidiste descargar. Van a la papelera de reciclaje y se te pregunta antes.
+Move {0} of files to the Recycle Bin, {1} of them from your Downloads folder?	¿Mover {0} de archivos a la papelera de reciclaje, {1} de ellos de tu carpeta Descargas?
+{0} (a copy of {1})	{0} (copia de {1})
+and {0} more	y {0} más
