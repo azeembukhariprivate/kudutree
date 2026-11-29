@@ -48,6 +48,16 @@ out\KUDUTREE\KUDUTREE.exe --self-test        (Windows only; needs administrator 
   never go through it). Texts are in `src/KUDUTREE/Lang/<code>.txt`, made and checked with kudu-common's
   `tools/lang.py`; when adding or changing a text, add it to every language file (`tools/lang.py check ../kudutree`).
 
+- Photos that look alike (1.5): `Core/LookAlike.cs` (`Candidates`: photo kinds of 20 KB or more, no hard links, hidden,
+  system or online-only files; `Fingerprint`: 9 × 8 grey squares, as KUDUPIX's `ImageOps.Look`; `Find`: within
+  `MaxDistance` 4 bits, the same shape within 3%, taken within 2 s when both say, every photo in a group alike with every
+  other; `Best`: most pixels, biggest file, a name not like a copy's, oldest, shortest path; `LookStore`: fingerprints in
+  `%LocalAppData%\KUDUTREE\photo-looks.bin` by path, size and time, never pictures). `Views/PhotoReader.cs` opens each
+  photo small with Windows' readers (STA threads, turned upright by its orientation) and makes the rows' small pictures
+  (`ItemRow.PhotoPath`/`Picture`). The Duplicates page has "Exact copies" / "Photos that look alike" chips
+  (`ResultsExtras.cs`: `FindLookAlikes`, `RecycleExtraPhotos`: asked first, to the Recycle Bin in batches of 200, only
+  while the copy to keep is still there, never network files).
+
 ## Shared code (kudu-common)
 
 The files listed in `.kudu-common` (the look and controls in `Controls/`, `Core/Admin.cs`, `AppInfo.cs`, `Args.cs`,

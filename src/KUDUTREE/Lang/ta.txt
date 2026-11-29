@@ -364,3 +364,22 @@ Click to show more	மேலும் காட்டக் கிளிக் �
 {0} sets	{0} தொகுப்புகள்
 {0} item	{0} உருப்படி
 {0} items	{0} உருப்படிகள்
+Find look-alike photos	ஒரே மாதிரி தெரியும் புகைப்படங்களைக் கண்டுபிடி
+Move the extra copies to the Recycle Bin	கூடுதல் நகல்களை மறுசுழற்சித் தொட்டிக்கு நகர்த்து
+Photos that look alike	ஒரே மாதிரி தெரியும் புகைப்படங்கள்
+Exact copies	சரியான நகல்கள்
+Photos count as alike when they show the same picture at another size, quality or file type, such as a photo and the smaller copy a chat app sent. The copy with the most detail is suggested to keep. Online-only OneDrive files aren't read.	ஒரே படத்தை வேறு அளவு, தரம் அல்லது கோப்பு வகையில் காட்டும்போது புகைப்படங்கள் ஒரே மாதிரியானவையாகக் கருதப்படும், எ.கா. ஒரு புகைப்படமும் ஒரு அரட்டை ஆப் அனுப்பிய அதன் சிறிய நகலும். அதிக விவரம் உள்ள நகலை வைத்துக்கொள்ளப் பரிந்துரைக்கப்படுகிறது. ஆன்லைனில் மட்டும் உள்ள OneDrive கோப்புகள் படிக்கப்படாது.
+Looks for photos that look alike in {0}.	{0}-இல் ஒரே மாதிரி தெரியும் புகைப்படங்களைத் தேடுகிறது.
+Looking for photos…	புகைப்படங்களைத் தேடுகிறது…
+Looking at photos… {0} of {1}	புகைப்படங்களைப் பார்க்கிறது… {1}-இல் {0}
+The best copy is {0} × {1}	சிறந்த நகல் {0} × {1}
+Keep	வைத்துக்கொள்
+Looked at {0}.	{0} பார்க்கப்பட்டன.
+No photos that look alike were found.	ஒரே மாதிரி தெரியும் புகைப்படங்கள் எதுவும் கிடைக்கவில்லை.
+{0} of photos that look alike; {1} could be freed by keeping the best copy of each.	ஒரே மாதிரி தெரியும் புகைப்படங்கள் {0}; ஒவ்வொன்றின் சிறந்த நகலை வைத்தால் {1} விடுவிக்கலாம்.
+{0} couldn't be opened.	{0} திறக்க முடியவில்லை.
+Move {0} ({1}) to the Recycle Bin? The best copy of each photo is kept.	{0} ({1}) மறுசுழற்சித் தொட்டிக்கு நகர்த்தவா? ஒவ்வொரு புகைப்படத்தின் சிறந்த நகலும் வைக்கப்படும்.
+{0} moved to the Recycle Bin.	{0} மறுசுழற்சித் தொட்டிக்கு நகர்த்தப்பட்டன.
+{0} moved to the Recycle Bin; {1} couldn't be moved.	{0} மறுசுழற்சித் தொட்டிக்கு நகர்த்தப்பட்டன; {1} நகர்த்த முடியவில்லை.
+{0} photo	{0} புகைப்படம்
+{0} photos	{0} புகைப்படங்கள்

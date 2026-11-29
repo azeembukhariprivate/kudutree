@@ -675,6 +675,176 @@ namespace Kudutree.Tests
             Equal(1, Duplicates.Find(scan.Root, 1000).Count, "a minimum size leaves out small files");
         }
 
+        // ================================================================== photos that look alike
+
+        /// <summary>A made-up picture's pixels: waves of colour (the other picture is another one), with grain when asked.</summary>
+        private static byte[] Picture(int width, int height, bool other = false, int grain = 0, int seed = 1)
+        {
+            var pixels = new byte[width * height * 4];
+            var random = new Random(seed);
+            for (var y = 0; y < height; y++)
+                for (var x = 0; x < width; x++)
+                {
+                    double u = (double)x / width, v = (double)y / height, r, g, b;
+                    if (other)
+                    {
+                        r = 40 + 200 * v;
+                        g = 120 + 100 * Math.Sin(6 * Math.PI * u);
+                        b = 220 - 150 * u * v;
+                    }
+                    else
+                    {
+                        r = 128 + 110 * Math.Sin(3 * Math.PI * u) * Math.Cos(2 * Math.PI * v);
+                        g = 128 + 90 * Math.Cos(2 * Math.PI * u + 1) * Math.Sin(3 * Math.PI * v);
+                        b = 128 + 80 * Math.Sin(5 * Math.PI * u * v);
+                    }
+                    var n = grain == 0 ? 0 : random.Next(-grain, grain + 1);
+                    var i = (y * width + x) * 4;
+                    pixels[i] = (byte)Math.Max(0, Math.Min(255, b + n));
+                    pixels[i + 1] = (byte)Math.Max(0, Math.Min(255, g + n));
+                    pixels[i + 2] = (byte)Math.Max(0, Math.Min(255, r + n));
+                    pixels[i + 3] = 255;
+                }
+            return pixels;
+        }
+
+        /// <summary>The same picture at another size or with grain gets (nearly) the same fingerprint; another doesn't.</summary>
+        private static void TestPhotoFingerprints()
+        {
+            var big = LookAlike.Fingerprint(Picture(900, 600), 900, 600);
+            var small = LookAlike.Fingerprint(Picture(96, 64), 96, 64);
+            var grainy = LookAlike.Fingerprint(Picture(300, 200, grain: 20), 300, 200);
+            var other = LookAlike.Fingerprint(Picture(900, 600, other: true), 900, 600);
+            Check(LookAlike.Usable(big) && LookAlike.Usable(other), "real pictures have usable fingerprints");
+            Check(LookAlike.Distance(big, small) <= 2, "a smaller copy: " + LookAlike.Distance(big, small) + " bits differ");
+            Check(LookAlike.Distance(big, grainy) <= LookAlike.MaxDistance, "a grainy copy: " + LookAlike.Distance(big, grainy) + " bits differ");
+            Check(LookAlike.Distance(big, other) > 12, "another picture: " + LookAlike.Distance(big, other) + " bits differ");
+
+            var flat = new byte[50 * 40 * 4];
+            for (var i = 0; i < flat.Length; i++) flat[i] = 200;
+            var even = LookAlike.Fingerprint(flat, 50, 40);
+            Equal(1UL << 63, even, "an even picture gets a fingerprint of its own (0 means unread)");
+            Check(!LookAlike.Usable(even) && !LookAlike.Usable(0), "an even picture, or an unread one, isn't compared");
+            Equal(0UL, LookAlike.Fingerprint(null, 10, 10), "no pixels: unread");
+            Equal(0UL, LookAlike.Fingerprint(new byte[16], 10, 10), "too few pixels: unread");
+            Equal(4, LookAlike.Distance(0b1111UL, 0), "bits counted");
+        }
+
+        /// <summary>Photos are grouped when they're the same picture; the one with the most detail is the one to keep.</summary>
+        private static void TestLookAlikeGroups()
+        {
+            var dir = Path.Combine(_root, "looks-" + Guid.NewGuid().ToString("N").Substring(0, 6));
+            var names = new (string Name, int Size)[]
+            {
+                ("sunset.jpg", 300_000), ("Sent/IMG-20240301-WA0001.jpg", 60_000), ("sunset.png", 900_000), ("sunset wide.jpg", 280_000),
+                ("party/a.jpg", 200_000), ("party/b.jpg", 200_000), ("party/c.jpg", 150_000),
+                ("cat.jpg", 100_000), ("cat (2).jpg", 100_000), ("black.jpg", 40_000), ("black 2.jpg", 40_000), ("beach.jpg", 250_000)
+            };
+            foreach (var (name, size) in names) Make(Path.Combine(dir, name), size);
+            var scan = FolderScanner.Scan(dir);
+            Node N(string name) => Queries.Files(scan.Root).Single(f => f.Path == Path.Combine(dir, name.Replace('/', Path.DirectorySeparatorChar)));
+
+            var look = LookAlike.Fingerprint(Picture(900, 600), 900, 600);
+            ulong Near(int bits) { var l = look; for (var i = 0; i < bits; i++) l ^= 1UL << (i * 9 % 64); return l; }
+            var day = new DateTime(2024, 3, 1, 18, 30, 0);
+            var catLook = LookAlike.Fingerprint(Picture(400, 300, other: true), 400, 300);
+            var partyLook = ~look & 0x00FF_FF00_FF00_FF00UL | 0x0F0F_0000_0000_00F0UL;
+            Check(LookAlike.Usable(partyLook) && LookAlike.Distance(partyLook, look) > 8 && LookAlike.Distance(partyLook, catLook) > 8, "the party photos look like neither");
+            var photos = new List<Photo>
+            {
+                new Photo { Node = N("sunset.jpg"), Look = look, Width = 4000, Height = 3000, Taken = day },
+                new Photo { Node = N("Sent/IMG-20240301-WA0001.jpg"), Look = Near(2), Width = 1600, Height = 1200 }, // a chat app drops the date
+                new Photo { Node = N("sunset.png"), Look = Near(1), Width = 2000, Height = 1500, Taken = day.AddSeconds(1) },
+                new Photo { Node = N("sunset wide.jpg"), Look = look, Width = 4000, Height = 2000, Taken = day }, // a crop: another shape
+                // The same view on two days, and an undated copy between them: it can't link the two.
+                new Photo { Node = N("party/a.jpg"), Look = partyLook, Width = 3000, Height = 2000, Taken = day },
+                new Photo { Node = N("party/b.jpg"), Look = partyLook, Width = 3000, Height = 2000, Taken = day.AddDays(1) },
+                new Photo { Node = N("party/c.jpg"), Look = partyLook, Width = 1500, Height = 1000 },
+                new Photo { Node = N("cat (2).jpg"), Look = catLook, Width = 800, Height = 600 },
+                new Photo { Node = N("cat.jpg"), Look = catLook, Width = 800, Height = 600 },
+                new Photo { Node = N("black.jpg"), Look = 1UL << 63, Width = 800, Height = 600 },
+                new Photo { Node = N("black 2.jpg"), Look = 1UL << 63, Width = 800, Height = 600 },
+                new Photo { Node = N("beach.jpg"), Look = LookAlike.Fingerprint(Picture(900, 600, other: true, seed: 3), 900, 600) ^ 0xF0F0_F0F0UL, Width = 4000, Height = 3000 }
+            };
+            var groups = LookAlike.Find(photos);
+            string Show(LookAlikeGroup g) => string.Join(", ", g.Photos.Select(p => p.Node.Name + (p == g.Keep ? "*" : string.Empty)));
+            var all = string.Join(" | ", groups.Select(Show));
+            Equal(3, groups.Count, "three sets: " + all);
+
+            var sunset = groups.Single(g => g.Photos.Any(p => p.Node.Name == "sunset.jpg"));
+            Equal("sunset.jpg*, sunset.png, IMG-20240301-WA0001.jpg", Show(sunset), "the photo, its PNG and the chat copy; the most pixels kept first");
+            Equal(960_000L, sunset.Freed, "space freed by keeping the best copy");
+            Check(groups.All(g => g.Photos.All(p => p.Node.Name != "sunset wide.jpg")), "a crop isn't the same photo");
+
+            var party = groups.Single(g => g.Photos.Any(p => p.Node.Path.Contains("party")));
+            Equal(2, party.Photos.Count, "an undated copy joins only one of two photos taken on different days: " + Show(party));
+            Check(party.Photos.Any(p => p.Node.Name == "c.jpg"), "the undated copy is in it");
+
+            var cat = groups.Single(g => g.Photos.Any(p => p.Node.Name == "cat.jpg"));
+            Equal("cat.jpg", cat.Keep.Node.Name, "same size and pixels: the name that isn't a copy's is kept");
+            Check(groups.All(g => g.Photos.All(p => !p.Node.Name.StartsWith("black"))), "even pictures (all black) aren't compared");
+            Equal("sunset.jpg", groups[0].Keep.Node.Name, "the most space freed first");
+
+            Check(LookAlike.LooksLikeCopy("IMG-20240301-WA0001.jpg") && LookAlike.LooksLikeCopy("cat (2).jpg") && LookAlike.LooksLikeCopy("Photo copy.png"), "names of copies");
+            Check(!LookAlike.LooksLikeCopy("sunset.jpg") && !LookAlike.LooksLikeCopy("IMG_0001.JPG"), "names of originals");
+            Equal(0, LookAlike.Find(new List<Photo>()).Count, "no photos, no sets");
+        }
+
+        /// <summary>Only photo files of a fair size are looked at; hidden ones and other files aren't.</summary>
+        private static void TestLookAlikeCandidates()
+        {
+            var dir = Path.Combine(_root, "candidates-" + Guid.NewGuid().ToString("N").Substring(0, 6));
+            Make(Path.Combine(dir, "photo.jpg"), 30_000);
+            Make(Path.Combine(dir, "PHOTO2.JPEG"), 30_000);
+            Make(Path.Combine(dir, "phone", "IMG_1.heic"), 50_000);
+            Make(Path.Combine(dir, "notes.txt"), 30_000);
+            Make(Path.Combine(dir, "icon.png"), 10_000);
+            var hidden = Make(Path.Combine(dir, ".hidden.jpg"), 30_000);
+            try { File.SetAttributes(hidden, File.GetAttributes(hidden) | FileAttributes.Hidden); }
+            catch (Exception ex) when (ex is IOException || ex is UnauthorizedAccessException || ex is PlatformNotSupportedException) { }
+            var scan = FolderScanner.Scan(dir);
+            var names = LookAlike.Candidates(scan.Root).Select(n => n.Name).OrderBy(n => n, StringComparer.OrdinalIgnoreCase).ToList();
+            Equal("IMG_1.heic, photo.jpg, PHOTO2.JPEG", string.Join(", ", names), "photos of 20 KB or more, not hidden ones or other files");
+            Check(LookAlike.IsPhoto("a.webp") && LookAlike.IsPhoto("b.TIFF") && !LookAlike.IsPhoto("c.mp4") && !LookAlike.IsPhoto(null), "kinds of photo");
+        }
+
+        /// <summary>Fingerprints are kept for next time, and worked out again when a file changes.</summary>
+        private static void TestLookStore()
+        {
+            var dir = Path.Combine(_root, "store-" + Guid.NewGuid().ToString("N").Substring(0, 6));
+            Make(Path.Combine(dir, "a.jpg"), 30_000);
+            Make(Path.Combine(dir, "b.jpg"), 40_000);
+            Make(Path.Combine(dir, "c.jpg"), 50_000);
+            var scan = FolderScanner.Scan(dir);
+            Node N(string name) => Queries.Files(scan.Root).Single(f => f.Name == name);
+            var file = Path.Combine(dir, "kept", "photo-looks.bin");
+
+            var store = LookStore.Load(file);
+            Equal(0, store.Count, "nothing kept yet");
+            var taken = new DateTime(2023, 7, 8, 9, 10, 11);
+            store.Put(new Photo { Node = N("a.jpg"), Look = 0x1234_5678_9ABC_DEF0UL, Width = 4000, Height = 3000, Taken = taken });
+            store.Put(new Photo { Node = N("b.jpg"), Look = 0x0F0F_0F0F_0F0F_0F0FUL, Width = 1600, Height = 1200 });
+            store.Put(new Photo { Node = N("c.jpg"), Look = 0 }); // couldn't be read: tried again next time
+            Equal(2, store.Count, "two fingerprints kept");
+            store.Save(file);
+            store.Save(file); // saved again over the first
+            Check(!File.Exists(file + ".saving"), "no half-saved file is left");
+
+            var again = LookStore.Load(file);
+            Equal(2, again.Count, "read back");
+            Check(again.TryGet(N("a.jpg"), out var a) && a.Look == 0x1234_5678_9ABC_DEF0UL && a.Width == 4000 && a.Height == 3000 && a.Taken == taken && a.Node == N("a.jpg"), "a photo's fingerprint, size and date come back");
+            Check(again.TryGet(N("b.jpg"), out var b) && b.Taken == null, "no date stays no date");
+            Check(!again.TryGet(N("c.jpg"), out _), "an unread photo isn't kept");
+            N("b.jpg").Size += 1;
+            Check(!again.TryGet(N("b.jpg"), out _), "a changed file is read again");
+            N("a.jpg").Mtime += 1;
+            Check(!again.TryGet(N("a.jpg"), out _), "a file saved again is read again");
+
+            File.WriteAllBytes(file, new byte[] { 1, 2, 3, 4, 5, 6, 7, 8, 9 });
+            Equal(0, LookStore.Load(file).Count, "a damaged store starts again");
+            Equal(0, LookStore.Load(Path.Combine(dir, "none.bin")).Count, "no store yet");
+        }
+
         /// <summary>Old files and empty folders are found.</summary>
         private static void TestOldAndEmpty()
         {

@@ -364,3 +364,22 @@ Click to show more	انقر لإظهار المزيد
 {0} sets	{0} مجموعات
 {0} item	{0} عنصر
 {0} items	{0} عناصر
+Find look-alike photos	البحث عن الصور المتشابهة
+Move the extra copies to the Recycle Bin	نقل النسخ الزائدة إلى سلة المحذوفات
+Photos that look alike	الصور المتشابهة
+Exact copies	النسخ المطابقة
+Photos count as alike when they show the same picture at another size, quality or file type, such as a photo and the smaller copy a chat app sent. The copy with the most detail is suggested to keep. Online-only OneDrive files aren't read.	تُعدّ الصور متشابهة عندما تُظهر الصورة نفسها بحجم أو جودة أو نوع ملف آخر، مثل صورة والنسخة الأصغر التي أرسلها تطبيق محادثة. يُقترح الاحتفاظ بالنسخة الأكثر تفصيلًا. لا تُقرأ ملفات OneDrive المتاحة عبر الإنترنت فقط.
+Looks for photos that look alike in {0}.	يبحث عن الصور المتشابهة في {0}.
+Looking for photos…	جارٍ البحث عن الصور…
+Looking at photos… {0} of {1}	جارٍ فحص الصور… {0} من {1}
+The best copy is {0} × {1}	أفضل نسخة بحجم {0} × {1}
+Keep	احتفظ
+Looked at {0}.	تم فحص {0}.
+No photos that look alike were found.	لم يتم العثور على صور متشابهة.
+{0} of photos that look alike; {1} could be freed by keeping the best copy of each.	{0} من الصور المتشابهة؛ يمكن تحرير {1} بالاحتفاظ بأفضل نسخة من كل منها.
+{0} couldn't be opened.	تعذّر فتح {0}.
+Move {0} ({1}) to the Recycle Bin? The best copy of each photo is kept.	نقل {0} ({1}) إلى سلة المحذوفات؟ يتم الاحتفاظ بأفضل نسخة من كل صورة.
+{0} moved to the Recycle Bin.	تم نقل {0} إلى سلة المحذوفات.
+{0} moved to the Recycle Bin; {1} couldn't be moved.	تم نقل {0} إلى سلة المحذوفات؛ وتعذّر نقل {1}.
+{0} photo	{0} صورة
+{0} photos	{0} صور

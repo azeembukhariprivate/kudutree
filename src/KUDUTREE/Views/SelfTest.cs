@@ -210,6 +210,51 @@ namespace Kudutree.Views
             return data;
         }
 
+        /// <summary>
+        /// Writes a made-up photo on the virtual drive: waves of colour with a little grain (so it's a real-sized file),
+        /// as a JPEG of this quality, or a PNG when quality is 0. The other picture is another photo altogether; a crop
+        /// is the middle half of the picture, from top to bottom.
+        /// </summary>
+        private static void MakePhoto(string relative, int width, int height, bool other, int quality, bool crop = false)
+        {
+            var pixels = new byte[width * height * 4];
+            var random = new Random(width * 31 + height);
+            for (var y = 0; y < height; y++)
+                for (var x = 0; x < width; x++)
+                {
+                    var u = (double)x / width;
+                    var v = crop ? 0.25 + 0.5 * y / height : (double)y / height;
+                    double r, g, b;
+                    if (other)
+                    {
+                        r = 40 + 200 * v;
+                        g = 120 + 100 * Math.Sin(6 * Math.PI * u);
+                        b = 220 - 150 * u * v;
+                    }
+                    else
+                    {
+                        r = 128 + 110 * Math.Sin(3 * Math.PI * u) * Math.Cos(2 * Math.PI * v);
+                        g = 128 + 90 * Math.Cos(2 * Math.PI * u + 1) * Math.Sin(3 * Math.PI * v);
+                        b = 128 + 80 * Math.Sin(5 * Math.PI * u * v);
+                    }
+                    var grain = random.Next(-14, 15);
+                    var i = (y * width + x) * 4;
+                    pixels[i] = (byte)Math.Max(0, Math.Min(255, b + grain));
+                    pixels[i + 1] = (byte)Math.Max(0, Math.Min(255, g + grain));
+                    pixels[i + 2] = (byte)Math.Max(0, Math.Min(255, r + grain));
+                    pixels[i + 3] = 255;
+                }
+            var bitmap = System.Windows.Media.Imaging.BitmapSource.Create(width, height, 96, 96, System.Windows.Media.PixelFormats.Bgra32, null, pixels, width * 4);
+            System.Windows.Media.Imaging.BitmapEncoder encoder = quality == 0
+                ? (System.Windows.Media.Imaging.BitmapEncoder)new System.Windows.Media.Imaging.PngBitmapEncoder()
+                : new System.Windows.Media.Imaging.JpegBitmapEncoder { QualityLevel = quality };
+            encoder.Frames.Add(System.Windows.Media.Imaging.BitmapFrame.Create(quality == 0 ? bitmap
+                : new System.Windows.Media.Imaging.FormatConvertedBitmap(bitmap, System.Windows.Media.PixelFormats.Bgr24, null, 0)));
+            var path = Path.Combine(Data, relative);
+            Directory.CreateDirectory(Path.GetDirectoryName(path));
+            using (var fs = File.Create(path)) encoder.Save(fs);
+        }
+
         /// <summary>Writes a test file on the virtual drive.</summary>
         private static void Put(string relative, byte[] data)
         {
@@ -493,6 +538,51 @@ namespace Kudutree.Views
                     "one set of three identical photos: " + string.Join(", ", rows.Select(r => r.Name)));
                 Wait(main.DeleteNodeAsync(rows[3].Node, false, false), 60, "the delete");
                 Expect(main.Results.DuplicateRows.Count == 3, "a deleted copy leaves the set");
+            });
+            Step("Photos that look alike", () =>
+            {
+                // A photo, a smaller and more squeezed copy (as a chat app sends it), a PNG of it, a crop of it (another
+                // shape: not the same photo) and another photo.
+                MakePhoto(@"Looks\sunset.jpg", 1600, 1200, false, 92);
+                MakePhoto(@"Looks\Sent\IMG-20240301-WA0001.jpg", 800, 600, false, 55);
+                MakePhoto(@"Looks\sunset.png", 1200, 900, false, 0);
+                MakePhoto(@"Looks\sunset wide.jpg", 1600, 800, false, 90, crop: true);
+                MakePhoto(@"Looks\beach.jpg", 1600, 1200, true, 92);
+                ResultsView.LookStoreFile = Path.Combine(_temp, "photo-looks.bin");
+                Wait(main.RescanFolderAsync(main.Scan.Root), 60, "the rescan");
+                main.Results.ShowTab("Duplicates");
+                main.Results.ShowDuplicateKind(true);
+                Pump();
+                Expect(main.Results.ShowingLookAlikes && main.Results.DuplicateRows.Count == 0, "photos that look alike chosen, nothing listed yet");
+                Wait(main.Results.FindLookAlikes(), 120, "the look for photos");
+                void Check(string when)
+                {
+                    var rows = main.Results.DuplicateRows;
+                    var names = string.Join(", ", rows.Select(r => r.Name + (r.Keep ? " (keep)" : string.Empty)));
+                    Expect(rows.Count == 4 && rows[0].Header, when + ": one set of three photos: " + names);
+                    Expect(rows[1].Node.Name == "sunset.jpg" && rows[1].Keep && rows.Skip(2).All(r => !r.Keep), when + ": the biggest is the one to keep: " + names);
+                    Expect(rows.Skip(1).Select(r => r.Node.Name).OrderBy(n => n).SequenceEqual(new[] { "IMG-20240301-WA0001.jpg", "sunset.jpg", "sunset.png" }), when + ": the copies, not the crop or the other photo: " + names);
+                    Expect(rows[1].Subtitle.StartsWith("1600 × 1200"), when + ": the size shown: " + rows[1].Subtitle);
+                }
+                Check("first look");
+                Expect(File.Exists(ResultsView.LookStoreFile) && LookStore.Load(ResultsView.LookStoreFile).Count == 5, "the five photos' fingerprints are kept");
+                Wait(main.Results.FindLookAlikes(), 120, "the second look for photos");
+                Check("second look (from the kept fingerprints)");
+                var pictures = main.Results.DuplicateRows.Where(r => r.PhotoPath != null).ToList();
+                WaitFor(() => pictures.All(r => r.Picture != null), 30, "the small pictures");
+            });
+            Step("Photos that look alike: the extra copies to the Recycle Bin", () =>
+            {
+                var moved = main.Results.RecycleExtraPhotos(false);
+                Wait(moved, 60, "the extra copies to go");
+                Expect(moved.Result == 2, "two extra copies moved: " + moved.Result);
+                Expect(File.Exists(Path.Combine(Data, @"Looks\sunset.jpg")) && !File.Exists(Path.Combine(Data, @"Looks\sunset.png")) && !File.Exists(Path.Combine(Data, @"Looks\Sent\IMG-20240301-WA0001.jpg")),
+                    "the best copy stays, the others are in the Recycle Bin");
+                Expect(File.Exists(Path.Combine(Data, @"Looks\sunset wide.jpg")) && File.Exists(Path.Combine(Data, @"Looks\beach.jpg")), "the other photos are left alone");
+                Expect(main.Results.DuplicateRows.Count == 0, "the set leaves the list");
+                main.Results.ShowDuplicateKind(false);
+                Pump();
+                Expect(!main.Results.ShowingLookAlikes, "back to exact copies");
             });
             Step("Save, open and compare scans", () =>
             {

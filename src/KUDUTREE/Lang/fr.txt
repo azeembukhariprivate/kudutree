@@ -364,3 +364,22 @@ Click to show more	Cliquez pour en afficher plus
 {0} sets	{0} ensembles
 {0} item	{0} élément
 {0} items	{0} éléments
+Find look-alike photos	Trouver les photos qui se ressemblent
+Move the extra copies to the Recycle Bin	Mettre les copies en trop à la Corbeille
+Photos that look alike	Photos qui se ressemblent
+Exact copies	Copies exactes
+Photos count as alike when they show the same picture at another size, quality or file type, such as a photo and the smaller copy a chat app sent. The copy with the most detail is suggested to keep. Online-only OneDrive files aren't read.	Des photos comptent comme semblables quand elles montrent la même image dans une autre taille, qualité ou type de fichier, comme une photo et la copie plus petite envoyée par une appli de discussion. La copie la plus détaillée est proposée pour être gardée. Les fichiers OneDrive uniquement en ligne ne sont pas lus.
+Looks for photos that look alike in {0}.	Recherche des photos qui se ressemblent dans {0}.
+Looking for photos…	Recherche des photos…
+Looking at photos… {0} of {1}	Examen des photos… {0} sur {1}
+The best copy is {0} × {1}	La meilleure copie fait {0} × {1}
+Keep	Garder
+Looked at {0}.	Photos examinées : {0}.
+No photos that look alike were found.	Aucune photo semblable trouvée.
+{0} of photos that look alike; {1} could be freed by keeping the best copy of each.	{0} de photos semblables ; {1} peuvent être libérés en gardant la meilleure copie de chacune.
+{0} couldn't be opened.	Impossible d'ouvrir : {0}.
+Move {0} ({1}) to the Recycle Bin? The best copy of each photo is kept.	Mettre {0} ({1}) à la Corbeille ? La meilleure copie de chaque photo est gardée.
+{0} moved to the Recycle Bin.	Mis à la Corbeille : {0}.
+{0} moved to the Recycle Bin; {1} couldn't be moved.	Mis à la Corbeille : {0} ; impossible à déplacer : {1}.
+{0} photo	{0} photo
+{0} photos	{0} photos

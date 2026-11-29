@@ -364,3 +364,22 @@ Click to show more	കൂടുതൽ കാണിക്കാൻ ക്ലി�
 {0} sets	{0} കൂട്ടങ്ങൾ
 {0} item	{0} ഇനം
 {0} items	{0} ഇനങ്ങൾ
+Find look-alike photos	ഒരുപോലെ തോന്നുന്ന ഫോട്ടോകൾ കണ്ടെത്തുക
+Move the extra copies to the Recycle Bin	അധിക പകർപ്പുകൾ റീസൈക്കിൾ ബിന്നിലേക്ക് മാറ്റുക
+Photos that look alike	ഒരുപോലെ തോന്നുന്ന ഫോട്ടോകൾ
+Exact copies	കൃത്യമായ പകർപ്പുകൾ
+Photos count as alike when they show the same picture at another size, quality or file type, such as a photo and the smaller copy a chat app sent. The copy with the most detail is suggested to keep. Online-only OneDrive files aren't read.	ഒരേ ചിത്രം മറ്റൊരു വലുപ്പത്തിലോ ഗുണമേന്മയിലോ ഫയൽ തരത്തിലോ ആണെങ്കിൽ ഫോട്ടോകൾ ഒരുപോലെയായി കണക്കാക്കും, ഉദാഹരണത്തിന് ഒരു ഫോട്ടോയും ഒരു ചാറ്റ് ആപ്പ് അയച്ച അതിന്റെ ചെറിയ പകർപ്പും. ഏറ്റവും കൂടുതൽ വിശദാംശമുള്ള പകർപ്പ് സൂക്ഷിക്കാൻ നിർദ്ദേശിക്കുന്നു. ഓൺലൈനിൽ മാത്രമുള്ള OneDrive ഫയലുകൾ വായിക്കില്ല.
+Looks for photos that look alike in {0}.	{0}-ൽ ഒരുപോലെ തോന്നുന്ന ഫോട്ടോകൾ തിരയുന്നു.
+Looking for photos…	ഫോട്ടോകൾ തിരയുന്നു…
+Looking at photos… {0} of {1}	ഫോട്ടോകൾ നോക്കുന്നു… {1}-ൽ {0}
+The best copy is {0} × {1}	ഏറ്റവും നല്ല പകർപ്പ് {0} × {1} ആണ്
+Keep	സൂക്ഷിക്കുക
+Looked at {0}.	{0} നോക്കി.
+No photos that look alike were found.	ഒരുപോലെ തോന്നുന്ന ഫോട്ടോകൾ കണ്ടെത്തിയില്ല.
+{0} of photos that look alike; {1} could be freed by keeping the best copy of each.	ഒരുപോലെ തോന്നുന്ന ഫോട്ടോകൾ {0}; ഓരോന്നിന്റെയും ഏറ്റവും നല്ല പകർപ്പ് സൂക്ഷിച്ചാൽ {1} ഒഴിവാക്കാം.
+{0} couldn't be opened.	{0} തുറക്കാനായില്ല.
+Move {0} ({1}) to the Recycle Bin? The best copy of each photo is kept.	{0} ({1}) റീസൈക്കിൾ ബിന്നിലേക്ക് മാറ്റണോ? ഓരോ ഫോട്ടോയുടെയും ഏറ്റവും നല്ല പകർപ്പ് സൂക്ഷിക്കും.
+{0} moved to the Recycle Bin.	{0} റീസൈക്കിൾ ബിന്നിലേക്ക് മാറ്റി.
+{0} moved to the Recycle Bin; {1} couldn't be moved.	{0} റീസൈക്കിൾ ബിന്നിലേക്ക് മാറ്റി; {1} മാറ്റാനായില്ല.
+{0} photo	{0} ഫോട്ടോ
+{0} photos	{0} ഫോട്ടോകൾ

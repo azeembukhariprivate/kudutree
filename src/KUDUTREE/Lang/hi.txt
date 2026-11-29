@@ -364,3 +364,22 @@ Click to show more	और दिखाने के लिए क्लिक �
 {0} sets	{0} सेट
 {0} item	{0} चीज़
 {0} items	{0} चीज़ें
+Find look-alike photos	एक जैसी दिखने वाली फ़ोटो ढूँढें
+Move the extra copies to the Recycle Bin	अतिरिक्त कॉपी रीसायकल बिन में भेजें
+Photos that look alike	एक जैसी दिखने वाली फ़ोटो
+Exact copies	हूबहू कॉपी
+Photos count as alike when they show the same picture at another size, quality or file type, such as a photo and the smaller copy a chat app sent. The copy with the most detail is suggested to keep. Online-only OneDrive files aren't read.	फ़ोटो तब एक जैसी गिनी जाती हैं जब वे एक ही तस्वीर को किसी दूसरे आकार, गुणवत्ता या फ़ाइल प्रकार में दिखाती हैं, जैसे एक फ़ोटो और किसी चैट ऐप से भेजी गई उसकी छोटी कॉपी। सबसे ज़्यादा बारीकी वाली कॉपी रखने का सुझाव दिया जाता है। केवल-ऑनलाइन OneDrive फ़ाइलें नहीं पढ़ी जातीं।
+Looks for photos that look alike in {0}.	{0} में एक जैसी दिखने वाली फ़ोटो ढूँढता है।
+Looking for photos…	फ़ोटो ढूँढी जा रही हैं…
+Looking at photos… {0} of {1}	फ़ोटो देखी जा रही हैं… {1} में से {0}
+The best copy is {0} × {1}	सबसे अच्छी कॉपी {0} × {1} है
+Keep	रखें
+Looked at {0}.	देखी गईं: {0}।
+No photos that look alike were found.	एक जैसी दिखने वाली कोई फ़ोटो नहीं मिली।
+{0} of photos that look alike; {1} could be freed by keeping the best copy of each.	एक जैसी दिखने वाली फ़ोटो के {0}; हर एक की सबसे अच्छी कॉपी रखकर {1} खाली हो सकता है।
+{0} couldn't be opened.	नहीं खुल सकीं: {0}।
+Move {0} ({1}) to the Recycle Bin? The best copy of each photo is kept.	{0} ({1}) रीसायकल बिन में भेजें? हर फ़ोटो की सबसे अच्छी कॉपी रखी जाती है।
+{0} moved to the Recycle Bin.	रीसायकल बिन में भेजी गईं: {0}।
+{0} moved to the Recycle Bin; {1} couldn't be moved.	रीसायकल बिन में भेजी गईं: {0}; नहीं भेजी जा सकीं: {1}।
+{0} photo	{0} फ़ोटो
+{0} photos	{0} फ़ोटो

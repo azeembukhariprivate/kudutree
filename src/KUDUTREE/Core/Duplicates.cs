@@ -46,7 +46,7 @@ namespace Kudutree.Core
         /// <summary>
         /// Files kept only online (OneDrive and the like): they're left out, so nothing is downloaded.
         /// </summary>
-        private const FileAttributes Cloud = (FileAttributes)0x400000 | (FileAttributes)0x40000 | FileAttributes.Offline;
+        internal const FileAttributes Cloud = (FileAttributes)0x400000 | (FileAttributes)0x40000 | FileAttributes.Offline;
 
         /// <summary>The groups of exact copies of at least minSize bytes, biggest waste first.</summary>
         public static List<DuplicateGroup> Find(Node root, long minSize, DuplicateProgress progress = null, CancellationToken token = default)

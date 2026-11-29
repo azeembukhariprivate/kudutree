@@ -364,3 +364,22 @@ Click to show more	Klicken, um mehr zu zeigen
 {0} sets	{0} Gruppen
 {0} item	{0} Element
 {0} items	{0} Elemente
+Find look-alike photos	Gleich aussehende Fotos finden
+Move the extra copies to the Recycle Bin	Überzählige Kopien in den Papierkorb verschieben
+Photos that look alike	Fotos, die gleich aussehen
+Exact copies	Genaue Kopien
+Photos count as alike when they show the same picture at another size, quality or file type, such as a photo and the smaller copy a chat app sent. The copy with the most detail is suggested to keep. Online-only OneDrive files aren't read.	Fotos gelten als gleich, wenn sie dasselbe Bild in einer anderen Größe, Qualität oder Dateiart zeigen, etwa ein Foto und die kleinere Kopie, die eine Chat-App verschickt hat. Die Kopie mit den meisten Details wird zum Behalten vorgeschlagen. Nur online gespeicherte OneDrive-Dateien werden nicht gelesen.
+Looks for photos that look alike in {0}.	Sucht in {0} nach Fotos, die gleich aussehen.
+Looking for photos…	Fotos werden gesucht…
+Looking at photos… {0} of {1}	Fotos werden angesehen… {0} von {1}
+The best copy is {0} × {1}	Die beste Kopie hat {0} × {1}
+Keep	Behalten
+Looked at {0}.	Angesehen: {0}.
+No photos that look alike were found.	Keine gleich aussehenden Fotos gefunden.
+{0} of photos that look alike; {1} could be freed by keeping the best copy of each.	{0} an gleich aussehenden Fotos; {1} könnten frei werden, wenn Sie von jedem die beste Kopie behalten.
+{0} couldn't be opened.	Nicht zu öffnen: {0}.
+Move {0} ({1}) to the Recycle Bin? The best copy of each photo is kept.	{0} ({1}) in den Papierkorb verschieben? Die beste Kopie jedes Fotos bleibt.
+{0} moved to the Recycle Bin.	In den Papierkorb verschoben: {0}.
+{0} moved to the Recycle Bin; {1} couldn't be moved.	In den Papierkorb verschoben: {0}; nicht verschiebbar: {1}.
+{0} photo	{0} Foto
+{0} photos	{0} Fotos

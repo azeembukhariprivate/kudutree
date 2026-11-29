@@ -143,29 +143,100 @@ namespace Kudutree.Views
 
         // ================================================================== duplicates
 
-        /// <summary>The duplicates page.</summary>
+        /// <summary>The duplicates page: exact copies, or photos that look alike.</summary>
         private UIElement DuplicatesPage()
         {
             if (_dupPage != null) return _dupPage;
             foreach (var c in DupSizeChoices) _dupSize.Items.Add(c.Text);
             _dupSize.SelectedIndex = 1;
             var find = Ui.Button("Find duplicates", "IconSearch", "PrimaryButton", async (s, e) => await FindDuplicates());
+            var findPhotos = Ui.Button("Find look-alike photos", "IconSearch", "PrimaryButton", async (s, e) => await FindLookAlikes());
             var stop = Ui.Button("Stop", "IconStop", "SecondaryButton", (s, e) => _dupCancel?.Cancel());
             stop.Visibility = Visibility.Collapsed;
+            findPhotos.Visibility = Visibility.Collapsed;
             _findDupsButton = find;
+            _findPhotosButton = findPhotos;
             _stopDupsButton = stop;
-            var head = Ui.Row(Ui.Text("Files of ", 13), _dupSize, find.Margin(10, 0, 0, 0), stop.Margin(8, 0, 0, 0));
+            _dupSizeLabel = Ui.Text("Files of ", 13);
+            _recyclePhotosButton = Ui.Button("Move the extra copies to the Recycle Bin", "IconTrash", "SecondaryButton", async (s, e) => await RecycleExtraPhotos(true));
+            _recyclePhotosButton.Visibility = Visibility.Collapsed;
+            _recyclePhotosButton.IsEnabled = false;
+            var kinds = new WrapPanel { Margin = new Thickness(0, 0, 0, 8) };
+            foreach (var photos in new[] { false, true })
+            {
+                var chip = new RadioButton { Content = photos ? "Photos that look alike" : "Exact copies", GroupName = "dupkind", IsChecked = !photos }.Styled("ChipRadio");
+                chip.Checked += (s, e) => SetDuplicateKind(photos);
+                kinds.Children.Add(chip);
+                if (photos) _photosChip = chip;
+                else _exactChip = chip;
+            }
+            var head = Ui.Row(_dupSizeLabel, _dupSize, find.Margin(10, 0, 0, 0), findPhotos, stop.Margin(8, 0, 0, 0), _recyclePhotosButton.Margin(8, 0, 0, 0));
+            _dupNote = Ui.Subtle(ExactNote, 11.5);
             var grid = new Grid();
             grid.RowDefinitions.Add(new RowDefinition { Height = GridLength.Auto });
             grid.RowDefinitions.Add(new RowDefinition { Height = GridLength.Auto });
             grid.RowDefinitions.Add(new RowDefinition());
-            grid.Children.Add(head.Margin(4, 0, 0, 6).At(0));
-            grid.Children.Add(Ui.Column(_dupStatus,
-                    Ui.Subtle("Files count as duplicates only when their whole contents are the same. Online-only OneDrive files aren't read (that would download them), and hard links are one file already.", 11.5))
-                .Margin(4, 0, 0, 8).At(1));
+            grid.Children.Add(Ui.Column(kinds, head).Margin(4, 0, 0, 6).At(0));
+            grid.Children.Add(Ui.Column(_dupStatus, _dupNote).Margin(4, 0, 0, 8).At(1));
             grid.Children.Add(ItemList(_dupRows).At(2));
             _dupStatus.Text = Lang.T("Looks for identical files in {0}.", ViewRoot?.Path ?? Lang.T("the scan"));
             return _dupPage = grid;
+        }
+
+        /// <summary>The note under the exact copies.</summary>
+        private const string ExactNote = "Files count as duplicates only when their whole contents are the same. Online-only OneDrive files aren't read (that would download them), and hard links are one file already.";
+        /// <summary>The note under the photos that look alike.</summary>
+        private const string PhotosNote = "Photos count as alike when they show the same picture at another size, quality or file type, such as a photo and the smaller copy a chat app sent. The copy with the most detail is suggested to keep. Online-only OneDrive files aren't read.";
+
+        /// <summary>True while photos that look alike are shown (else exact copies).</summary>
+        private bool _lookAlikes;
+        /// <summary>The kind chips.</summary>
+        private RadioButton _exactChip, _photosChip;
+        /// <summary>"Files of", before the size.</summary>
+        private TextBlock _dupSizeLabel;
+        /// <summary>The note under the status line.</summary>
+        private TextBlock _dupNote;
+        /// <summary>The buttons to look for photos and to move the extra copies to the Recycle Bin.</summary>
+        private Button _findPhotosButton, _recyclePhotosButton;
+
+        /// <summary>True while photos that look alike are shown (for the self-test).</summary>
+        public bool ShowingLookAlikes => _lookAlikes;
+        /// <summary>Where the photos' fingerprints are kept (the self-test uses its own).</summary>
+        public static string LookStoreFile = LookStore.DefaultFile;
+
+        /// <summary>Shows exact copies, or photos that look alike.</summary>
+        public void ShowDuplicateKind(bool photos)
+        {
+            DuplicatesPage();
+            var chip = photos ? _photosChip : _exactChip;
+            if (chip.IsChecked == true) SetDuplicateKind(photos);
+            else chip.IsChecked = true;
+        }
+
+        /// <summary>Switches between exact copies and photos that look alike (a search running is stopped).</summary>
+        private void SetDuplicateKind(bool photos)
+        {
+            if (_dupPage == null) return;
+            if (_lookAlikes != photos)
+            {
+                _dupCancel?.Cancel();
+                _dupRows.Replace(Enumerable.Empty<ItemRow>());
+                PhotoReader.Forget();
+            }
+            _lookAlikes = photos;
+            var exact = photos ? Visibility.Collapsed : Visibility.Visible;
+            var look = photos ? Visibility.Visible : Visibility.Collapsed;
+            _dupSizeLabel.Visibility = exact;
+            _dupSize.Visibility = exact;
+            _findDupsButton.Visibility = exact;
+            _findPhotosButton.Visibility = look;
+            _recyclePhotosButton.Visibility = look;
+            _recyclePhotosButton.IsEnabled = ExtraPhotos().Count > 0;
+            _dupNote.Text = Lang.T(photos ? PhotosNote : ExactNote);
+            if (_dupRows.Count == 0 && _dupCancel == null)
+                _dupStatus.Text = photos
+                    ? Lang.T("Looks for photos that look alike in {0}.", ViewRoot?.Path ?? Lang.T("the scan"))
+                    : Lang.T("Looks for identical files in {0}.", ViewRoot?.Path ?? Lang.T("the scan"));
         }
 
         /// <summary>The buttons to look for duplicates and stop.</summary>
@@ -176,6 +247,7 @@ namespace Kudutree.Views
         {
             if (Scan == null || _live || _dupCancel != null) return;
             DuplicatesPage();
+            if (_lookAlikes) ShowDuplicateKind(false);
             var min = minSize ?? DupSizeChoices[Math.Max(0, _dupSize.SelectedIndex)].Bytes;
             var cancel = _dupCancel = new CancellationTokenSource();
             var progress = new DuplicateProgress();
@@ -188,6 +260,7 @@ namespace Kudutree.Views
             try
             {
                 var groups = await Task.Run(() => Duplicates.Find(root, min, progress, cancel.Token));
+                cancel.Token.ThrowIfCancellationRequested(); // stopped (or switched to photos) just as it finished
                 var rows = new List<ItemRow>();
                 foreach (var g in groups.Take(2000))
                 {
@@ -212,15 +285,166 @@ namespace Kudutree.Views
             }
             catch (OperationCanceledException)
             {
-                _dupStatus.Text = "Stopped.";
+                if (!_lookAlikes) _dupStatus.Text = "Stopped.";
+                else if (_dupRows.Count == 0) _dupStatus.Text = Lang.T("Looks for photos that look alike in {0}.", ViewRoot?.Path ?? Lang.T("the scan"));
             }
             finally
             {
                 timer.Stop();
-                _dupCancel = null;
+                if (_dupCancel == cancel) _dupCancel = null;
                 _findDupsButton.IsEnabled = true;
                 _stopDupsButton.Visibility = Visibility.Collapsed;
             }
+        }
+
+        /// <summary>
+        /// Looks for photos that look alike in the background (each photo opened small for its fingerprint; ones seen
+        /// before and not changed since come from the store) and lists them, the copy to keep first in each group.
+        /// </summary>
+        public async Task FindLookAlikes()
+        {
+            if (Scan == null || _live || _dupCancel != null) return;
+            DuplicatesPage();
+            if (!_lookAlikes) ShowDuplicateKind(true);
+            var cancel = _dupCancel = new CancellationTokenSource();
+            var progress = new LookAlikeProgress();
+            _findPhotosButton.IsEnabled = false;
+            _recyclePhotosButton.IsEnabled = false;
+            _stopDupsButton.Visibility = Visibility.Visible;
+            _dupRows.Replace(Enumerable.Empty<ItemRow>());
+            PhotoReader.Forget();
+            _dupStatus.Text = Lang.T("Looking for photos…");
+            var timer = new System.Windows.Threading.DispatcherTimer { Interval = TimeSpan.FromMilliseconds(250) };
+            timer.Tick += (s, e) =>
+            {
+                if (progress.Total > 0) _dupStatus.Text = Lang.T("Looking at photos… {0} of {1}", progress.Done.ToString("N0"), progress.Total.ToString("N0"));
+            };
+            timer.Start();
+            var root = ViewRoot;
+            var storeFile = LookStoreFile;
+            try
+            {
+                var (groups, looked) = await Task.Run(() =>
+                {
+                    var files = LookAlike.Candidates(root);
+                    var store = LookStore.Load(storeFile);
+                    List<Photo> photos;
+                    try { photos = PhotoReader.ReadAll(files, store, progress, cancel.Token); }
+                    finally
+                    {
+                        try { store.Save(storeFile); }
+                        catch (Exception ex) when (ex is System.IO.IOException || ex is UnauthorizedAccessException) { /* only slower next time */ }
+                    }
+                    return (LookAlike.Find(photos, cancel.Token), files.Count);
+                });
+                cancel.Token.ThrowIfCancellationRequested();
+                var rows = new List<ItemRow>();
+                foreach (var g in groups.Take(2000))
+                {
+                    rows.Add(new ItemRow
+                    {
+                        Header = true,
+                        IconKey = "IconCopy",
+                        Title = Lang.T("{0} copies of {1}", g.Photos.Count, g.Keep.Node.Name),
+                        Subtitle = Lang.T("The best copy is {0} × {1}", g.Keep.Width, g.Keep.Height),
+                        Value = Format.Size(g.Freed),
+                        Extra = Lang.T("could be freed"),
+                        Date = string.Empty
+                    });
+                    rows.AddRange(g.Photos.Select(p => new ItemRow
+                    {
+                        Node = p.Node,
+                        Nested = true,
+                        Value = Format.Size(p.Node.Size),
+                        PhotoPath = p.Node.Path,
+                        Keep = p == g.Keep,
+                        Extra = p == g.Keep ? Lang.T("Keep") : string.Empty,
+                        Subtitle = $"{p.Width} × {p.Height} · {p.Node.Parent?.Path}"
+                    }));
+                }
+                _dupRows.Replace(rows);
+                var freed = groups.Sum(g => g.Freed);
+                var text = Lang.T("Looked at {0}.", Format.Count(looked, "photo")) + " " + (groups.Count == 0
+                    ? Lang.T("No photos that look alike were found.")
+                    : Lang.T("{0} of photos that look alike; {1} could be freed by keeping the best copy of each.", Format.Count(groups.Count, "set"), Format.Size(freed)));
+                if (groups.Count > 2000) text += " " + Lang.T("The 2,000 biggest sets are listed.");
+                if (progress.Unreadable > 0) text += " " + Lang.T("{0} couldn't be opened.", Format.Count(progress.Unreadable, "photo"));
+                _dupStatus.Text = text;
+            }
+            catch (OperationCanceledException)
+            {
+                if (_lookAlikes) _dupStatus.Text = Lang.T("Stopped.");
+                else if (_dupRows.Count == 0) _dupStatus.Text = Lang.T("Looks for identical files in {0}.", ViewRoot?.Path ?? Lang.T("the scan"));
+            }
+            finally
+            {
+                timer.Stop();
+                if (_dupCancel == cancel) _dupCancel = null;
+                _findPhotosButton.IsEnabled = true;
+                _stopDupsButton.Visibility = Visibility.Collapsed;
+                _recyclePhotosButton.IsEnabled = ExtraPhotos().Count > 0;
+            }
+        }
+
+        /// <summary>
+        /// The photos that could go: in each group, every photo but the one to keep, and only while the one to keep is
+        /// still there. Photos Windows needs, and photos on network drives (which have no Recycle Bin), are left.
+        /// </summary>
+        private List<Node> ExtraPhotos(bool checkKept = false)
+        {
+            var extra = new List<Node>();
+            var rows = _dupRows.ToList();
+            for (var i = 0; i < rows.Count; i++)
+            {
+                if (!rows[i].Header) continue;
+                var members = new List<ItemRow>();
+                for (var j = i + 1; j < rows.Count && !rows[j].Header; j++)
+                    if (rows[j].PhotoPath != null && rows[j].Node != null && !rows[j].Node.Has(NodeFlags.Deleted)) members.Add(rows[j]);
+                var keep = members.FirstOrDefault(r => r.Keep);
+                if (keep == null || (checkKept && !Actions.Exists(keep.Node))) continue;
+                extra.AddRange(members.Where(r => !r.Keep && Protection.Reason(r.Node) == null && !Paths.IsUnc(r.Node.Path)).Select(r => r.Node));
+            }
+            return extra.Distinct().ToList();
+        }
+
+        /// <summary>
+        /// Moves every photo but the one to keep in each group to the Recycle Bin (asked first). Returns how many went.
+        /// </summary>
+        public async Task<int> RecycleExtraPhotos(bool ask)
+        {
+            if (Scan == null || _live || _dupCancel != null || !_lookAlikes) return 0;
+            var extra = ExtraPhotos(true);
+            if (extra.Count == 0) return 0;
+            var size = extra.Sum(n => n.Size);
+            if (ask && !Dialogs.Confirm(Window.GetWindow(this), Lang.T("Move {0} ({1}) to the Recycle Bin? The best copy of each photo is kept.", Format.Count(extra.Count, "photo"), Format.Size(size))))
+                return 0;
+            _recyclePhotosButton.IsEnabled = false;
+            _findPhotosButton.IsEnabled = false;
+            var paths = extra.Select(n => n.Path).ToList();
+            try
+            {
+                await Task.Run(() =>
+                {
+                    for (var i = 0; i < paths.Count; i += 200) Recycler.Recycle(paths.Skip(i).Take(200).ToList());
+                });
+            }
+            finally
+            {
+                _findPhotosButton.IsEnabled = true;
+            }
+            var done = 0;
+            foreach (var n in extra)
+            {
+                if (Actions.Exists(n)) continue;
+                Queries.Remove(Scan, n);
+                done++;
+            }
+            AfterChange();
+            _dupStatus.Text = done == extra.Count
+                ? Lang.T("{0} moved to the Recycle Bin.", Format.Count(done, "photo"))
+                : Lang.T("{0} moved to the Recycle Bin; {1} couldn't be moved.", Format.Count(done, "photo"), Format.Count(extra.Count - done, "photo"));
+            _recyclePhotosButton.IsEnabled = ExtraPhotos().Count > 0;
+            return done;
         }
 
         // ================================================================== changes since a saved scan
@@ -352,6 +576,8 @@ namespace Kudutree.Views
             _dupRows.Replace(Enumerable.Empty<ItemRow>());
             _changeRows.Replace(Enumerable.Empty<ItemRow>());
             _dupCancel?.Cancel();
+            PhotoReader.Forget();
+            if (_recyclePhotosButton != null) _recyclePhotosButton.IsEnabled = false;
             _comparison = null;
             _dupStatus.Text = string.Empty;
             _changeStatus.Text = string.Empty;
@@ -371,10 +597,33 @@ namespace Kudutree.Views
                 for (var j = i + 1; j < rows.Count && !rows[j].Header; j++)
                     if (!rows[j].Node.Has(NodeFlags.Deleted)) files.Add(rows[j]);
                 if (files.Count < 2) continue;
+                if (files[0].PhotoPath != null && files.Count != CountUntilHeader(rows, i))
+                {
+                    // Photos that look alike: when the one to keep went, the best one left is kept; the heading follows.
+                    if (!files.Any(f => f.Keep))
+                    {
+                        files[0].Keep = true;
+                        files[0].Extra = Lang.T("Keep");
+                        files[0].Refresh();
+                    }
+                    var keep = files.First(f => f.Keep);
+                    rows[i].Title = Lang.T("{0} copies of {1}", files.Count, keep.Node.Name);
+                    rows[i].Value = Format.Size(files.Where(f => !f.Keep).Sum(f => f.Node.Size));
+                    rows[i].Refresh();
+                }
                 kept.Add(rows[i]);
                 kept.AddRange(files);
             }
             if (kept.Count != rows.Count) _dupRows.Replace(kept);
+            if (_recyclePhotosButton != null && _lookAlikes && _dupCancel == null) _recyclePhotosButton.IsEnabled = ExtraPhotos().Count > 0;
+        }
+
+        /// <summary>How many rows are under a heading.</summary>
+        private static int CountUntilHeader(List<ItemRow> rows, int header)
+        {
+            var n = 0;
+            for (var j = header + 1; j < rows.Count && !rows[j].Header; j++) n++;
+            return n;
         }
     }
 }

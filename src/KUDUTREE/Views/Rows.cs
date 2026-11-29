@@ -33,6 +33,8 @@ namespace Kudutree.Views
         public event PropertyChangedEventHandler PropertyChanged;
         /// <summary>Tells the list every value may have changed.</summary>
         public void Refresh() => PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(string.Empty));
+        /// <summary>Tells the list one value changed.</summary>
+        protected void Changed(string name) => PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(name));
 
         /// <summary>Measure by room taken on the drive (else the files' size), for every row.</summary>
         public static bool OnDisk = true;
@@ -167,6 +169,43 @@ namespace Kudutree.Views
         public bool Nested { get; set; }
         /// <summary>Show when the file was last opened or changed, rather than changed.</summary>
         public bool ShowLastUsed { get; set; }
+        /// <summary>A photo to show a small picture of, instead of its kind's colour (photos that look alike).</summary>
+        public string PhotoPath { get; set; }
+        /// <summary>True for the photo suggested to keep in its group.</summary>
+        public bool Keep { get; set; }
+
+        /// <summary>The small picture, once made.</summary>
+        private ImageSource _picture;
+        /// <summary>True once it was asked for.</summary>
+        private bool _pictureAsked;
+
+        /// <summary>The photo's small picture: asked for the first time the row is shown, and filled in when ready.</summary>
+        public ImageSource Picture
+        {
+            get
+            {
+                if (_picture == null && !_pictureAsked && PhotoPath != null)
+                {
+                    _pictureAsked = true;
+                    PhotoReader.Request(this);
+                }
+                return _picture;
+            }
+        }
+
+        /// <summary>Puts the small picture in (on the window's thread).</summary>
+        public void SetPicture(ImageSource picture)
+        {
+            _picture = picture;
+            Changed(nameof(Picture));
+        }
+
+        /// <summary>Shows the small picture.</summary>
+        public Visibility PictureVisible => PhotoPath != null ? Visibility.Visible : Visibility.Collapsed;
+        /// <summary>Shows the colour or picture of its kind (not for photos with a small picture).</summary>
+        public Visibility MarkVisible => PhotoPath != null ? Visibility.Collapsed : Visibility.Visible;
+        /// <summary>What shows when pointing at it: the file's whole path when the line under it says something else.</summary>
+        public string Tip => Subtitle != null && Node != null ? Node.Path : Folder;
 
         /// <summary>Its name.</summary>
         public string Name => Title ?? Node?.Name ?? string.Empty;
@@ -243,9 +282,9 @@ namespace Kudutree.Views
         /// <summary>The widths of the tree's columns.</summary>
         public static readonly GridLength[] TreeColumns = { new GridLength(1, GridUnitType.Star), new GridLength(100), new GridLength(150), new GridLength(80), new GridLength(100) };
 
-        /// <summary>The XAML of a picture in a colour.</summary>
-        private static string Icon(string brush) =>
-            "<Grid Width=\"14\" Height=\"14\" Margin=\"0,0,8,0\" VerticalAlignment=\"Center\">" +
+        /// <summary>The XAML of a picture in a colour (hidden by <paramref name="visible"/> when it's bound).</summary>
+        private static string Icon(string brush, string visible = null) =>
+            "<Grid Width=\"14\" Height=\"14\" Margin=\"0,0,8,0\" VerticalAlignment=\"Center\"" + (visible == null ? string.Empty : " Visibility=\"{Binding " + visible + "}\"") + ">" +
             "<Border Width=\"11\" Height=\"11\" CornerRadius=\"2\" Background=\"{Binding Swatch}\" Visibility=\"{Binding SwatchVisible}\"/>" +
             "<Viewbox Visibility=\"{Binding IconVisible}\"><Canvas Width=\"24\" Height=\"24\"><Path Data=\"{Binding Icon}\" Stroke=\"{DynamicResource " + brush + "}\" StrokeThickness=\"1.8\" StrokeLineJoin=\"Round\"/></Canvas></Viewbox></Grid>";
 
@@ -267,9 +306,11 @@ namespace Kudutree.Views
 
         /// <summary>The look of a file row.</summary>
         public static DataTemplate Item => Parse(
-            "<DataTemplate " + Ns + "><Grid Height=\"40\" Background=\"Transparent\" ToolTip=\"{Binding Folder}\">" +
+            "<DataTemplate " + Ns + "><Grid Height=\"40\" Background=\"Transparent\" ToolTip=\"{Binding Tip}\">" +
             "<Grid.ColumnDefinitions><ColumnDefinition Width=\"*\"/><ColumnDefinition Width=\"100\"/><ColumnDefinition Width=\"90\"/><ColumnDefinition Width=\"100\"/></Grid.ColumnDefinitions>" +
-            "<StackPanel Orientation=\"Horizontal\" Margin=\"{Binding Indent}\">" + Icon("SubtleText") +
+            "<StackPanel Orientation=\"Horizontal\" Margin=\"{Binding Indent}\">" + Icon("SubtleText", "MarkVisible") +
+            "<Border Width=\"34\" Height=\"34\" Margin=\"0,0,8,0\" CornerRadius=\"3\" VerticalAlignment=\"Center\" Background=\"{DynamicResource NeutralChipBg}\" Visibility=\"{Binding PictureVisible}\">" +
+            "<Image Source=\"{Binding Picture}\" Stretch=\"Uniform\" RenderOptions.BitmapScalingMode=\"HighQuality\"/></Border>" +
             "<StackPanel VerticalAlignment=\"Center\"><TextBlock Text=\"{Binding Name}\" FontWeight=\"{Binding Weight}\" TextTrimming=\"CharacterEllipsis\"/>" +
             "<TextBlock Text=\"{Binding Folder}\" FontSize=\"11.5\" Foreground=\"{DynamicResource SubtleText}\" TextTrimming=\"CharacterEllipsis\"/></StackPanel></StackPanel>" +
             "<TextBlock Grid.Column=\"1\" Text=\"{Binding SizeText}\" HorizontalAlignment=\"Right\" VerticalAlignment=\"Center\" Margin=\"0,0,12,0\" FontWeight=\"SemiBold\"/>" +
