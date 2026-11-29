@@ -569,7 +569,12 @@ namespace Kudutree.Views
                 Wait(main.Results.FindLookAlikes(), 120, "the second look for photos");
                 Check("second look (from the kept fingerprints)");
                 var pictures = main.Results.DuplicateRows.Where(r => r.PhotoPath != null).ToList();
-                WaitFor(() => pictures.All(r => r.Picture != null), 30, "the small pictures");
+                try { WaitFor(() => pictures.All(r => r.Picture != null), 30, "the small pictures"); }
+                catch (Exception)
+                {
+                    var here = PhotoReader.Small(pictures[0].PhotoPath) != null ? "made" : "not made";
+                    throw new Exception($"expected the small pictures: {pictures.Count(r => r.Picture != null)} of {pictures.Count} came; made on the window's thread: {here}; last problem: {PhotoReader.LastProblem ?? "none"}");
+                }
             });
             Step("Photos that look alike: the extra copies to the Recycle Bin", () =>
             {

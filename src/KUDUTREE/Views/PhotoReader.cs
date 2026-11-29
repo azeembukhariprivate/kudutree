@@ -79,38 +79,34 @@ namespace Kudutree.Views
         /// <summary>A photo's fingerprint, size as shown and when it was taken; null when Windows can't open it.</summary>
         public static Photo Read(Node node)
         {
+            var small = Load(node.Path, LookSide, LookAlike.MinSide, out var width, out var height, out var taken);
+            if (small == null) return null;
             try
             {
-                using (var fs = new FileStream(Paths.Long(node.Path), FileMode.Open, FileAccess.Read, FileShare.ReadWrite | FileShare.Delete, 1 << 16))
-                {
-                    var decoder = BitmapDecoder.Create(fs, BitmapCreateOptions.IgnoreColorProfile | BitmapCreateOptions.DelayCreation, BitmapCacheOption.None);
-                    if (decoder.Frames.Count == 0) return null;
-                    var frame = decoder.Frames[0];
-                    int width = frame.PixelWidth, height = frame.PixelHeight;
-                    if (Math.Max(width, height) < LookAlike.MinSide) return null;
-                    var meta = SafeMetadata(frame);
-                    var orientation = Orientation(meta);
-                    var taken = Taken(meta);
-                    fs.Position = 0;
-                    var small = Open(fs, width, height, LookSide, orientation);
-                    var turned = orientation >= 5 && orientation <= 8;
-                    var pixels = Pixels(small, out var w, out var h);
-                    return new Photo
-                    {
-                        Node = node, Look = LookAlike.Fingerprint(pixels, w, h),
-                        Width = turned ? height : width, Height = turned ? width : height, Taken = taken
-                    };
-                }
+                var pixels = Pixels(small, out var w, out var h);
+                return new Photo { Node = node, Look = LookAlike.Fingerprint(pixels, w, h), Width = width, Height = height, Taken = taken };
             }
             catch (Exception ex) when (IsReadProblem(ex))
             {
+                LastProblem = ex.GetType().Name + ": " + ex.Message;
                 return null;
             }
         }
 
         /// <summary>A small picture of a photo for the list (frozen, so any thread can show it); null when it can't be opened.</summary>
-        public static BitmapSource Small(string path)
+        public static BitmapSource Small(string path) => Load(path, SmallSide, 0, out _, out _, out _);
+
+        /// <summary>The last reason a photo couldn't be opened (for the self-test's log).</summary>
+        public static string LastProblem;
+
+        /// <summary>
+        /// Opens a photo at most maxSide pixels on its longer side, turned upright, frozen; with its size as shown and when
+        /// it was taken. Null when Windows can't open it, or it's smaller than minSide on its longer side.
+        /// </summary>
+        private static BitmapSource Load(string path, int maxSide, int minSide, out int width, out int height, out DateTime? taken)
         {
+            width = height = 0;
+            taken = null;
             try
             {
                 using (var fs = new FileStream(Paths.Long(path), FileMode.Open, FileAccess.Read, FileShare.ReadWrite | FileShare.Delete, 1 << 16))
@@ -118,13 +114,22 @@ namespace Kudutree.Views
                     var decoder = BitmapDecoder.Create(fs, BitmapCreateOptions.IgnoreColorProfile | BitmapCreateOptions.DelayCreation, BitmapCacheOption.None);
                     if (decoder.Frames.Count == 0) return null;
                     var frame = decoder.Frames[0];
-                    var orientation = Orientation(SafeMetadata(frame));
+                    int w = frame.PixelWidth, h = frame.PixelHeight;
+                    if (w <= 0 || h <= 0 || Math.Max(w, h) < minSide) return null;
+                    var meta = SafeMetadata(frame);
+                    var orientation = Orientation(meta);
+                    taken = Taken(meta);
                     fs.Position = 0;
-                    return Open(fs, frame.PixelWidth, frame.PixelHeight, SmallSide, orientation);
+                    var bitmap = Open(fs, w, h, maxSide, orientation);
+                    var turned = orientation >= 5 && orientation <= 8;
+                    width = turned ? h : w;
+                    height = turned ? w : h;
+                    return bitmap;
                 }
             }
             catch (Exception ex) when (IsReadProblem(ex))
             {
+                LastProblem = ex.GetType().Name + ": " + ex.Message;
                 return null;
             }
         }
@@ -255,7 +260,14 @@ namespace Kudutree.Views
                         Wake.WaitOne();
                         while (Waiting.TryPop(out var r))
                         {
-                            var picture = Small(r.PhotoPath);
+                            BitmapSource picture;
+                            try { picture = Small(r.PhotoPath); }
+                            catch (Exception ex)
+                            {
+                                // Whatever goes wrong with one picture, the others still come.
+                                LastProblem = ex.GetType().Name + ": " + ex.Message;
+                                picture = null;
+                            }
                             if (picture != null) _ui.BeginInvoke(new Action(() => r.SetPicture(picture)));
                         }
                     }
