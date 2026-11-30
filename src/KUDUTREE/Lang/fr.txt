@@ -392,3 +392,27 @@ Not ticked to start with: these are files you chose to download. They go to the 
 Move {0} of files to the Recycle Bin, {1} of them from your Downloads folder?	Mettre {0} de fichiers à la Corbeille, dont {1} de votre dossier Téléchargements ?
 {0} (a copy of {1})	{0} (copie de {1})
 and {0} more	et {0} de plus
+Over time	Au fil du temps
+Note folder sizes after each scan, to see how they change over time	Noter la taille des dossiers après chaque analyse, pour voir comment elle change au fil du temps
+Only sizes are kept, on this PC: the folder scanned, the folders in it, and bigger folders below.	Seules les tailles sont gardées, sur ce PC : le dossier analysé, ses dossiers et les gros dossiers plus bas.
+Forget the sizes noted so far	Oublier les tailles notées jusqu'ici
+Forget every folder size noted so far? The "Over time" tab starts again from the next scan.	Oublier toutes les tailles de dossiers notées jusqu'ici ? L'onglet « Au fil du temps » repartira de la prochaine analyse.
+Not everything could be removed. Try again when KUDUTREE isn't scanning.	Tout n'a pas pu être supprimé. Réessayez quand KUDUTREE n'analyse pas.
+Last time	La dernière fois
+A week	Une semaine
+A month	Un mois
+A year	Un an
+The first time	La première fois
+How sizes changed is shown when the scan finishes.	L'évolution des tailles s'affiche à la fin de l'analyse.
+No earlier sizes of {0} yet.	Pas encore de tailles plus anciennes de {0}.
+KUDUTREE notes folder sizes after each scan: the folder scanned, the folders in it, and folders of {0} or more down to three levels. Scan it again another day to see how it changes.	KUDUTREE note la taille des dossiers après chaque analyse : le dossier analysé, ses dossiers et les dossiers de {0} ou plus jusqu'à trois niveaux plus bas. Analysez-le un autre jour pour voir comment il change.
+Noting folder sizes after each scan is turned off in Settings.	Noter les tailles après chaque analyse est désactivé dans les Paramètres.
+{0} is about the same size as on {1}.	{0} a à peu près la même taille que le {1}.
+{0} grew {1} since {2}.	{0} a grossi de {1} depuis le {2}.
+{0} shrank {1} since {2}.	{0} a diminué de {1} depuis le {2}.
+earlier today	plus tôt aujourd'hui
+a day ago	il y a un jour
+{0} days ago	il y a {0} jours
+Now {0} · new, or too small to follow then	Maintenant {0} · nouveau, ou trop petit pour être suivi alors
+Same	Pareil
+Now	Maintenant

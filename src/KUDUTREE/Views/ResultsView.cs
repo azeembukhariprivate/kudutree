@@ -138,7 +138,7 @@ namespace Kudutree.Views
 
             // ---- left: tabs
             var tabs = new StackPanel { Orientation = Orientation.Horizontal, Margin = new Thickness(0, 0, 0, 8) };
-            foreach (var name in new[] { "Folders", "Largest files", "Search", "Old & empty", "Duplicates", "Changes" })
+            foreach (var name in new[] { "Folders", "Largest files", "Search", "Old & empty", "Duplicates", "Changes", "Over time" })
             {
                 var tab = new RadioButton { Content = name, GroupName = "tabs", IsChecked = name == "Folders" }.Styled("TabRadio");
                 tab.Checked += (s, e) => ShowTab(name);
@@ -395,6 +395,9 @@ namespace Kudutree.Views
                     break;
                 case "Changes":
                     _tab.Content = ChangesPage();
+                    break;
+                case "Over time":
+                    _tab.Content = TimePage();
                     break;
                 default:
                     _tab.Content = TreePage();

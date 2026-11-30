@@ -392,3 +392,27 @@ Not ticked to start with: these are files you chose to download. They go to the 
 Move {0} of files to the Recycle Bin, {1} of them from your Downloads folder?	نقل {0} من الملفات إلى سلة المحذوفات، منها {1} من مجلد التنزيلات؟
 {0} (a copy of {1})	{0} (نسخة من {1})
 and {0} more	و{0} أخرى
+Over time	مع الوقت
+Note folder sizes after each scan, to see how they change over time	تسجيل حجم المجلدات بعد كل فحص، لرؤية كيف تتغير مع الوقت
+Only sizes are kept, on this PC: the folder scanned, the folders in it, and bigger folders below.	تُحفظ الأحجام فقط، على هذا الكمبيوتر: المجلد المفحوص، والمجلدات داخله، والمجلدات الكبيرة تحته.
+Forget the sizes noted so far	نسيان الأحجام المسجلة حتى الآن
+Forget every folder size noted so far? The "Over time" tab starts again from the next scan.	نسيان كل أحجام المجلدات المسجلة حتى الآن؟ يبدأ تبويب "مع الوقت" من جديد من الفحص التالي.
+Not everything could be removed. Try again when KUDUTREE isn't scanning.	تعذّر حذف كل شيء. حاول مرة أخرى عندما لا يكون KUDUTREE يفحص.
+Last time	آخر مرة
+A week	أسبوع
+A month	شهر
+A year	سنة
+The first time	أول مرة
+How sizes changed is shown when the scan finishes.	يظهر كيف تغيرت الأحجام عند انتهاء الفحص.
+No earlier sizes of {0} yet.	لا توجد أحجام سابقة لـ {0} بعد.
+KUDUTREE notes folder sizes after each scan: the folder scanned, the folders in it, and folders of {0} or more down to three levels. Scan it again another day to see how it changes.	يسجّل KUDUTREE حجم المجلدات بعد كل فحص: المجلد المفحوص، والمجلدات داخله، والمجلدات بحجم {0} أو أكثر حتى ثلاثة مستويات تحته. افحصه مرة أخرى في يوم آخر لترى كيف يتغير.
+Noting folder sizes after each scan is turned off in Settings.	تسجيل أحجام المجلدات بعد كل فحص متوقف في الإعدادات.
+{0} is about the same size as on {1}.	حجم {0} تقريبًا كما كان في {1}.
+{0} grew {1} since {2}.	زاد {0} بمقدار {1} منذ {2}.
+{0} shrank {1} since {2}.	نقص {0} بمقدار {1} منذ {2}.
+earlier today	في وقت سابق اليوم
+a day ago	قبل يوم
+{0} days ago	قبل {0} أيام
+Now {0} · new, or too small to follow then	الآن {0} · جديد، أو كان أصغر من أن يُتابَع حينها
+Same	كما هو
+Now	الآن

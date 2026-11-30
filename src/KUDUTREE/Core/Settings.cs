@@ -73,6 +73,13 @@ namespace Kudutree.Core
         }
 
         /// <summary>Show space on the drive (true) or file sizes (false).</summary>
+        /// <summary>Note folder sizes after each scan, for the "Over time" tab.</summary>
+        public static bool KeepSizes
+        {
+            get => GetBool("KeepSizes", true);
+            set => SetBool("KeepSizes", value);
+        }
+
         public static bool SizeOnDisk
         {
             get => GetBool("SizeOnDisk", true);

@@ -907,6 +907,113 @@ namespace Kudutree.Tests
             Equal(0, LookStore.Load(Path.Combine(dir, "none.bin")).Count, "no store yet");
         }
 
+        /// <summary>Folder sizes noted after each scan: what is noted, kept, thinned out, read back and compared.</summary>
+        private static void TestSizeHistory()
+        {
+            const long MB = 1024 * 1024;
+            Node Dir(string name, long mb, params Node[] inside)
+            {
+                var n = new Node { Name = name, Children = new List<Node>(), Alloc = mb * MB, Size = mb * MB - 1000 };
+                foreach (var c in inside) { c.Parent = n; n.Children.Add(c); }
+                return n;
+            }
+            Node FileNode(string name, long mb) => new Node { Name = name, Alloc = mb * MB, Size = mb * MB };
+            ScanResult Scan(DateTime when, long downloads, long video)
+            {
+                var root = Dir(@"C:\Users\Ann", 0,
+                    Dir("Downloads", downloads, Dir("Installers", downloads - 10), Dir("tiny", 1)),
+                    Dir("Videos", video, Dir("2026", video, Dir("Trip", video, Dir("Day 1", video)))),
+                    Dir("Small", 2),
+                    FileNode("notes.txt", 1));
+                var link = Dir("Linked", 900);
+                link.Flags = NodeFlags.Link;
+                link.Parent = root;
+                root.Children.Add(link);
+                root.Alloc = root.Children.Where(c => !c.Has(NodeFlags.Link)).Sum(c => c.Alloc);
+                root.Size = root.Children.Where(c => !c.Has(NodeFlags.Link)).Sum(c => c.Size);
+                return new ScanResult { Root = root, Path = @"C:\Users\Ann\", Started = when };
+            }
+
+            // What is noted: the folder scanned, every folder right in it, bigger ones below, three levels at most.
+            var t1 = new DateTime(2026, 10, 1, 9, 0, 0, DateTimeKind.Utc);
+            var n1 = SizeHistory.Take(Scan(t1, 400, 2000));
+            Equal(@"C:\Users\Ann", n1.Root, "the folder scanned, written the same way");
+            Equal(t1, n1.When, "when");
+            Check(n1.TryGet(@"C:\Users\Ann", out var all) && all.Disk == 2403 * MB, "its size: " + all.Disk / MB);
+            Check(n1.TryGet(@"C:\Users\Ann\Small", out _), "a small folder right inside is noted");
+            Check(n1.TryGet(@"c:\users\ann\downloads\installers", out var inst) && inst.Disk == 390 * MB, "a big folder below, upper and lower case alike");
+            Check(!n1.TryGet(@"C:\Users\Ann\Downloads\tiny", out _), "a small folder below isn't");
+            Check(n1.TryGet(@"C:\Users\Ann\Videos\2026\Trip", out _) && !n1.TryGet(@"C:\Users\Ann\Videos\2026\Trip\Day 1", out _), "three levels down, no more");
+            Check(!n1.TryGet(@"C:\Users\Ann\Linked", out _) && !n1.TryGet(@"C:\Users\Ann\notes.txt", out _), "no links, no files");
+            Check(inst.Measure(false) == 390 * MB - 1000, "both sizes");
+
+            // Kept, read back, and the same time replaced.
+            var folder = Path.Combine(_root, "sizes-" + Guid.NewGuid().ToString("N").Substring(0, 6));
+            var now = new DateTime(2026, 11, 30, 12, 0, 0, DateTimeKind.Utc);
+            SizeHistory.Record(n1, now, folder);
+            SizeHistory.Record(SizeHistory.Take(Scan(new DateTime(2026, 11, 2, 9, 0, 0, DateTimeKind.Utc), 1500, 2000)), now, folder);
+            SizeHistory.Record(SizeHistory.Take(Scan(new DateTime(2026, 11, 30, 8, 0, 0, DateTimeKind.Utc), 5500, 1000)), now, folder);
+            SizeHistory.Record(SizeHistory.Take(Scan(new DateTime(2026, 11, 30, 8, 0, 0, DateTimeKind.Utc), 5600, 1000)), now, folder);
+            var file = SizeHistory.FileFor(@"c:\users\ann", folder);
+            Check(File.Exists(file) && file == SizeHistory.FileFor(@"C:\Users\Ann\", folder), "one file per place");
+            var back = SizeHistory.Load(file);
+            Equal(3, back.Count, "three times (the same time twice is noted once)");
+            Check(back[2].TryGet(@"C:\Users\Ann\Downloads", out var dl) && dl.Disk == 5600 * MB && dl.Size == 5600 * MB - 1000, "the later one kept, both sizes");
+            Equal(back[0].Folders.Count, n1.Folders.Count, "every folder read back");
+
+            // A folder inside has its own history, also from scans of a folder holding it.
+            var notes = SizeHistory.NotesFor(@"C:\Users\Ann\Downloads", folder);
+            Equal(3, notes.Count, "Downloads at each time");
+            Equal(0, SizeHistory.NotesFor(@"C:\Users\Ann\Downloads\tiny", folder).Count, "a folder too small to follow has none");
+            Equal(0, SizeHistory.NotesFor(@"C:\Users\Annie", folder).Count, "a folder with a name that starts the same isn't inside");
+            var series = SizeHistory.Series(@"C:\Users\Ann\Downloads", notes);
+            Check(series.Select(p => p.Size.Disk / MB).SequenceEqual(new long[] { 400, 1500, 5600 }), "the sizes, oldest first");
+
+            // The time to compare with.
+            var nowScan = new DateTime(2026, 11, 30, 18, 0, 0, DateTimeKind.Utc);
+            Equal(new DateTime(2026, 11, 30, 8, 0, 0, DateTimeKind.Utc), SizeHistory.Before(notes, nowScan.AddSeconds(-1), nowScan).When, "the last time");
+            Equal(new DateTime(2026, 10, 1, 9, 0, 0, DateTimeKind.Utc), SizeHistory.Before(notes, nowScan.AddDays(-30), nowScan).When, "a month ago: the newest at least that old");
+            Equal(new DateTime(2026, 10, 1, 9, 0, 0, DateTimeKind.Utc), SizeHistory.Before(notes, nowScan.AddDays(-365), nowScan).When, "a year asked for, less kept: the first");
+            Equal(new DateTime(2026, 11, 2, 9, 0, 0, DateTimeKind.Utc), SizeHistory.Before(notes, nowScan.AddDays(-7), nowScan).When, "a week ago");
+            Check(SizeHistory.Before(notes, t1.AddDays(-1), t1) == null, "nothing before the first");
+
+            // The folders inside, then and now: grew most first, then new or too small then, then gone.
+            var then = SizeHistory.Before(notes, nowScan.AddDays(-30), nowScan);
+            var inside = SizeHistory.Inside(@"C:\Users\Ann", then, new[] { ("Downloads", 5600 * MB), ("Videos", 1000 * MB), ("Small", 2 * MB), ("Games", 300 * MB), ("Tiny new", 1 * MB) }, true);
+            Check(inside.Select(c => c.Name).SequenceEqual(new[] { "Downloads", "Small", "Videos", "Games" }), "in order: " + string.Join(", ", inside.Select(c => c.Name)));
+            Equal(5200 * MB, inside[0].Delta, "Downloads grew");
+            Equal(-1000 * MB, inside[2].Delta, "Videos shrank");
+            Check(inside[3].Before == null && inside[3].After == 300 * MB, "a new big folder: no size then");
+            var gone = SizeHistory.Inside(@"C:\Users\Ann", then, new[] { ("Downloads", 1L) }, true);
+            Check(gone.Last().After == null && gone.Last().Before != null, "a folder that's gone comes last");
+            Check(SizeHistory.Inside(@"C:\Users\Ann\Downloads", then, new (string, long)[0], true).Select(c => c.Name).SequenceEqual(new[] { "Installers" }), "one level only, of the folder asked for");
+
+            // Thinning: every scan of the last day, then a day, a week, a month each.
+            var many = new List<SizeNote>();
+            for (var h = 0; h < 30; h++) many.Add(new SizeNote { When = now.AddHours(-h * 0.5), Root = "C:\\x" });
+            for (var d = 2; d <= 800; d++) for (var k = 0; k < 2; k++) many.Add(new SizeNote { When = now.AddDays(-d).AddHours(-k), Root = "C:\\x" });
+            var thin = SizeHistory.Thin(many, now);
+            Check(thin.Count <= SizeHistory.MaxNotes, "at most " + SizeHistory.MaxNotes);
+            var lastDay = thin.Where(n => now - n.When <= TimeSpan.FromDays(1)).ToList();
+            Check(lastDay.Take(SizeHistory.MaxRecent).Select(n => n.When).SequenceEqual(many.Take(SizeHistory.MaxRecent).Select(n => n.When)), "the newest scans of the last day, each");
+            Check(lastDay.Count <= SizeHistory.MaxRecent + 2, "older ones of the last day: one per day (today and yesterday), got " + lastDay.Count);
+            Equal(30, thin.Count(n => now - n.When > TimeSpan.FromDays(1) && now - n.When <= TimeSpan.FromDays(31)), "one a day for a month");
+            var weekly = thin.Count(n => now - n.When > TimeSpan.FromDays(31) && now - n.When <= TimeSpan.FromDays(366));
+            Check(weekly >= 47 && weekly <= 49, "one a week for a year, got " + weekly);
+            Check(thin.Any(n => now - n.When > TimeSpan.FromDays(400)), "monthly ones further back");
+            Check(thin.SequenceEqual(thin.OrderByDescending(n => n.When)), "newest first");
+
+            // A damaged or foreign file reads as nothing; forgetting removes everything.
+            var bad = Path.Combine(folder, "bad.txt");
+            File.WriteAllText(bad, "something else\nscan\tnot a date\tC:\\x\n");
+            Equal(0, SizeHistory.Load(bad).Count, "not a sizes file");
+            File.WriteAllText(bad, "KUDUTREE sizes 1\nscan\t2026-01-01T00:00:00.0000000Z\tC:\\x\n\t5\t5\t..\\..\\Windows\n\tx\t5\tA\n\t7\t6\t.\n");
+            var odd = SizeHistory.Load(bad);
+            Check(odd.Count == 1 && odd[0].Folders.Count == 1 && odd[0].TryGet("C:\\x", out var x) && x.Disk == 7, "odd lines left out");
+            Check(SizeHistory.Forget(folder) && !Directory.Exists(folder), "forgotten");
+            Equal(0, SizeHistory.NotesFor(@"C:\Users\Ann", folder).Count, "nothing left");
+        }
+
         /// <summary>Old files and empty folders are found.</summary>
         private static void TestOldAndEmpty()
         {

@@ -364,6 +364,7 @@ namespace Kudutree.Views
                 _ticker.Stop();
                 _onTick = null;
                 if (useFast) _results.Show(result, false);
+                ResultsView.NoteSizes(result);
                 _results.Finished();
                 SetPage(_results, "results");
                 ShowSelection(_results.Selected ?? result.Root);
@@ -462,6 +463,8 @@ namespace Kudutree.Views
                 scan.SavedAs = file;
                 _lastPath = scan.Path;
                 _lastFast = scan.Fast;
+                // A saved scan's sizes count too: it adds an earlier time to "Over time".
+                await Task.Run(() => ResultsView.NoteSizes(scan));
                 _results.Show(scan, false);
                 _results.Finished();
                 SetPage(_results, "results");

@@ -579,6 +579,8 @@ namespace Kudutree.Views
             PhotoReader.Forget();
             if (_recyclePhotosButton != null) _recyclePhotosButton.IsEnabled = false;
             _comparison = null;
+            _timeNotesFor = null;
+            _timeRows.Replace(Enumerable.Empty<ItemRow>());
             _dupStatus.Text = string.Empty;
             _changeStatus.Text = string.Empty;
         }

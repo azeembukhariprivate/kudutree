@@ -392,3 +392,27 @@ Not ticked to start with: these are files you chose to download. They go to the 
 Move {0} of files to the Recycle Bin, {1} of them from your Downloads folder?	{0} फ़ाइलें रीसायकल बिन में भेजें, जिनमें से {1} आपके Downloads फ़ोल्डर से हैं?
 {0} (a copy of {1})	{0} ({1} की कॉपी)
 and {0} more	और {0}
+Over time	समय के साथ
+Note folder sizes after each scan, to see how they change over time	हर स्कैन के बाद फ़ोल्डरों का आकार नोट करें, ताकि दिखे कि समय के साथ वे कैसे बदलते हैं
+Only sizes are kept, on this PC: the folder scanned, the folders in it, and bigger folders below.	सिर्फ़ आकार रखे जाते हैं, इसी पीसी पर: स्कैन किया गया फ़ोल्डर, उसके अंदर के फ़ोल्डर, और नीचे के बड़े फ़ोल्डर।
+Forget the sizes noted so far	अब तक नोट किए गए आकार भूल जाएँ
+Forget every folder size noted so far? The "Over time" tab starts again from the next scan.	अब तक नोट किए गए सभी फ़ोल्डर आकार भूल जाएँ? "समय के साथ" टैब अगले स्कैन से फिर शुरू होगा।
+Not everything could be removed. Try again when KUDUTREE isn't scanning.	सब कुछ हटाया नहीं जा सका। जब KUDUTREE स्कैन न कर रहा हो, तब फिर कोशिश करें।
+Last time	पिछली बार
+A week	एक हफ़्ता
+A month	एक महीना
+A year	एक साल
+The first time	पहली बार
+How sizes changed is shown when the scan finishes.	स्कैन पूरा होने पर दिखेगा कि आकार कैसे बदले।
+No earlier sizes of {0} yet.	{0} के पहले के आकार अभी नहीं हैं।
+KUDUTREE notes folder sizes after each scan: the folder scanned, the folders in it, and folders of {0} or more down to three levels. Scan it again another day to see how it changes.	KUDUTREE हर स्कैन के बाद फ़ोल्डरों का आकार नोट करता है: स्कैन किया गया फ़ोल्डर, उसके अंदर के फ़ोल्डर, और तीन स्तर नीचे तक {0} या उससे बड़े फ़ोल्डर। यह कैसे बदलता है, देखने के लिए किसी और दिन फिर स्कैन करें।
+Noting folder sizes after each scan is turned off in Settings.	हर स्कैन के बाद फ़ोल्डर आकार नोट करना सेटिंग्स में बंद है।
+{0} is about the same size as on {1}.	{0} लगभग उतना ही बड़ा है जितना {1} को था।
+{0} grew {1} since {2}.	{0} {2} से {1} बढ़ा।
+{0} shrank {1} since {2}.	{0} {2} से {1} घटा।
+earlier today	आज पहले
+a day ago	एक दिन पहले
+{0} days ago	{0} दिन पहले
+Now {0} · new, or too small to follow then	अब {0} · नया, या तब नज़र रखने के लिए बहुत छोटा
+Same	वही
+Now	अब

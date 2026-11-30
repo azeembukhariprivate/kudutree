@@ -392,3 +392,27 @@ Not ticked to start with: these are files you chose to download. They go to the 
 Move {0} of files to the Recycle Bin, {1} of them from your Downloads folder?	{0} ഫയലുകൾ റീസൈക്കിൾ ബിന്നിലേക്ക് മാറ്റണോ? അതിൽ {1} നിങ്ങളുടെ Downloads ഫോൾഡറിൽ നിന്നാണ്.
 {0} (a copy of {1})	{0} ({1}-ന്റെ പകർപ്പ്)
 and {0} more	{0} എണ്ണം കൂടി
+Over time	കാലക്രമത്തിൽ
+Note folder sizes after each scan, to see how they change over time	ഓരോ സ്കാനിനു ശേഷവും ഫോൾഡറുകളുടെ വലുപ്പം കുറിച്ചുവെക്കുക, കാലക്രമത്തിൽ അവ എങ്ങനെ മാറുന്നു എന്ന് കാണാൻ
+Only sizes are kept, on this PC: the folder scanned, the folders in it, and bigger folders below.	വലുപ്പങ്ങൾ മാത്രം, ഈ പിസിയിൽ സൂക്ഷിക്കുന്നു: സ്കാൻ ചെയ്ത ഫോൾഡർ, അതിലെ ഫോൾഡറുകൾ, താഴെയുള്ള വലിയ ഫോൾഡറുകൾ.
+Forget the sizes noted so far	ഇതുവരെ കുറിച്ച വലുപ്പങ്ങൾ മറക്കുക
+Forget every folder size noted so far? The "Over time" tab starts again from the next scan.	ഇതുവരെ കുറിച്ച എല്ലാ ഫോൾഡർ വലുപ്പങ്ങളും മറക്കണോ? "കാലക്രമത്തിൽ" ടാബ് അടുത്ത സ്കാനിൽ നിന്ന് വീണ്ടും തുടങ്ങും.
+Not everything could be removed. Try again when KUDUTREE isn't scanning.	എല്ലാം നീക്കം ചെയ്യാൻ കഴിഞ്ഞില്ല. KUDUTREE സ്കാൻ ചെയ്യാത്തപ്പോൾ വീണ്ടും ശ്രമിക്കുക.
+Last time	കഴിഞ്ഞ തവണ
+A week	ഒരാഴ്ച
+A month	ഒരു മാസം
+A year	ഒരു വർഷം
+The first time	ആദ്യ തവണ
+How sizes changed is shown when the scan finishes.	സ്കാൻ കഴിയുമ്പോൾ വലുപ്പങ്ങൾ എങ്ങനെ മാറി എന്ന് കാണിക്കും.
+No earlier sizes of {0} yet.	{0}-ന്റെ മുമ്പത്തെ വലുപ്പങ്ങൾ ഇതുവരെ ഇല്ല.
+KUDUTREE notes folder sizes after each scan: the folder scanned, the folders in it, and folders of {0} or more down to three levels. Scan it again another day to see how it changes.	ഓരോ സ്കാനിനു ശേഷവും KUDUTREE ഫോൾഡർ വലുപ്പങ്ങൾ കുറിച്ചുവെക്കുന്നു: സ്കാൻ ചെയ്ത ഫോൾഡർ, അതിലെ ഫോൾഡറുകൾ, മൂന്ന് തലം വരെ താഴെയുള്ള {0} അല്ലെങ്കിൽ കൂടുതലുള്ള ഫോൾഡറുകൾ. അത് എങ്ങനെ മാറുന്നു എന്ന് കാണാൻ മറ്റൊരു ദിവസം വീണ്ടും സ്കാൻ ചെയ്യുക.
+Noting folder sizes after each scan is turned off in Settings.	ഓരോ സ്കാനിനു ശേഷവും ഫോൾഡർ വലുപ്പങ്ങൾ കുറിക്കുന്നത് ക്രമീകരണങ്ങളിൽ ഓഫാണ്.
+{0} is about the same size as on {1}.	{0} ഏകദേശം {1}-ലെ അതേ വലുപ്പമാണ്.
+{0} grew {1} since {2}.	{2} മുതൽ {0} {1} വളർന്നു.
+{0} shrank {1} since {2}.	{2} മുതൽ {0} {1} ചുരുങ്ങി.
+earlier today	ഇന്ന് നേരത്തെ
+a day ago	ഒരു ദിവസം മുമ്പ്
+{0} days ago	{0} ദിവസം മുമ്പ്
+Now {0} · new, or too small to follow then	ഇപ്പോൾ {0} · പുതിയത്, അല്ലെങ്കിൽ അന്ന് പിന്തുടരാൻ വളരെ ചെറുത്
+Same	ഒരുപോലെ
+Now	ഇപ്പോൾ

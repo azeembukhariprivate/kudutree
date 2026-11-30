@@ -3,7 +3,7 @@
 ; (The fast scan of a whole drive does: KUDUTREE asks Windows for them when it starts one.)
 
 #ifndef MyAppVersion
-  #define MyAppVersion "1.6.0"
+  #define MyAppVersion "1.7.0"
 #endif
 #ifndef SourceDir
   #define SourceDir "..\out\KUDUTREE"

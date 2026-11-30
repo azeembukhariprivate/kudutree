@@ -421,6 +421,8 @@ namespace Kudutree.Views
         private static void UiRound()
         {
             MainWindow main = null;
+            // The sizes noted after each scan go to the test's own folder.
+            SizeHistory.Folder = Path.Combine(_temp, "Sizes");
             Step("Main window: drives", () =>
             {
                 main = new MainWindow();
@@ -607,6 +609,31 @@ namespace Kudutree.Views
                 Expect(main.Results.ChangeRows.Count == c.Changes.Count, "all listed");
                 Wait(main.OpenSavedScanAsync(file), 60, "opening the saved scan");
                 Expect(main.Scan.SavedAs == file && Queries.Find(main.Scan.Root, Path.Combine(Data, @"Videos\holiday.mp4")) != null, "the saved scan shows how it was");
+            });
+            Step("Over time: how sizes changed since the last scan", () =>
+            {
+                Put(@"Downloads\installer.msi", Pattern(5_000_000, 11));
+                Wait(main.StartScanAsync(Data, false), 120, "another scan");
+                Expect(SizeHistory.NotesFor(Data, SizeHistory.Folder).Count >= 3, "each scan's sizes noted: " + SizeHistory.NotesFor(Data, SizeHistory.Folder).Count);
+                main.Results.ShowTab("Over time");
+                main.Results.CompareOverTime(0);
+                Pump();
+                Expect(main.Results.TimeHeadline.Contains(" grew "), "it says it grew: " + main.Results.TimeHeadline);
+                var downloads = main.Results.TimeRows.FirstOrDefault(r => r.Title == "Downloads");
+                Expect(downloads != null && downloads.Value.StartsWith("+") && downloads.Node != null, "Downloads grew, first among the folders inside: " + string.Join(", ", main.Results.TimeRows.Select(r => r.Title + " " + r.Value)));
+                Expect(main.Results.TimeRows[0].Title == "Downloads", "the one that grew most first");
+                Expect(main.Results.ChartPoints >= 3, "a point for each time, got " + main.Results.ChartPoints);
+                main.Results.CompareOverTime(-1);
+                Pump();
+                Expect(main.Results.TimeHeadline.Length > 0, "since the first time");
+                var docs = Queries.Find(main.Scan.Root, Path.Combine(Data, "Docs"));
+                main.Results.SetViewRoot(docs);
+                main.Results.ShowTab("Over time");
+                Pump();
+                Expect(main.Results.TimeHeadline.Length > 0, "a folder inside has its own: " + main.Results.TimeHeadline);
+                main.Results.SetViewRoot(main.Scan.Root);
+                main.Results.ShowTab("Over time");
+                main.Results.CompareOverTime(0);
             });
             Step("Fast scan from the window", () =>
             {

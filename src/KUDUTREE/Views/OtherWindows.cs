@@ -56,6 +56,19 @@ namespace Kudutree.Views
             root.Children.Add(menu);
             root.Children.Add(Ui.Subtle("For your Windows account only. On Windows 11 it's under \"Show more options\".", 12).Margin(27, 0, 0, 0));
 
+            root.Children.Add(Ui.Heading("Over time", 14).Margin(0, 16, 0, 4));
+            var sizes = new CheckBox { Content = "Note folder sizes after each scan, to see how they change over time", IsChecked = Settings.KeepSizes };
+            sizes.Click += (s, e) => Settings.KeepSizes = sizes.IsChecked == true;
+            root.Children.Add(sizes);
+            root.Children.Add(Ui.Subtle("Only sizes are kept, on this PC: the folder scanned, the folders in it, and bigger folders below.", 12).Margin(27, 0, 0, 0));
+            var forget = Ui.Link("Forget the sizes noted so far", (s, e) =>
+            {
+                if (!Dialogs.Confirm(this, "Forget every folder size noted so far? The \"Over time\" tab starts again from the next scan.")) return;
+                if (!SizeHistory.Forget()) Dialogs.Error(this, "Not everything could be removed. Try again when KUDUTREE isn't scanning.");
+            });
+            forget.HorizontalAlignment = HorizontalAlignment.Left;
+            root.Children.Add(forget.Margin(27, 4, 0, 0));
+
             root.Children.Add(Ui.Heading("Updates", 14).Margin(0, 16, 0, 4));
             var updates = new CheckBox { Content = "Check for a new KUDUTREE version when it starts", IsChecked = Settings.CheckForUpdates };
             updates.Click += (s, e) => Settings.CheckForUpdates = updates.IsChecked == true;

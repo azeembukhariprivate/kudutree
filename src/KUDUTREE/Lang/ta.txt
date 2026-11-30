@@ -392,3 +392,27 @@ Not ticked to start with: these are files you chose to download. They go to the 
 Move {0} of files to the Recycle Bin, {1} of them from your Downloads folder?	{0} கோப்புகளை மறுசுழற்சித் தொட்டிக்கு நகர்த்தவா? அவற்றில் {1} உங்கள் Downloads கோப்புறையிலிருந்து.
 {0} (a copy of {1})	{0} ({1}-இன் நகல்)
 and {0} more	மேலும் {0}
+Over time	காலப்போக்கில்
+Note folder sizes after each scan, to see how they change over time	ஒவ்வொரு ஸ்கேனுக்குப் பிறகும் கோப்புறைகளின் அளவைக் குறித்து வை, காலப்போக்கில் அவை எப்படி மாறுகின்றன என்று பார்க்க
+Only sizes are kept, on this PC: the folder scanned, the folders in it, and bigger folders below.	அளவுகள் மட்டுமே, இந்த கணினியில் வைக்கப்படும்: ஸ்கேன் செய்த கோப்புறை, அதிலுள்ள கோப்புறைகள், கீழே உள்ள பெரிய கோப்புறைகள்.
+Forget the sizes noted so far	இதுவரை குறித்த அளவுகளை மறந்துவிடு
+Forget every folder size noted so far? The "Over time" tab starts again from the next scan.	இதுவரை குறித்த எல்லாக் கோப்புறை அளவுகளையும் மறக்கவா? "காலப்போக்கில்" தாவல் அடுத்த ஸ்கேனிலிருந்து மீண்டும் தொடங்கும்.
+Not everything could be removed. Try again when KUDUTREE isn't scanning.	எல்லாவற்றையும் நீக்க முடியவில்லை. KUDUTREE ஸ்கேன் செய்யாதபோது மீண்டும் முயலவும்.
+Last time	கடந்த முறை
+A week	ஒரு வாரம்
+A month	ஒரு மாதம்
+A year	ஒரு வருடம்
+The first time	முதல் முறை
+How sizes changed is shown when the scan finishes.	ஸ்கேன் முடிந்ததும் அளவுகள் எப்படி மாறின என்று காட்டப்படும்.
+No earlier sizes of {0} yet.	{0}-இன் முந்தைய அளவுகள் இன்னும் இல்லை.
+KUDUTREE notes folder sizes after each scan: the folder scanned, the folders in it, and folders of {0} or more down to three levels. Scan it again another day to see how it changes.	ஒவ்வொரு ஸ்கேனுக்குப் பிறகும் KUDUTREE கோப்புறை அளவுகளைக் குறிக்கிறது: ஸ்கேன் செய்த கோப்புறை, அதிலுள்ள கோப்புறைகள், மூன்று நிலைகள் வரை கீழே உள்ள {0} அல்லது அதற்கு மேற்பட்ட கோப்புறைகள். அது எப்படி மாறுகிறது என்று பார்க்க வேறொரு நாள் மீண்டும் ஸ்கேன் செய்யவும்.
+Noting folder sizes after each scan is turned off in Settings.	ஒவ்வொரு ஸ்கேனுக்குப் பிறகும் கோப்புறை அளவுகளைக் குறிப்பது அமைப்புகளில் அணைக்கப்பட்டுள்ளது.
+{0} is about the same size as on {1}.	{0} ஏறக்குறைய {1} அன்று இருந்த அதே அளவு.
+{0} grew {1} since {2}.	{2} முதல் {0} {1} வளர்ந்தது.
+{0} shrank {1} since {2}.	{2} முதல் {0} {1} சுருங்கியது.
+earlier today	இன்று முன்பு
+a day ago	ஒரு நாள் முன்பு
+{0} days ago	{0} நாட்கள் முன்பு
+Now {0} · new, or too small to follow then	இப்போது {0} · புதியது, அல்லது அப்போது பின்தொடர மிகச் சிறியது
+Same	அதே
+Now	இப்போது

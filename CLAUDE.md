@@ -52,6 +52,12 @@ out\KUDUTREE\KUDUTREE.exe --self-test        (Windows only; needs administrator 
   never go through it). Texts are in `src/KUDUTREE/Lang/<code>.txt`, made and checked with kudu-common's
   `tools/lang.py`; when adding or changing a text, add it to every language file (`tools/lang.py check ../kudutree`).
 
+- Over time (1.7): `Core/SizeHistory.cs` (`Take`: after each scan, the folder scanned, every folder right in it (200 at
+  most) and folders of 50 MB or more down to 3 levels, 1000 at most, both sizes; `Record`/`Thin`: one text file per place
+  in `%LocalAppData%\KUDUTREE\Sizes`, every scan of the last day (20), then one a day for a month, a week for a year,
+  then a month, 150 at most; `NotesFor`: from any place scanned that holds the folder; `Before`, `Inside`).
+  `Views/OverTime.cs` is the "Over time" tab (headline, chart, folders inside); `MainWindow` notes sizes after each scan
+  and when a saved scan is opened (`ResultsView.NoteSizes`, off with `Settings.KeepSizes`).
 - Photos that look alike (1.5): `Core/LookAlike.cs` (`Candidates`: photo kinds of 20 KB or more, no hard links, hidden,
   system or online-only files; `Fingerprint`: 9 × 8 grey squares, as KUDUPIX's `ImageOps.Look`; `Find`: within
   `MaxDistance` 4 bits, the same shape within 3%, taken within 2 s when both say, every photo in a group alike with every

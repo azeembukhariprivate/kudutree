@@ -392,3 +392,27 @@ Not ticked to start with: these are files you chose to download. They go to the 
 Move {0} of files to the Recycle Bin, {1} of them from your Downloads folder?	¿Mover {0} de archivos a la papelera de reciclaje, {1} de ellos de tu carpeta Descargas?
 {0} (a copy of {1})	{0} (copia de {1})
 and {0} more	y {0} más
+Over time	Con el tiempo
+Note folder sizes after each scan, to see how they change over time	Anotar el tamaño de las carpetas tras cada análisis, para ver cómo cambian con el tiempo
+Only sizes are kept, on this PC: the folder scanned, the folders in it, and bigger folders below.	Solo se guardan tamaños, en este PC: la carpeta analizada, sus carpetas y las carpetas grandes más abajo.
+Forget the sizes noted so far	Olvidar los tamaños anotados hasta ahora
+Forget every folder size noted so far? The "Over time" tab starts again from the next scan.	¿Olvidar todos los tamaños de carpetas anotados hasta ahora? La pestaña "Con el tiempo" empieza de nuevo en el próximo análisis.
+Not everything could be removed. Try again when KUDUTREE isn't scanning.	No se pudo quitar todo. Inténtalo de nuevo cuando KUDUTREE no esté analizando.
+Last time	La última vez
+A week	Una semana
+A month	Un mes
+A year	Un año
+The first time	La primera vez
+How sizes changed is shown when the scan finishes.	Cómo cambiaron los tamaños se muestra cuando termina el análisis.
+No earlier sizes of {0} yet.	Aún no hay tamaños anteriores de {0}.
+KUDUTREE notes folder sizes after each scan: the folder scanned, the folders in it, and folders of {0} or more down to three levels. Scan it again another day to see how it changes.	KUDUTREE anota el tamaño de las carpetas tras cada análisis: la carpeta analizada, sus carpetas y las carpetas de {0} o más hasta tres niveles por debajo. Analízala otro día para ver cómo cambia.
+Noting folder sizes after each scan is turned off in Settings.	Anotar los tamaños tras cada análisis está desactivado en Ajustes.
+{0} is about the same size as on {1}.	{0} tiene más o menos el mismo tamaño que el {1}.
+{0} grew {1} since {2}.	{0} creció {1} desde el {2}.
+{0} shrank {1} since {2}.	{0} se redujo {1} desde el {2}.
+earlier today	hoy, más temprano
+a day ago	hace un día
+{0} days ago	hace {0} días
+Now {0} · new, or too small to follow then	Ahora {0} · nueva, o demasiado pequeña para seguirla entonces
+Same	Igual
+Now	Ahora

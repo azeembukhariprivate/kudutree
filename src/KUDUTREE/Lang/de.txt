@@ -392,3 +392,27 @@ Not ticked to start with: these are files you chose to download. They go to the 
 Move {0} of files to the Recycle Bin, {1} of them from your Downloads folder?	{0} an Dateien in den Papierkorb verschieben, davon {1} aus Ihrem Downloads-Ordner?
 {0} (a copy of {1})	{0} (Kopie von {1})
 and {0} more	und {0} weitere
+Over time	Im Lauf der Zeit
+Note folder sizes after each scan, to see how they change over time	Ordnergrößen nach jedem Scan notieren, um zu sehen, wie sie sich mit der Zeit ändern
+Only sizes are kept, on this PC: the folder scanned, the folders in it, and bigger folders below.	Nur Größen werden gespeichert, auf diesem PC: der gescannte Ordner, die Ordner darin und größere Ordner darunter.
+Forget the sizes noted so far	Die bisher notierten Größen vergessen
+Forget every folder size noted so far? The "Over time" tab starts again from the next scan.	Alle bisher notierten Ordnergrößen vergessen? Der Reiter „Im Lauf der Zeit“ beginnt mit dem nächsten Scan neu.
+Not everything could be removed. Try again when KUDUTREE isn't scanning.	Nicht alles konnte entfernt werden. Versuchen Sie es erneut, wenn KUDUTREE gerade nicht scannt.
+Last time	Letztes Mal
+A week	Eine Woche
+A month	Ein Monat
+A year	Ein Jahr
+The first time	Das erste Mal
+How sizes changed is shown when the scan finishes.	Wie sich die Größen geändert haben, wird nach dem Scan gezeigt.
+No earlier sizes of {0} yet.	Noch keine früheren Größen von {0}.
+KUDUTREE notes folder sizes after each scan: the folder scanned, the folders in it, and folders of {0} or more down to three levels. Scan it again another day to see how it changes.	KUDUTREE notiert nach jedem Scan die Ordnergrößen: den gescannten Ordner, die Ordner darin und Ordner ab {0} bis zu drei Ebenen tiefer. Scannen Sie ihn an einem anderen Tag erneut, um zu sehen, wie er sich ändert.
+Noting folder sizes after each scan is turned off in Settings.	Das Notieren der Ordnergrößen nach jedem Scan ist in den Einstellungen ausgeschaltet.
+{0} is about the same size as on {1}.	{0} ist etwa so groß wie am {1}.
+{0} grew {1} since {2}.	{0} ist seit dem {2} um {1} gewachsen.
+{0} shrank {1} since {2}.	{0} ist seit dem {2} um {1} geschrumpft.
+earlier today	heute früher
+a day ago	vor einem Tag
+{0} days ago	vor {0} Tagen
+Now {0} · new, or too small to follow then	Jetzt {0} · neu, oder damals zu klein zum Verfolgen
+Same	Gleich
+Now	Jetzt
