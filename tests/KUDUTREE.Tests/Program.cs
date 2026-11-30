@@ -958,6 +958,12 @@ namespace Kudutree.Tests
             Check(File.Exists(file) && file == SizeHistory.FileFor(@"C:\Users\Ann\", folder), "one file per place");
             var back = SizeHistory.Load(file);
             Equal(3, back.Count, "three times (the same time twice is noted once)");
+            SizeHistory.Record(SizeHistory.Take(Scan(new DateTime(2026, 11, 30, 8, 0, 0, DateTimeKind.Utc).AddMilliseconds(400), 5600, 1000)), now, folder);
+            Equal(4, SizeHistory.Load(file).Count, "a scan a moment later is noted apart");
+            var moment = SizeHistory.Load(file);
+            moment.RemoveAt(3);
+            SizeHistory.Save(moment, file);
+            Equal(3, SizeHistory.Load(file).Count, "(and taken out again for what follows)");
             Check(back[2].TryGet(@"C:\Users\Ann\Downloads", out var dl) && dl.Disk == 5600 * MB && dl.Size == 5600 * MB - 1000, "the later one kept, both sizes");
             Equal(back[0].Folders.Count, n1.Folders.Count, "every folder read back");
 
@@ -976,6 +982,8 @@ namespace Kudutree.Tests
             Equal(new DateTime(2026, 10, 1, 9, 0, 0, DateTimeKind.Utc), SizeHistory.Before(notes, nowScan.AddDays(-365), nowScan).When, "a year asked for, less kept: the first");
             Equal(new DateTime(2026, 11, 2, 9, 0, 0, DateTimeKind.Utc), SizeHistory.Before(notes, nowScan.AddDays(-7), nowScan).When, "a week ago");
             Check(SizeHistory.Before(notes, t1.AddDays(-1), t1) == null, "nothing before the first");
+            var justAfter = notes[2].When.AddMilliseconds(300);
+            Equal(notes[2].When, SizeHistory.Before(notes, justAfter.AddTicks(-1), justAfter).When, "a scan a moment before counts as the last time");
 
             // The folders inside, then and now: grew most first, then new or too small then, then gone.
             var then = SizeHistory.Before(notes, nowScan.AddDays(-30), nowScan);

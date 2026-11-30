@@ -158,7 +158,8 @@ namespace Kudutree.Core
         {
             var file = FileFor(note.Root, folder);
             var notes = File.Exists(file) ? Load(file) : new List<SizeNote>();
-            notes.RemoveAll(n => Math.Abs((n.When - note.When).TotalSeconds) < 1);
+            // The same scan noted again (a saved scan opened keeps its time exactly); scans a moment apart are kept apart.
+            notes.RemoveAll(n => n.When == note.When);
             notes.Add(note);
             Save(Thin(notes, nowUtc), file);
         }
@@ -273,7 +274,7 @@ namespace Kudutree.Core
         /// </summary>
         public static SizeNote Before(IEnumerable<SizeNote> notes, DateTime cutoffUtc, DateTime nowUtc)
         {
-            var earlier = notes.Where(n => n.When < nowUtc.AddSeconds(-1)).OrderBy(n => n.When).ToList();
+            var earlier = notes.Where(n => n.When < nowUtc).OrderBy(n => n.When).ToList();
             if (earlier.Count == 0) return null;
             return earlier.LastOrDefault(n => n.When <= cutoffUtc) ?? earlier[0];
         }

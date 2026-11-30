@@ -127,8 +127,8 @@ namespace Kudutree.Views
             var onDisk = RowBase.OnDisk;
             var nowUtc = Scan.Started.ToUniversalTime();
             var name = folder.Parent == null ? Scan.Path : folder.Name;
-            var earlier = _timeNotes.Where(n => n.When < nowUtc.AddSeconds(-1)).ToList();
-            var cutoff = _timeDays == 0 ? nowUtc.AddSeconds(-1) : _timeDays < 0 ? DateTime.MinValue : nowUtc.AddDays(-_timeDays);
+            var earlier = _timeNotes.Where(n => n.When < nowUtc).ToList();
+            var cutoff = _timeDays == 0 ? nowUtc.AddTicks(-1) : _timeDays < 0 ? DateTime.MinValue : nowUtc.AddDays(-_timeDays);
             var then = SizeHistory.Before(earlier, cutoff, nowUtc);
             var sizeNow = folder.Measure(onDisk);
             if (then == null || !then.TryGet(path, out var before))
