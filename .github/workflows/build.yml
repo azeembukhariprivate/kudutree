@@ -99,6 +99,7 @@ jobs:
           $out = cmd /c "$d/try.cmd"
           Expect 0 "from a batch file"
           Write-Host "The command line works: $out"
+          exit 0
 
       - name: Self-test the app (fast and folder scans of a test VHD and the system drive, every screen, both themes)
         shell: pwsh
