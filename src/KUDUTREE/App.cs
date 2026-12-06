@@ -18,10 +18,13 @@ namespace Kudutree
         /// KUDUTREE.exe --open scan.kudutree   open a saved scan (also when a .kudutree file is opened)
         /// KUDUTREE.exe --register-shell | --unregister   used by the installer
         /// KUDUTREE.exe --self-test         automated checks for the build
+        /// KUDUTREE.exe --size | --duplicates ...   for scripts, no window (Core/Commands.cs; --help lists them)
         /// </summary>
         [STAThread]
         public static int Main(string[] args)
         {
+            if (Commands.IsScript(args)) return Commands.Run(args);
+
             bool Has(string name) => args.Any(a => string.Equals(a, name, StringComparison.OrdinalIgnoreCase));
             string Value(string name)
             {

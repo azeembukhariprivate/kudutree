@@ -52,7 +52,7 @@ jobs:
           if ($LASTEXITCODE -ne 0) { Write-Host "kudu-common has no commit $sha"; exit 1 }
           python "$env:RUNNER_TEMP/kudu-common/sync.py" --check .
           if ($LASTEXITCODE -ne 0) { exit 1 }
-          git -C "$env:RUNNER_TEMP/kudu-common" diff --quiet $sha origin/main -- shared
+          git -C "$env:RUNNER_TEMP/kudu-common" diff --quiet $sha origin/main -- shared cli
           if ($LASTEXITCODE -ne 0) { Write-Host "::warning::kudu-common has newer shared code than this app; run its sync.py." }
           $global:LASTEXITCODE = 0
 
@@ -63,6 +63,42 @@ jobs:
       - name: Build
         shell: pwsh
         run: dotnet build src/KUDUTREE/KUDUTREE.csproj -c Release "-p:Version=${{ steps.ver.outputs.version }}" -o out/KUDUTREE
+
+      - name: Build the console helper (KUDUTREE.com, for the command line)
+        shell: pwsh
+        run: |
+          dotnet build cli/KuduCli.csproj -c Release -o "$env:RUNNER_TEMP/cli"
+          if ($LASTEXITCODE -ne 0) { exit 1 }
+          Copy-Item "$env:RUNNER_TEMP/cli/KuduCli.exe" out/KUDUTREE/KUDUTREE.com
+
+      - name: Try the command line (sizes, copies and notes for Over time from a script)
+        shell: pwsh
+        run: |
+          $d = "$env:RUNNER_TEMP/cmdline"
+          New-Item -ItemType Directory -Force "$d/big", "$d/small" | Out-Null
+          $bytes = New-Object byte[] 2000000; (New-Object Random 7).NextBytes($bytes)
+          [IO.File]::WriteAllBytes("$d/big/one.bin", $bytes)
+          [IO.File]::WriteAllBytes("$d/small/copy of one.bin", $bytes)
+          [IO.File]::WriteAllBytes("$d/small/note.txt", [byte[]](1..100))
+          $com = (Resolve-Path out/KUDUTREE/KUDUTREE.com).Path
+          function Expect($code, $what) { if ($LASTEXITCODE -ne $code) { Write-Host "::error::$what (exit code $LASTEXITCODE, expected $code)"; exit 1 } }
+          $out = & $com --size $d --csv "$d/sizes.csv" --remember
+          Expect 0 "sizes"
+          $out
+          if (-not ($out[0] -match "3\.8 MB in 3 files and 2 folders" -and (Test-Path "$d/sizes.csv"))) { Write-Host "::error::unexpected sizes"; exit 1 }
+          $out = & $com --duplicates $d
+          Expect 1 "copies found"
+          $out
+          if (-not ($out -match "copy of one.bin")) { Write-Host "::error::the copy wasn't listed"; exit 1 }
+          & $com --size "$d/nowhere" 2>$null
+          Expect 3 "a missing folder"
+          & $com --size $d --top lots 2>$null
+          Expect 2 "a wrong command line"
+          if (-not (Test-Path "$d/small/copy of one.bin")) { Write-Host "::error::a file went missing"; exit 1 }
+          Set-Content "$d/try.cmd" "@cd /d `"$((Resolve-Path out/KUDUTREE).Path)`"`r`n@kudutree --size `"$d`" --top 1`r`n@exit /b %errorlevel%"
+          $out = cmd /c "$d/try.cmd"
+          Expect 0 "from a batch file"
+          Write-Host "The command line works: $out"
 
       - name: Self-test the app (fast and folder scans of a test VHD and the system drive, every screen, both themes)
         shell: pwsh

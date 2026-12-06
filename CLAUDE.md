@@ -68,6 +68,14 @@ out\KUDUTREE\KUDUTREE.exe --self-test        (Windows only; needs administrator 
   (`ResultsExtras.cs`: `FindLookAlikes`, `RecycleExtraPhotos`: asked first, to the Recycle Bin in batches of 200, only
   while the copy to keep is still there, never network files).
 
+- Command line for scripts (1.8): `Core/Commands.cs` (`--size <folder>`: the total, then what's right in it or with
+  `--files` the biggest files anywhere (`Queries.Largest`), `--top`, `--on-disk`, `--csv`, `--save`, `--remember`
+  (`SizeHistory.Record`, `Commands.SizesFolder` for tests); `--duplicates <folder>` (`Duplicates.Find`, `--min-size`,
+  `--csv`); exit 0 done, 1 unreadable folders or copies found, 2 wrong command line, 3 couldn't) on the shared
+  `ScriptArgs`/`ScriptOutput` (kudu-common's `Core/Scripting.cs`). Never deletes. `Program.Main` runs it first, so no
+  window. `cli/` is kudu-common's console helper, built in the workflow as `KUDUTREE.com`; the workflow tries it from
+  PowerShell and a batch file. Output stays in English.
+
 ## Shared code (kudu-common)
 
 The files listed in `.kudu-common` (the look and controls in `Controls/`, `Core/Admin.cs`, `AppInfo.cs`, `Args.cs`,

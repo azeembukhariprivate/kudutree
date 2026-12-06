@@ -40,6 +40,7 @@
 - **Do something about it**: open, show in File Explorer, copy the path, move to the Recycle Bin, or delete permanently (always asked first). Sizes update straight away without scanning again; "Scan this folder again" refreshes one folder.
 - **Safe to clean**: kinds of files that can go without harm, each with how much room it gives back and a plain explanation: your temporary files (only ones untouched for a day), the caches of Edge, Chrome, Brave, Firefox and KUDUBROWSE (not your history, passwords or logins), picture previews and old error reports. They're ticked to start with and go to the Recycle Bin, so you can still get them back. Windows-wide leftovers (downloaded Windows updates, Windows' temporary files, crash dumps, update sharing files) need administrator rights, aren't ticked to start with, and are deleted for good after asking. Your previous Windows (Windows.old) is measured, with a button that opens Windows' own cleanup to remove it. Only those exact folders are cleaned, files in use are left, links inside them are never followed, and afterwards it says what was cleaned and offers to empty the Recycle Bin. **Your Downloads folder** has two more: old setup files (.exe, .msi, .iso and the like, downloaded more than a month ago) and files downloaded more than once (only exact copies, the first one kept). They aren't ticked to start with, go to the Recycle Bin, and you're always asked first.
 - **Show only one folder** and go back up, without scanning again.
+- **For scripts**: `kudutree --size` and `kudutree --duplicates` work without a window, and `--remember` lets a scheduled task keep *Over time* up to date (see [Command line](#command-line-for-scripts)).
 - **Right-click a folder or drive** in File Explorer → *Show sizes with KUDUTREE* (optional, chosen when installing or in Settings).
 - **In your language**: English, Malayalam (മലയാളം), Hindi (हिन्दी), Tamil (தமிழ்), Spanish, French, German and Arabic (with the windows mirrored for right-to-left). KUDUTREE starts in the same language as Windows when it has it; choose another in Settings.
 - Light and dark themes, following Windows.
@@ -52,6 +53,26 @@
 - `KUDUTREE-x.y.z-portable.zip` runs without installing: unzip it anywhere and open `KUDUTREE.exe`.
 
 Requires Windows 10 or 11 (the .NET Framework 4.8 it uses is already part of Windows).
+
+## Command line, for scripts
+
+`KUDUTREE.com`, next to `KUDUTREE.exe`, runs commands without opening a window, prints what it finds and ends with an
+exit code, so it works in batch files, PowerShell scripts and scheduled tasks. In a console, typing `kudutree` in its
+folder finds it first (installed: `"%LOCALAPPDATA%\Programs\KUDUTREE\kudutree"`). Nothing is ever deleted from the
+command line.
+
+```
+kudutree --size D:\Projects                      what takes up the space in it, biggest first
+kudutree --size C:\Users\me --files --top 50     the 50 biggest files anywhere inside
+kudutree --size D:\ --csv sizes.csv --remember   save the list, and note the sizes for "Over time"
+kudutree --duplicates E:\Photos --min-size 500KB exact copies, the most space wasted first
+kudutree --help                                  every option
+```
+
+`--size` also takes `--on-disk` (sizes as they take up the drive) and `--save scan.kudutree` (the whole scan, to open
+in KUDUTREE later). The exit code is 0 when done, 1 when some folders couldn't be read (`--size`) or copies were found
+(`--duplicates`), 2 when the command line was wrong and 3 when it couldn't be done (a missing folder, say). What it
+prints is in English, whatever language KUDUTREE is in, so scripts can read it.
 
 ## Privacy
 

@@ -9,7 +9,7 @@ using Kudutree.Core;
 
 namespace Kudutree.Tests
 {
-    public static class Program
+    public static partial class Program
     {
         /// <summary>How many checks failed.</summary>
         private static int _failed;
