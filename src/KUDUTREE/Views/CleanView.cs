@@ -230,6 +230,7 @@ namespace Kudutree.Views
             _stop.Visibility = Visibility.Visible;
             var total = recycled + permanent;
             ShowNote("Cleaning...");
+            var finished = false; // set on this thread once cleaning ends
             try
             {
                 var last = DateTime.MinValue;
@@ -237,18 +238,22 @@ namespace Kudutree.Views
                 {
                     if ((DateTime.UtcNow - last).TotalMilliseconds < 200) return;
                     last = DateTime.UtcNow;
-                    Dispatcher.BeginInvoke(new Action(() => _noteText.Text = $"Cleaning: {Format.Size(done)} of {Format.Size(total)}"));
+                    // A progress line that arrives after the end mustn't cover the summary.
+                    Dispatcher.BeginInvoke(new Action(() => { if (!finished) _noteText.Text = $"Cleaning: {Format.Size(done)} of {Format.Size(total)}"; }));
                 }, token));
+                finished = true;
                 Report(result);
                 return result;
             }
             catch (OperationCanceledException)
             {
+                finished = true;
                 ShowNote("Stopped. What was cleaned so far is gone; the rest is still there.");
                 return null;
             }
             finally
             {
+                finished = true;
                 _working = null;
                 _clean.Visibility = Visibility.Visible;
                 _stop.Visibility = Visibility.Collapsed;

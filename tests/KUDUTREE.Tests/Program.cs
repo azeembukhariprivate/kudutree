@@ -265,10 +265,10 @@ namespace Kudutree.Tests
             Check(File.Exists(outside), "a file outside the known folders stays");
         }
 
-        /// <summary>Counts a check, writing what failed.</summary>
         /// <summary>Portable mode: settings and files next to the app.</summary>
         private static void TestPortable() => PortableTests.Run();
 
+        /// <summary>Counts a check, writing what failed.</summary>
         private static void Check(bool condition, string what)
         {
             if (!condition) throw new Exception("Check failed: " + what);
