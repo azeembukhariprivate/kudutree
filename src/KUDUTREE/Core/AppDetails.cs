@@ -5,5 +5,7 @@ namespace Kudutree.Core
     {
         public const string Name = "KUDUTREE";
         public const string RepoName = "kudutree";
+        /// <summary>What a new portable copy doesn't bring from this PC (it's made again when needed).</summary>
+        public static readonly string[] PortableLeaveOut = { "photo-looks.bin" };
     }
 }

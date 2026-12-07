@@ -25,8 +25,11 @@ Part of the KUDU family of free, open-source (MIT) Windows apps by Azeem Bukhari
 - Logic that doesn't need Windows lives in `Core/` and is tested by `tests/KUDUTREE.Tests` (a .NET 8 console program).
 - `KUDUTREE.exe --self-test` drives the real app on Windows (GitHub Actions runs it, keeping screenshots of every window as
   a build download). Add a self-test step for new screens and features.
-- Settings live in `HKEY_CURRENT_USER\Software\KUDUTREE`. The Inno Setup installer (`installer/KUDUTREE.iss`) installs per
-  user, without administrator rights.
+- Settings live in `HKEY_CURRENT_USER\Software\KUDUTREE`; a portable copy (1.9: `KUDUTREE.portable` next to the exe, put
+  in the portable zip by the workflow) keeps them in `Data\settings.txt` and its files in `Data\` (shared
+  `Core/Portable.cs`: `SettingsStore`, `Portable.Place`; its first start brings this PC's settings and files, leaving
+  out `AppInfo.PortableLeaveOut`: the photo fingerprints). The Inno Setup installer (`installer/KUDUTREE.iss`) installs
+  per user, without administrator rights.
 
 ```
 dotnet run --project tests/KUDUTREE.Tests -c Release

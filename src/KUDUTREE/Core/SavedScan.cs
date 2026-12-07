@@ -56,7 +56,7 @@ namespace Kudutree.Core
         private const string Magic = "KTS1";
 
         /// <summary>Where scans are saved unless another place is chosen.</summary>
-        public static string Folder => System.IO.Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "KUDUTREE", "Scans");
+        public static string Folder => Portable.Place("Scans");
 
         /// <summary>A name for a saved scan: what was scanned and when.</summary>
         public static string DefaultName(ScanResult scan)

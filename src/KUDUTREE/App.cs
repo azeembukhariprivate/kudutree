@@ -23,6 +23,7 @@ namespace Kudutree
         [STAThread]
         public static int Main(string[] args)
         {
+            Portable.Start(); // a portable copy keeps everything next to itself
             if (Commands.IsScript(args)) return Commands.Run(args);
 
             bool Has(string name) => args.Any(a => string.Equals(a, name, StringComparison.OrdinalIgnoreCase));

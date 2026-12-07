@@ -259,7 +259,7 @@ namespace Kudutree.Core
         private readonly object _sync = new object();
 
         /// <summary>Where it's kept.</summary>
-        public static string DefaultFile => System.IO.Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "KUDUTREE", "photo-looks.bin");
+        public static string DefaultFile => Portable.Place("photo-looks.bin");
 
         /// <summary>How many photos it knows.</summary>
         public int Count

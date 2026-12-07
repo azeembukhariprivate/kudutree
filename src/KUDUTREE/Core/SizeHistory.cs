@@ -84,9 +84,7 @@ namespace Kudutree.Core
         private const string Header = "KUDUTREE sizes 1";
 
         /// <summary>Where the notes are kept (the tests and the self-test set their own).</summary>
-        public static string Folder { get; set; } = Path.Combine(
-            Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData) is string local && local.Length > 0 ? local : Path.GetTempPath(),
-            "KUDUTREE", "Sizes");
+        public static string Folder { get; set; } = Portable.Place("Sizes");
 
         /// <summary>A path written the same way each time (no "\" at the end, except for a drive).</summary>
         public static string Clean(string path)
